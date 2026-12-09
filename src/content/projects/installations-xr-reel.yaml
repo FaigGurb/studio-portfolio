@@ -67,3 +67,7 @@ videos:
     poster: /media/installations/vr-training.jpg
     ratio: 1024 / 576
     title: { en: "VR task-based training scene", az: "Tapşırıq əsaslı VR təlim səhnəsi" }
+  - src: /media/installations/vr-event.mp4
+    poster: /media/installations/vr-event.jpg
+    ratio: 540 / 960
+    title: { en: "VR zone at a corporate event", az: "Korporativ tədbirdə VR zona" }
