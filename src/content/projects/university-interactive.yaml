@@ -1,0 +1,19 @@
+# Source: founder's private repository (description only). Client intentionally not named.
+published: true
+order: 91
+status: commercial
+year: "2023–2026"
+title: { en: "Interactive application for a university", az: "Universitet \u00fc\u00e7\u00fcn interaktiv t\u0259tbiq" }
+summary: { en: "An interactive touch application presenting a university's content to visitors.", az: "Universitetin m\u0259zmununu ziyar\u0259t\u00e7il\u0259r\u0259 t\u0259qdim ed\u0259n interaktiv toxunma t\u0259tbiqi." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
+  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+disciplines: [interactive, unity]
+technologies: [Unity, C#, Touch screens]
+tint: "#4A4A3A"
+cover: ../../assets/projects/stills/wall-display-1.jpg
+coverAlt: { en: "Visitor at an interactive wall display.", az: "\u0130nteraktiv divar ekran\u0131 qar\u015f\u0131s\u0131nda ziyar\u0259t\u00e7i." }
+media:
+  - src: ../../assets/projects/stills/wall-display-1.jpg
+    alt: { en: "Visitor at an interactive wall display.", az: "\u0130nteraktiv divar ekran\u0131 qar\u015f\u0131s\u0131nda ziyar\u0259t\u00e7i." }

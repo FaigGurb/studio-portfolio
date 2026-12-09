@@ -1,0 +1,28 @@
+# Source: founder's private repository (description only). Client intentionally not named.
+published: true
+order: 81
+status: commercial
+year: "2023–2026"
+title: { en: "VR object hunt for corporate events", az: "Korporativ t\u0259dbirl\u0259r \u00fc\u00e7\u00fcn VR axtar\u0131\u015f oyunu" }
+summary: { en: "A quick VR challenge for event guests: find the hidden object in a virtual office as fast as possible, with the time shown on a big screen.", az: "T\u0259dbir qonaqlar\u0131 \u00fc\u00e7\u00fcn q\u0131sa VR yar\u0131\u015f\u0131: virtual ofisd\u0259 gizl\u0259dilmi\u015f \u0259\u015fyan\u0131 m\u00fcmk\u00fcn q\u0259d\u0259r tez tap\u0131n, n\u0259tic\u0259 b\u00f6y\u00fck ekranda g\u00f6r\u00fcn\u00fcr." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
+  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+disciplines: [xr, unity, games, interactive]
+technologies: [Unity, C#, Meta Quest, XR Interaction Toolkit]
+tint: "#3B3550"
+cover: ../../assets/projects/stills/vr-event-1.jpg
+coverAlt: { en: "Guest playing the VR object hunt at a corporate event.", az: "Korporativ t\u0259dbird\u0259 VR axtar\u0131\u015f oyununu oynayan qonaq." }
+sections:
+  overview:
+    en: "Delivered with an event partner for corporate gatherings. Each round is short, the result appears live on a display for the audience, and staff can reset the headset between guests in seconds."
+    az: "Korporativ t\u0259dbirl\u0259r \u00fc\u00e7\u00fcn t\u0259dbir partnyoru il\u0259 birlikd\u0259 haz\u0131rlan\u0131b. H\u0259r raund q\u0131sad\u0131r, n\u0259tic\u0259 tama\u015fa\u00e7\u0131lar \u00fc\u00e7\u00fcn ekranda canl\u0131 g\u00f6r\u00fcn\u00fcr, i\u015f\u00e7il\u0259r is\u0259 qonaqlar aras\u0131nda eyn\u0259yi saniy\u0259l\u0259r \u0259rzind\u0259 s\u0131f\u0131rlaya bilir."
+media:
+  - src: ../../assets/projects/stills/vr-event-1.jpg
+    alt: { en: "Guest playing the VR object hunt at a corporate event.", az: "Korporativ t\u0259dbird\u0259 VR axtar\u0131\u015f oyununu oynayan qonaq." }
+videos:
+  - src: /media/installations/vr-event.mp4
+    poster: /media/installations/vr-event.jpg
+    ratio: 540 / 960
+    title: { en: "VR zone at a corporate event", az: "Korporativ t\u0259dbird\u0259 VR zona" }

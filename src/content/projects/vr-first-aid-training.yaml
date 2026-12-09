@@ -1,0 +1,18 @@
+# Source: founder's private repository (description only). Client intentionally not named.
+published: true
+order: 82
+status: commercial
+year: "2023–2026"
+title: { en: "VR first-aid training", az: "VR ilk yard\u0131m t\u0259limi" }
+summary: { en: "A VR training simulation: control bleeding at a road-crash scene, step by step, in a safe virtual environment.", az: "VR t\u0259lim simulyasiyas\u0131: yol q\u0259zas\u0131 s\u0259hn\u0259sind\u0259 qanaxman\u0131 add\u0131m-add\u0131m dayand\u0131rma\u011f\u0131 t\u0259hl\u00fck\u0259siz virtual m\u00fchitd\u0259 \u00f6yr\u0259nin." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
+  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+disciplines: [xr, unity, software]
+technologies: [Unity, C#, XR Interaction Toolkit]
+tint: "#5A3A3A"
+sections:
+  overview:
+    en: "Trainees practise the correct order of first-aid actions at a realistic road-crash scene. The simulation guides each step and lets the scenario be repeated without risk or consumables."
+    az: "T\u0259lim i\u015ftirak\u00e7\u0131lar\u0131 real g\u00f6r\u00fcn\u0259n yol q\u0259zas\u0131 s\u0259hn\u0259sind\u0259 ilk yard\u0131m add\u0131mlar\u0131n\u0131n d\u00fczg\u00fcn ard\u0131c\u0131ll\u0131\u011f\u0131n\u0131 m\u0259\u015fq edir. Simulyasiya h\u0259r add\u0131m\u0131 y\u00f6nl\u0259ndirir v\u0259 ssenarini risk v\u0259 s\u0259rf material\u0131 olmadan t\u0259krarlama\u011fa imkan verir."

@@ -1,0 +1,28 @@
+# Source: founder's private repository (description only). Client intentionally not named.
+published: true
+order: 87
+status: commercial
+year: "2023–2026"
+title: { en: "Interactive ball game and touch kiosk", az: "\u0130nteraktiv top oyunu v\u0259 toxunma kiosku" }
+summary: { en: "A projection ball game and a touch-screen kiosk made for a draw-style brand at events and a shopping mall.", az: "T\u0259dbirl\u0259r v\u0259 ticar\u0259t m\u0259rk\u0259zi \u00fc\u00e7\u00fcn tiraj tipli brend\u0259 haz\u0131rlanm\u0131\u015f proyeksiya top oyunu v\u0259 toxunma ekranl\u0131 kiosk." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
+  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+disciplines: [games, unity, interactive]
+technologies: [Unity, C#, Touch screens, Projection]
+tint: "#5C2F3A"
+cover: ../../assets/projects/stills/projection-wall-game-1.jpg
+coverAlt: { en: "Projected ball game on a wall at an event stand.", az: "T\u0259dbir stendind\u0259 divara proyeksiya olunan top oyunu." }
+sections:
+  overview:
+    en: "Two pieces for the same brand: a large-format ball game that draws a crowd, and a touch kiosk that runs unattended in a mall."
+    az: "Eyni brend \u00fc\u00e7\u00fcn iki i\u015f: izdiham toplayan b\u00f6y\u00fck formatl\u0131 top oyunu v\u0259 ticar\u0259t m\u0259rk\u0259zind\u0259 n\u0259zar\u0259tsiz i\u015fl\u0259y\u0259n toxunma kiosku."
+media:
+  - src: ../../assets/projects/stills/projection-wall-game-1.jpg
+    alt: { en: "Projected ball game on a wall at an event stand.", az: "T\u0259dbir stendind\u0259 divara proyeksiya olunan top oyunu." }
+videos:
+  - src: /media/installations/projection-wall-game.mp4
+    poster: /media/installations/projection-wall-game.jpg
+    ratio: 540 / 960
+    title: { en: "Projection ball game", az: "Proyeksiya top oyunu" }

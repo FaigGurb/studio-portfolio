@@ -1,0 +1,18 @@
+# Source: founder's private repository (description only). Client intentionally not named.
+published: true
+order: 85
+status: commercial
+year: "2023–2026"
+title: { en: "Transparent touch display experience", az: "\u015e\u0259ffaf toxunma ekran\u0131 t\u0259cr\u00fcb\u0259si" }
+summary: { en: "Interactive content for a transparent touch display at a corporate exhibition, where the physical exhibit stays visible behind the screen.", az: "Korporativ s\u0259rgid\u0259 \u015f\u0259ffaf toxunma ekran\u0131 \u00fc\u00e7\u00fcn interaktiv m\u0259zmun: fiziki eksponat ekran\u0131n arxas\u0131nda g\u00f6r\u00fcn\u0259n qal\u0131r." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
+  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+disciplines: [interactive, unity]
+technologies: [Unity, C#, Transparent touch display]
+tint: "#3A4E5A"
+sections:
+  overview:
+    en: "The layout keeps large areas of the screen clear so the object behind it remains part of the story, while touch reveals information on top."
+    az: "Ekran\u0131n b\u00f6y\u00fck hiss\u0259si bo\u015f saxlan\u0131l\u0131r ki, arxadak\u0131 obyekt hekay\u0259nin bir hiss\u0259si olaraq qals\u0131n, toxunduqda is\u0259 \u00fcz\u0259rind\u0259 m\u0259lumat a\u00e7\u0131l\u0131r."

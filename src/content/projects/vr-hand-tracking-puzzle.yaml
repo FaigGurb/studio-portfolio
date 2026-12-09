@@ -1,0 +1,18 @@
+# Source: founder's private repository (description only). Client intentionally not named.
+published: true
+order: 86
+status: commercial
+year: "2023–2026"
+title: { en: "Branded VR puzzle with hand tracking", az: "\u018fl izl\u0259m\u0259 il\u0259 brend VR tapmacas\u0131" }
+summary: { en: "A VR puzzle for brand activations, played with bare hands, plus a seasonal variant for a holiday campaign.", az: "Brend aktivasiyalar\u0131 \u00fc\u00e7\u00fcn \u00e7\u0131lpaq \u0259ll\u0259rl\u0259 oynanan VR tapmacas\u0131 v\u0259 bayram kampaniyas\u0131 \u00fc\u00e7\u00fcn m\u00f6vs\u00fcmi versiyas\u0131." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
+  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+disciplines: [xr, unity, games, brand]
+technologies: [Unity, C#, XR Interaction Toolkit, Hand tracking]
+tint: "#5C4A2F"
+sections:
+  overview:
+    en: "Hand tracking removes the controller learning curve, which matters when every guest plays only once. The seasonal variant reused the core and changed content and visuals."
+    az: "\u018fl izl\u0259m\u0259 kontrolleri \u00f6yr\u0259nm\u0259 ehtiyac\u0131n\u0131 aradan qald\u0131r\u0131r; h\u0259r qonaq yaln\u0131z bir d\u0259f\u0259 oynad\u0131\u011f\u0131 \u00fc\u00e7\u00fcn bu vacibdir. M\u00f6vs\u00fcmi versiyada \u0259sas mexanika saxlan\u0131l\u0131b, m\u0259zmun v\u0259 vizual d\u0259yi\u015fdirilib."

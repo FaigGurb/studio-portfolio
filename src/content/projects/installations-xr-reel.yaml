@@ -70,4 +70,65 @@ videos:
   - src: /media/installations/vr-event.mp4
     poster: /media/installations/vr-event.jpg
     ratio: 540 / 960
-    title: { en: "VR zone at a corporate event", az: "Korporativ tədbirdə VR zona" }
+    title: { en: "VR zone at a corporate event (with an event partner)", az: "Korporativ tədbirdə VR zona (tədbir partnyoru ilə)" }
+  - src: /media/installations/tv-motion-game.mp4
+    poster: /media/installations/tv-motion-game.jpg
+    ratio: 540 / 960
+    title: { en: "Motion-controlled TV game", az: "H\u0259r\u0259k\u0259tl\u0259 idar\u0259 olunan TV oyunu" }
+  - src: /media/installations/projection-wall-game.mp4
+    poster: /media/installations/projection-wall-game.jpg
+    ratio: 540 / 960
+    title: { en: "Projection ball game", az: "Proyeksiya top oyunu" }
+  - src: /media/installations/slot-car-track.mp4
+    poster: /media/installations/slot-car-track.jpg
+    ratio: 540 / 960
+    title: { en: "Interactive race track", az: "\u0130nteraktiv yar\u0131\u015f treki" }
+  - src: /media/installations/vr-chair.mp4
+    poster: /media/installations/vr-chair.jpg
+    ratio: 832 / 464
+    title: { en: "Seated VR ride at an outdoor event", az: "A\u00e7\u0131q t\u0259dbird\u0259 oturaq VR t\u0259cr\u00fcb\u0259si" }
+  - src: /media/installations/outdoor-runner.mp4
+    poster: /media/installations/outdoor-runner.jpg
+    ratio: 1024 / 576
+    title: { en: "Runner game on an outdoor screen", az: "A\u00e7\u0131q ekranda qa\u00e7\u0131\u015f oyunu" }
+  - src: /media/installations/wall-display.mp4
+    poster: /media/installations/wall-display.jpg
+    ratio: 540 / 960
+    title: { en: "Interactive wall display", az: "\u0130nteraktiv divar ekran\u0131" }
+media:
+  - src: ../../assets/projects/stills/touch-wall-1.jpg
+    alt: { en: "Multi-screen touch wall in use.", az: "\u0130stifad\u0259d\u0259 olan \u00e7oxekranl\u0131 toxunma divar\u0131." }
+  - src: ../../assets/projects/stills/map-table-1.jpg
+    alt: { en: "Interactive map table.", az: "\u0130nteraktiv x\u0259rit\u0259 masas\u0131." }
+  - src: ../../assets/projects/stills/vr-headset-1.jpg
+    alt: { en: "Visitor in a VR headset.", az: "VR eyn\u0259kli ziyar\u0259t\u00e7i." }
+  - src: ../../assets/projects/stills/floor-projection-1.jpg
+    alt: { en: "Floor and wall projection game.", az: "D\u00f6\u015f\u0259m\u0259 v\u0259 divar proyeksiya oyunu." }
+  - src: ../../assets/projects/stills/branded-game-1.jpg
+    alt: { en: "Branded catch game at an event.", az: "T\u0259dbird\u0259 brend tutma oyunu." }
+  - src: ../../assets/projects/stills/bike-race-1.jpg
+    alt: { en: "Pedal-powered racing installation.", az: "Pedalla i\u015fl\u0259y\u0259n yar\u0131\u015f instalyasiyas\u0131." }
+  - src: ../../assets/projects/stills/touch-table-1.jpg
+    alt: { en: "Touch table at an event stand.", az: "T\u0259dbir stendind\u0259 toxunma masas\u0131." }
+  - src: ../../assets/projects/stills/immersive-room-1.jpg
+    alt: { en: "Immersive projection room.", az: "\u0130mmersiv proyeksiya ota\u011f\u0131." }
+  - src: ../../assets/projects/stills/ar-tablet-1.jpg
+    alt: { en: "Tablet AR over a physical model.", az: "Fiziki maket \u00fcz\u0259rind\u0259 plan\u015fet AR." }
+  - src: ../../assets/projects/stills/vr-orchard-1.jpg
+    alt: { en: "VR harvest game at an event.", az: "T\u0259dbird\u0259 VR m\u0259hsul y\u0131\u011fma oyunu." }
+  - src: ../../assets/projects/stills/vr-training-1.jpg
+    alt: { en: "VR training scene.", az: "VR t\u0259lim s\u0259hn\u0259si." }
+  - src: ../../assets/projects/stills/vr-event-1.jpg
+    alt: { en: "VR zone at a corporate event.", az: "Korporativ t\u0259dbird\u0259 VR zona." }
+  - src: ../../assets/projects/stills/tv-motion-game-1.jpg
+    alt: { en: "Motion-controlled TV game.", az: "H\u0259r\u0259k\u0259tl\u0259 idar\u0259 olunan TV oyunu." }
+  - src: ../../assets/projects/stills/projection-wall-game-1.jpg
+    alt: { en: "Projection ball game.", az: "Proyeksiya top oyunu." }
+  - src: ../../assets/projects/stills/slot-car-track-1.jpg
+    alt: { en: "Interactive race track.", az: "\u0130nteraktiv yar\u0131\u015f treki." }
+  - src: ../../assets/projects/stills/vr-chair-1.jpg
+    alt: { en: "Seated VR ride at an outdoor event.", az: "A\u00e7\u0131q t\u0259dbird\u0259 oturaq VR t\u0259cr\u00fcb\u0259si." }
+  - src: ../../assets/projects/stills/outdoor-runner-1.jpg
+    alt: { en: "Runner game on an outdoor screen.", az: "A\u00e7\u0131q ekranda qa\u00e7\u0131\u015f oyunu." }
+  - src: ../../assets/projects/stills/wall-display-1.jpg
+    alt: { en: "Interactive wall display.", az: "\u0130nteraktiv divar ekran\u0131." }

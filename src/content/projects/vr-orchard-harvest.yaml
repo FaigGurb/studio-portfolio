@@ -1,0 +1,32 @@
+# Source: founder's private repository (description only). Client intentionally not named.
+published: true
+order: 80
+status: commercial
+year: "2023–2026"
+title: { en: "VR orchard harvest game", az: "VR ba\u011f m\u0259hsul y\u0131\u011f\u0131m\u0131 oyunu" }
+summary: { en: "A timed VR game: walk an orchard, pick fruit by hand and fill the basket before the clock runs out.", az: "Vaxta qar\u015f\u0131 VR oyunu: ba\u011fda g\u0259zin, meyv\u0259ni \u0259ll\u0259 y\u0131\u011f\u0131n v\u0259 vaxt bitm\u0259d\u0259n s\u0259b\u0259ti doldurun." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
+  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+disciplines: [xr, unity, games]
+technologies: [Unity, C#, XR Interaction Toolkit, Hand tracking, Meta Quest]
+tint: "#3E5A3A"
+cover: ../../assets/projects/stills/vr-orchard-shot-1.jpg
+coverAlt: { en: "Orchard scene in VR with a countdown timer.", az: "Geri say\u0131m taymeri il\u0259 VR ba\u011f s\u0259hn\u0259si." }
+sections:
+  overview:
+    en: "Built for brand events, the game puts a visitor in a full orchard in under a minute. Hand tracking replaces controllers, so first-time players understand it instantly, and a short timer keeps the queue moving."
+    az: "Brend t\u0259dbirl\u0259ri \u00fc\u00e7\u00fcn haz\u0131rlanan oyun ziyar\u0259t\u00e7ini bir d\u0259qiq\u0259d\u0259n az m\u00fcdd\u0259td\u0259 tam bir ba\u011fa apar\u0131r. Kontroller \u0259v\u0259zin\u0259 \u0259l izl\u0259m\u0259 istifad\u0259 olunur, buna g\u00f6r\u0259 ilk d\u0259f\u0259 oynayan da d\u0259rhal ba\u015fa d\u00fc\u015f\u00fcr, q\u0131sa taymer is\u0259 n\u00f6vb\u0259ni s\u00fcr\u0259tli saxlay\u0131r."
+media:
+  - src: ../../assets/projects/stills/vr-orchard-shot-1.jpg
+    alt: { en: "Orchard scene in VR with a countdown timer.", az: "Geri say\u0131m taymeri il\u0259 VR ba\u011f s\u0259hn\u0259si." }
+  - src: ../../assets/projects/stills/vr-orchard-shot-2.jpg
+    alt: { en: "Fruit trees and the collection basket in VR.", az: "VR-da meyv\u0259 a\u011faclar\u0131 v\u0259 y\u0131\u011f\u0131m s\u0259b\u0259ti." }
+  - src: ../../assets/projects/stills/vr-orchard-1.jpg
+    alt: { en: "Player in a VR headset at the event stand.", az: "T\u0259dbir stendind\u0259 VR eyn\u0259kli oyun\u00e7u." }
+videos:
+  - src: /media/installations/vr-orchard.mp4
+    poster: /media/installations/vr-orchard.jpg
+    ratio: 1024 / 450
+    title: { en: "VR harvest game", az: "VR m\u0259hsul y\u0131\u011fma oyunu" }

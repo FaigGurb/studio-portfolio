@@ -1,0 +1,14 @@
+# Source: founder's private repository (description only). Client intentionally not named.
+published: true
+order: 89
+status: commercial
+year: "2023–2026"
+title: { en: "Interactive map application", az: "\u0130nteraktiv x\u0259rit\u0259 t\u0259tbiqi" }
+summary: { en: "A touch-driven interactive map for an exhibition space, with points of interest and content that opens on tap.", az: "S\u0259rgi m\u0259kan\u0131 \u00fc\u00e7\u00fcn toxunma il\u0259 idar\u0259 olunan interaktiv x\u0259rit\u0259: maraq n\u00f6qt\u0259l\u0259ri v\u0259 toxunduqda a\u00e7\u0131lan m\u0259zmun." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
+  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+disciplines: [interactive, unity]
+technologies: [Unity, C#, Touch screens]
+tint: "#3A5C5C"

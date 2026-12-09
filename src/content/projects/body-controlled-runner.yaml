@@ -1,0 +1,18 @@
+# Source: founder's private repository (description only). Client intentionally not named.
+published: true
+order: 83
+status: commercial
+year: "2023–2026"
+title: { en: "Body-controlled endless runner", az: "B\u0259d\u0259nl\u0259 idar\u0259 olunan sonsuz qa\u00e7\u0131\u015f oyunu" }
+summary: { en: "An endless runner played with the whole body: a webcam tracks the player, so jumping and leaning steer the character.", az: "B\u00fct\u00fcn b\u0259d\u0259nl\u0259 oynanan sonsuz qa\u00e7\u0131\u015f oyunu: veb-kamera oyun\u00e7unu izl\u0259yir, tullanmaq v\u0259 \u0259yilm\u0259k personaj\u0131 idar\u0259 edir." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
+  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+disciplines: [games, unity, interactive]
+technologies: [Unity 6, C#, Webcam motion tracking]
+tint: "#2F4A5C"
+sections:
+  overview:
+    en: "Made for public spaces where nobody wants to hold a controller. Motion tracking from a standard webcam keeps the setup cheap and fast to install."
+    az: "He\u00e7 kimin kontroller tutmaq ist\u0259m\u0259diyi ictimai m\u0259kanlar \u00fc\u00e7\u00fcn haz\u0131rlan\u0131b. Adi veb-kamera il\u0259 h\u0259r\u0259k\u0259t izl\u0259m\u0259 qur\u011funu ucuz v\u0259 tez qura\u015fd\u0131r\u0131lan edir."

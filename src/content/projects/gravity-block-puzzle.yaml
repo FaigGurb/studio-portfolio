@@ -1,0 +1,14 @@
+# Source: founder's private repository (description only). Client intentionally not named.
+published: true
+order: 92
+status: prototype
+year: "2023–2026"
+title: { en: "Gravity-flip block puzzle", az: "Qravitasiya \u00e7evirm\u0259li blok tapmacas\u0131" }
+summary: { en: "A hyper-casual block puzzle prototype built around one twist: flipping gravity.", az: "Bir yeniliy\u0259 qurulmu\u015f hiper-kazual blok tapmacas\u0131 prototipi: qravitasiyan\u0131 \u00e7evirm\u0259k." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "A prototype by our founder. Source code is private."
+  az: "Təsisçimizin prototipi. Mənbə kodu gizlidir."
+disciplines: [games, unity, mobile]
+technologies: [Unity, C#]
+tint: "#3A3A5C"
