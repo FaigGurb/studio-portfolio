@@ -87,6 +87,12 @@ const orgLd = {
       // Reveal-on-scroll. Content is visible without JS; motion only when allowed.
       const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Muted demo videos play only while visible, and never with reduced motion.
+      const vids = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+      if (!reduce && 'IntersectionObserver' in window) {
+        const vo = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target as HTMLVideoElement; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.35 });
+        vids.forEach((v) => vo.observe(v));
+      }
       if (reduce || !('IntersectionObserver' in window)) {
         els.forEach((el) => el.classList.add('is-in'));
       } else {

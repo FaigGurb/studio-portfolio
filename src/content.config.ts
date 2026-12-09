@@ -93,6 +93,10 @@ const projects = defineCollection({
           }),
         )
         .default([]),
+      /** Videos served from public/ (e.g. /media/moka/film.mp4). Only footage that is ours. */
+      videos: z
+        .array(z.object({ src: z.string(), poster: z.string().optional(), title: loc, caption: loc.optional(), ratio: z.string().default('16 / 9') }))
+        .default([]),
       /** Facts shown in the side panel, e.g. { label: {en:'Languages'}, value: {en:'AZ · EN · RU'} } */
       facts: z.array(z.object({ label: loc, value: loc })).default([]),
     }),

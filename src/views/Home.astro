@@ -17,8 +17,8 @@ const copy = {
     title: undefined,
     desc: 'A hybrid technology studio in Baku building software products, AI automation, games, Unity and AR/VR experiences for startups, SMEs and enterprise teams.',
     eyebrow: 'Hybrid technology studio · Baku',
-    h1: 'We build software, intelligent systems and interactive worlds.',
-    lead: 'One accountable team for product engineering, AI automation, games and XR. For startups, growing businesses and enterprise teams that would rather not coordinate three agencies.',
+    h1: ['We build software,', 'intelligent systems', 'and interactive worlds.'],
+    lead: 'A founder-led studio in Baku for product engineering, AI automation, games and XR. You work directly with the person who builds, supported by a modern, AI-assisted engineering workflow.',
     viewWork: 'View our work',
     index: [
       ['Software & products', 'Web, mobile and custom platforms'],
@@ -37,9 +37,9 @@ const copy = {
       ['Training or sales must be experienced, not explained.', 'VR and AR simulations, product visualisation and interactive exhibits for spaces, events and devices.'],
     ],
     whyLabel: 'How we are different',
-    whyTitle: 'A small senior studio with a wide technical range.',
+    whyTitle: 'Founder-led, hands-on, with a wide technical range.',
     why: [
-      ['One team, many disciplines', 'Software, game and XR work is planned and built together, so the app, the experience and the backend fit from the start.'],
+      ['Direct technical involvement', 'The founder scopes, designs and builds. No account managers between you and the code; trusted specialists join only when a project needs them.'],
       ['Engineering before decoration', 'We choose the simplest technology that will still hold up in two years, and we tell you when something should not be built.'],
       ['Evidence over adjectives', 'We show real work with honest labels: commercial, concept or prototype. No invented clients or numbers.'],
       ['Built to hand over', 'You receive source code, documentation and access. No lock-in to us.'],
@@ -58,8 +58,8 @@ const copy = {
     title: undefined,
     desc: 'Bakıda startaplar, KOB-lar və korporativ komandalar üçün proqram məhsulları, süni intellektlə avtomatlaşdırma, oyunlar, Unity və AR/VR təcrübələri quran hibrid texnologiya studiyası.',
     eyebrow: 'Hibrid texnologiya studiyası · Bakı',
-    h1: 'Proqram təminatı, ağıllı sistemlər və interaktiv dünyalar qururuq.',
-    lead: 'Məhsul mühəndisliyi, süni intellektlə avtomatlaşdırma, oyunlar və XR üçün vahid, məsuliyyət daşıyan komanda. Üç agentliyi əlaqələndirmək istəməyən startaplar, böyüyən bizneslər və korporativ komandalar üçün.',
+    h1: ['Proqram təminatı,', 'ağıllı sistemlər və', 'interaktiv dünyalar qururuq.'],
+    lead: 'Məhsul mühəndisliyi, süni intellektlə avtomatlaşdırma, oyunlar və XR üzrə Bakıda təsisçinin rəhbərlik etdiyi studiya. Layihəni quran insanla birbaşa işləyirsiniz; müasir, süni intellekt dəstəkli mühəndislik iş axını ilə.',
     viewWork: 'İşlərimizə baxın',
     index: [
       ['Proqram və məhsullar', 'Veb, mobil və xüsusi platformalar'],
@@ -78,9 +78,9 @@ const copy = {
       ['Təlim və ya satış izah edilməməli, yaşanmalıdır.', 'Məkanlar, tədbirlər və cihazlar üçün VR və AR simulyasiyaları, məhsul vizuallaşdırması və interaktiv sərgilər.'],
     ],
     whyLabel: 'Fərqimiz',
-    whyTitle: 'Geniş texniki diapazonlu kiçik, təcrübəli studiya.',
+    whyTitle: 'Təsisçi rəhbərliyində, birbaşa iştirakla, geniş texniki diapazonla.',
     why: [
-      ['Bir komanda, çox istiqamət', 'Proqram, oyun və XR işləri birlikdə planlanır və qurulur; tətbiq, təcrübə və backend əvvəldən bir-birinə uyğun olur.'],
+      ['Birbaşa texniki iştirak', 'Təsisçi həcmi müəyyən edir, dizayn edir və qurur. Sizinlə kod arasında menecer yoxdur; etibarlı mütəxəssislər yalnız layihə tələb edəndə qoşulur.'],
       ['Bəzəkdən əvvəl mühəndislik', 'İki ildən sonra da dayanıqlı qalacaq ən sadə texnologiyanı seçirik və nəyinsə qurulmamalı olduğunu açıq deyirik.'],
       ['Sifətlər yox, sübutlar', 'Real işləri dürüst etiketlərlə göstəririk: kommersiya, konsept və ya prototip. Uydurulmuş müştəri və rəqəm yoxdur.'],
       ['Təhvil vermək üçün qurulur', 'Mənbə kodu, sənədlər və girişlər sizdə qalır. Bizdən asılılıq yoxdur.'],
@@ -103,15 +103,15 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.n
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-main">
-        <p class="label">{copy.eyebrow}</p>
-        <h1 class="display">{copy.h1}</h1>
-        <p class="lead">{copy.lead}</p>
-        <div class="row">
+        <p class="label rise" style="--i:0">{copy.eyebrow}</p>
+        <h1 class="display">{copy.h1.map((l, i) => <span class="line-in" style={`--i:${i}`}><span>{l}</span></span>)}</h1>
+        <p class="lead rise" style="--i:3">{copy.lead}</p>
+        <div class="row rise" style="--i:4">
           <a class="btn" href={href(locale, '/contact/')}>{t(locale, 'nav.cta')} <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href={href(locale, '/work/')}>{copy.viewWork}</a>
         </div>
       </div>
-      <ol class="index" role="list">
+      <ol class="index rise" role="list" style="--i:5">
         {copy.index.map(([a, b], i) => (
           <li><span class="label">0{i + 1}</span><span class="idx-title">{a}</span><span class="idx-sub muted">{b}</span></li>
         ))}
@@ -151,7 +151,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.n
     </div>
   </section>
 
-  <section class="section why" aria-labelledby="why-title">
+  <section class="section why band-dark" aria-labelledby="why-title">
     <div class="container">
       <div class="section-head">
         <p class="label">{copy.whyLabel}</p>
@@ -189,7 +189,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.n
   @media (min-width: 1000px) { .hero-grid { grid-template-columns: 8fr 4fr; align-items: end; } }
   .hero h1 { margin: var(--s-5) 0 var(--s-6); max-width: 16ch; }
   .row { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
-  .index { border-top: 1px solid var(--line-strong); }
+  .index { border-top: 1px solid var(--metal); }
   .index li { display: grid; grid-template-columns: 2.5rem 1fr; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
   .idx-title { font-weight: 560; }
   .idx-sub { grid-column: 2; font-size: var(--step--1); }
@@ -218,6 +218,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.n
   .steps { display: grid; gap: var(--s-5); counter-reset: s; }
   @media (min-width: 760px) { .steps { grid-template-columns: repeat(4, 1fr); } }
   .steps li { padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--radius-lg); min-height: 11rem; display: grid; align-content: start; gap: var(--s-2); }
-  .num { font-family: var(--font-display); font-size: var(--step-3); color: var(--accent); line-height: 1; margin-bottom: var(--s-4); }
+  .num { font-family: var(--font-display); font-size: var(--step-3); color: var(--metal); line-height: 1; margin-bottom: var(--s-4); }
   .steps p { margin: 0; }
 </style>

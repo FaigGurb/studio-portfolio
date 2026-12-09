@@ -16,6 +16,7 @@
   --line-strong: rgb(19 19 18 / 0.28);
   --accent: #1d5a4c;         /* "Caspian" green, 7.4:1 on --paper */
   --accent-soft: #d7e4df;
+  --metal: #8c7a5e;          /* muted bronze, for hairlines and numerals only */
   --focus: #1d5a4c;
   --warn: #8a4b14;
   --invert-bg: #131312;
@@ -66,6 +67,7 @@
     --line-strong: rgb(238 235 228 / 0.3);
     --accent: #86c2b1;
     --accent-soft: #1b2e29;
+    --metal: #b8a582;
     --focus: #86c2b1;
     --warn: #e0a96d;
     --invert-bg: #eeebe4;
@@ -194,11 +196,25 @@ ul[role='list'], ol[role='list'] { list-style: none; margin: 0; padding: 0; }
   font-size: var(--step--1); color: var(--ink-2); background: transparent;
 }
 
-/* ---------- Reveal (progressive; only when JS + motion allowed) ---------- */
+/* ---------- Motion system (progressive; only when JS + motion allowed) ----------
+   reveal: fade-up · mask: image wipes up from a clip · rise: hero entrance, staggered by --i */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
+  .js [data-reveal='mask'] { opacity: 1; transform: none; clip-path: inset(12% 0 0 0 round var(--radius-lg)); transition: clip-path 900ms var(--ease); }
+  .js [data-reveal='mask'] img, .js [data-reveal='mask'] video { transform: scale(1.06); transition: transform 1200ms var(--ease); }
+  .js [data-reveal='mask'].is-in { clip-path: inset(0 0 0 0 round var(--radius-lg)); }
+  .js [data-reveal='mask'].is-in img, .js [data-reveal='mask'].is-in video { transform: none; }
+  .rise { animation: rise 900ms var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
+  .line-in { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .line-in > span { display: block; animation: line 1000ms var(--ease) both; animation-delay: calc(var(--i, 0) * 110ms); }
+  @keyframes line { from { transform: translateY(105%); } to { transform: none; } }
 }
+
+/* Dark editorial band, used to set rhythm between light sections */
+.band-dark { background: #141413; color: #ece9e2; --ink: #ece9e2; --ink-2: #cfcbc2; --muted: #a29e96; --line: rgb(236 233 226 / 0.12); --line-strong: rgb(236 233 226 / 0.3); --paper-2: #1d1d1b; --accent: #9fd0c1; --focus: #9fd0c1; }
+.band-dark + .section { border-top: 0; }
 
 /* ---------- Placeholder notice ---------- */
 .notice {

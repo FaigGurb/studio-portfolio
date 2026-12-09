@@ -96,3 +96,12 @@ media:
     alt:
       en: Store and signage applications from the MOKA concept.
       az: MOKA konseptinin mağaza və lövhə tətbiqləri.
+
+videos:
+  - src: /media/moka/logo-1x1.mp4
+    poster: /media/moka/logo-poster.jpg
+    ratio: 1 / 1
+    title: { en: Logo animation, az: Loqo animasiyası }
+    caption:
+      en: The four brewer shapes assemble into the wordmark and the signature line draws through them.
+      az: Dörd alət forması loqoya birləşir və imza xətti onların arasından keçir.

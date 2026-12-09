@@ -21,11 +21,12 @@ const toc = [
   ...textSections.filter((x) => x.text).map((x) => x.k),
   ...(objectives?.length ? ['objectives'] : []),
   ...(d.labDemo ? ['demo'] : []),
+  ...(d.videos.length ? ['video'] : []),
   ...(d.media.length ? ['media'] : []),
 ];
-const order = ['overview', 'challenge', 'objectives', 'solution', 'demo', 'design', 'ux', 'architecture', 'implementation', 'demos', 'results', 'media'];
+const order = ['overview', 'challenge', 'objectives', 'solution', 'video', 'demo', 'design', 'ux', 'architecture', 'implementation', 'demos', 'results', 'media'];
 toc.sort((a, b) => order.indexOf(a) - order.indexOf(b));
-const tocLabel = (k: string) => (k === 'demo' ? (locale === 'az' ? 'Canlı demo' : 'Try it') : t(locale, `cs.${k}` as UIKey));
+const tocLabel = (k: string) => (k === 'demo' ? (locale === 'az' ? 'Canlı demo' : 'Try it') : k === 'video' ? (locale === 'az' ? 'Video' : 'Film') : t(locale, `cs.${k}` as UIKey));
 
 const all = await getProjects();
 const next = all[(all.findIndex((p) => p.id === project.id) + 1) % all.length];
@@ -52,7 +53,7 @@ const ld = [{
     </header>
 
     {d.cover && (
-      <div class="container cover">
+      <div class="container cover" data-reveal="mask">
         <Image src={d.cover} alt={L(d.coverAlt) ?? ''} widths={[800, 1280, 1920]} sizes="(min-width: 1320px) 1272px, 100vw" loading="eager" fetchpriority="high" />
       </div>
     )}
@@ -89,10 +90,20 @@ const ld = [{
           if (k === 'demo') return d.labDemo ? (
             <section id="demo" class="block wide"><h2 class="h3">{tocLabel('demo')}</h2><LabDemo name={d.labDemo} locale={locale} /></section>
           ) : null;
+          if (k === 'video') return d.videos.length ? (
+            <section id="video" class="block wide"><h2 class="h3">{tocLabel('video')}</h2>
+              <div class="films">{d.videos.map((v) => (
+                <figure class="film" data-reveal="mask">
+                  <video src={v.src} poster={v.poster} style={`aspect-ratio:${v.ratio}`} muted loop playsinline preload="none" controls aria-label={L(v.title)} data-autoplay></video>
+                  <figcaption><span class="label">{L(v.title)}</span>{v.caption && <span class="muted"> {L(v.caption)}</span>}</figcaption>
+                </figure>
+              ))}</div>
+            </section>
+          ) : null;
           if (k === 'media') return d.media.length ? (
             <section id="media" class="block wide"><h2 class="h3">{t(locale, 'cs.media')}</h2>
               <div class="gallery">{d.media.map((m) => (
-                <figure><Image src={m.src} alt={L(m.alt)!} widths={[640, 1024, 1600]} sizes="(min-width: 1100px) 860px, 100vw" loading="lazy" />{m.caption && <figcaption class="muted">{L(m.caption)}</figcaption>}</figure>
+                <figure data-reveal="mask"><Image src={m.src} alt={L(m.alt)!} widths={[640, 1024, 1600]} sizes="(min-width: 1100px) 860px, 100vw" loading="lazy" />{m.caption && <figcaption class="muted">{L(m.caption)}</figcaption>}</figure>
               ))}</div>
             </section>
           ) : null;
@@ -134,6 +145,10 @@ const ld = [{
   .block { margin-bottom: var(--s-8); scroll-margin-top: 90px; }
   .block h2 { margin-bottom: var(--s-4); }
   .objectives { padding-left: 1.2em; display: grid; gap: var(--s-2); color: var(--ink-2); max-width: 40rem; }
+  .films { display: grid; gap: var(--s-6); }
+  .film { margin: 0; }
+  .film video { width: 100%; max-height: 80vh; object-fit: cover; border-radius: var(--radius-lg); background: #111; }
+  .film figcaption { margin-top: var(--s-3); font-size: var(--step--1); }
   .gallery { display: grid; gap: var(--s-6); }
   .gallery figure { margin: 0; }
   .gallery :global(img) { width: 100%; border-radius: var(--radius-lg); background: var(--paper-2); }

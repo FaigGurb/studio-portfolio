@@ -31,20 +31,22 @@ export const site = {
   },
   contact: {
     email: {
-      value: 'hello@your-domain.az',
-      href: 'mailto:hello@your-domain.az',
-      placeholder: true,
+      // TEMPORARY: personal address until a studio domain email exists. Change only here.
+      value: 'qurbanlifaiq1@gmail.com',
+      href: 'mailto:qurbanlifaiq1@gmail.com',
+      placeholder: false,
     },
     whatsapp: {
       // International format without "+" or spaces, e.g. 994501234567
-      value: '+994 XX XXX XX XX',
-      href: 'https://wa.me/994000000000',
-      placeholder: true,
+      value: '+994 55 583 44 64',
+      href: 'https://wa.me/994555834464',
+      placeholder: false,
     },
     linkedin: {
-      value: 'LinkedIn',
-      href: 'https://www.linkedin.com/company/your-studio',
-      placeholder: true,
+      // Founder's personal profile (no company page yet). "ı" is percent-encoded.
+      value: 'Faiq Qurbanlı',
+      href: 'https://www.linkedin.com/in/faiq-qurbanl%C4%B1-ba2aa627a/',
+      placeholder: false,
     },
     github: {
       value: 'github.com/FaigGurb',
