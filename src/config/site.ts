@@ -19,9 +19,9 @@ export interface Channel {
 }
 
 export const site = {
-  /** Working name. Final brand name pending owner's decision. */
-  name: 'Qurbanli Studio',
-  shortName: 'Qurbanli',
+  /** PROVISIONAL brand name (set 2026-12-09). Change only here; used site-wide. */
+  name: 'TriTurn Studio',
+  shortName: 'TriTurn',
   /** Founded / based */
   city: { en: 'Baku, Azerbaijan', az: 'Bakı, Azərbaycan' },
   foundedYear: 2026,

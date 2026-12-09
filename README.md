@@ -1,6 +1,6 @@
 # studio-portfolio
 
-Official website of **Qurbanli Studio** (working name), a hybrid technology studio in Baku: software and digital products, AI and automation, games and Unity, AR/VR/XR and interactive experiences.
+Official website of **TriTurn Studio** (provisional name, set in `src/config/site.ts`), a hybrid technology studio in Baku: software and digital products, AI and automation, games and Unity, AR/VR/XR and interactive experiences.
 
 - **Stack:** [Astro](https://astro.build) 7, static output, TypeScript, no client framework. Self-hosted fonts.
 - **Languages:** English (default, `/`) and Azerbaijani (`/az/`), with `hreflang`, canonical URLs and a bilingual sitemap.
@@ -54,4 +54,4 @@ See [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md). Adding a project is one YAML
 
 This site never shows invented clients, metrics, testimonials or results. Every project carries a status (commercial, concept, prototype, …). Contact channels marked `placeholder: true` in `src/config/site.ts` render as "coming soon", never as working links.
 
-© Qurbanli Studio. All rights reserved. Source is published for transparency; content and brand assets are not licensed for reuse.
+© TriTurn Studio. All rights reserved. Source is published for transparency; content and brand assets are not licensed for reuse.
