@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CTA from '../components/CTA.astro';
 import { getProjects } from '../lib/projects';
-import { href, pick, t, type Locale } from '../i18n';
+import { href, t, type Locale } from '../i18n';
 import { site } from '../config/site';
 
 interface Props { locale: Locale }
@@ -100,90 +100,93 @@ const copy = {
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: new URL('/', Astro.site).href, inLanguage: ['en', 'az'] }];
 ---
 <Base locale={locale} description={copy.desc} jsonLd={ld}>
-  <section class="hero">
+  <section class="hero band-dark">
     <div class="container hero-grid">
       <div class="hero-main">
-        <p class="label rise" style="--i:0">{copy.eyebrow}</p>
-        <h1 class="display">{copy.h1.map((l, i) => <span class="line-in" style={`--i:${i}`}><span>{l}</span></span>)}</h1>
-        <p class="lead rise" style="--i:3">{copy.lead}</p>
-        <div class="row rise" style="--i:4">
-          <a class="btn" href={href(locale, '/contact/')}>{t(locale, 'nav.cta')} <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="label label--tick rise" style="--i:0">{copy.eyebrow}</p>
+        <h1 class="mega">{copy.h1.map((l, i) => <span class:list={['line-in', { hl: i === copy.h1.length - 1 }]} style={`--i:${i}`}><span>{l}</span> </span>)}</h1>
+      </div>
+      <figure class="hero-media rise" style="--i:3">
+        <video src="/media/installations/showreel.mp4" poster="/media/installations/showreel.jpg" width="1024" height="576" muted loop playsinline preload="none" data-autoplay aria-label={locale === 'az' ? 'Seçilmiş instalyasiya və XR işlərindən montaj' : 'Montage of selected installation and XR work'}></video>
+        <button class="vp" type="button" data-toggle aria-pressed="false" aria-label={locale === 'az' ? 'Videonu dayandır / oynat' : 'Pause / play video'}><span aria-hidden="true"></span></button>
+        <figcaption class="label">{locale === 'az' ? 'Real layihələrdən görüntülər · 2023–2026' : 'Footage from real projects · 2023–2026'}</figcaption>
+      </figure>
+      <div class="hero-side rise" style="--i:4">
+        <p class="lead">{copy.lead}</p>
+        <div class="row">
+          <a class="btn btn--accent" href={href(locale, '/contact/')}>{t(locale, 'nav.cta')} <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href={href(locale, '/work/')}>{copy.viewWork}</a>
         </div>
       </div>
-      <ol class="index rise" role="list" style="--i:5">
+    </div>
+    <div class="container">
+      <ol class="index" role="list">
         {copy.index.map(([a, b], i) => (
-          <li><span class="label">0{i + 1}</span><span class="idx-title">{a}</span><span class="idx-sub muted">{b}</span></li>
+          <li data-reveal style={`transition-delay:${i * 70}ms`}><span class="label">0{i + 1}</span><span class="idx-title">{a}</span><span class="idx-sub">{b}</span></li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="reel" aria-label={locale === 'az' ? 'Seçilmiş işlərdən video' : 'Showreel of selected work'}>
-    <div class="container">
-      <figure data-reveal="mask">
-        <video src="/media/installations/showreel.mp4" poster="/media/installations/showreel.jpg" muted loop playsinline preload="none" controls data-autoplay aria-label={locale === 'az' ? 'Seçilmiş instalyasiya və XR işlərindən montaj' : 'Montage of selected installation and XR work'}></video>
-        <figcaption class="label">{locale === 'az' ? 'Real layihələrdən görüntülər · 2023–2026' : 'Footage from real projects · 2023–2026'}</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="work-title">
+  <section class="section work" aria-labelledby="work-title">
     <div class="container">
       <div class="section-head">
-        <p class="label">{copy.workLabel}</p>
-        <h2 id="work-title" class="h2">{copy.workTitle}</h2>
+        <p class="label label--tick">{copy.workLabel}</p>
+        <h2 id="work-title" class="h1">{copy.workTitle}</h2>
       </div>
       <div class="work-grid">
         {featured.map((p, i) => <div class="w-feature"><ProjectCard project={p} locale={locale} size="large" eager={i === 0} /></div>)}
-        {rest.map((p) => <div class="w-item"><ProjectCard project={p} locale={locale} /></div>)}
+        {rest.map((p, i) => <div class="w-item"><ProjectCard project={p} locale={locale} index={i} /></div>)}
       </div>
       <div class="work-foot">
         <p class="muted">{t(locale, 'work.documenting')}</p>
-        <a class="link-arrow" href={href(locale, '/work/')}>{t(locale, 'work.all')} →</a>
+        <a class="btn" href={href(locale, '/work/')}>{t(locale, 'work.all')} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="problems-title">
+  <section class="section surface-blue problems-band" aria-labelledby="problems-title">
     <div class="container">
       <div class="section-head">
-        <p class="label">{copy.problemsLabel}</p>
-        <h2 id="problems-title" class="h2">{copy.problemsTitle}</h2>
+        <p class="label label--tick">{copy.problemsLabel}</p>
+        <h2 id="problems-title" class="h1">{copy.problemsTitle}</h2>
       </div>
       <ol class="problems" role="list">
         {copy.problems.map(([q, a], i) => (
-          <li data-reveal><span class="label">0{i + 1}</span><h3 class="h4">{q}</h3><p>{a}</p></li>
+          <li data-reveal><span class="pnum">0{i + 1}</span><h3 class="h3">{q}</h3><p>{a}</p></li>
         ))}
       </ol>
-      <p class="more"><a class="link-arrow" href={href(locale, '/services/')}>{t(locale, 'nav.services')} →</a></p>
+      <p class="more"><a class="btn btn--accent" href={href(locale, '/services/')}>{t(locale, 'nav.services')} <span class="arrow" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
-  <section class="section why band-dark" aria-labelledby="why-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="label">{copy.whyLabel}</p>
-        <h2 id="why-title" class="h2">{copy.whyTitle}</h2>
+  <section class="section why" aria-labelledby="why-title">
+    <div class="container why-wrap">
+      <div class="why-main">
+        <div class="section-head single">
+          <p class="label label--tick">{copy.whyLabel}</p>
+          <h2 id="why-title" class="h1">{copy.whyTitle}</h2>
+        </div>
+        <ul class="why-grid" role="list">
+          {copy.why.map(([h, p]) => <li data-reveal><h3 class="h4">{h}</h3><p class="muted">{p}</p></li>)}
+        </ul>
       </div>
-      <ul class="why-grid" role="list">
-        {copy.why.map(([h, p]) => <li data-reveal><h3 class="h4">{h}</h3><p class="muted">{p}</p></li>)}
-      </ul>
-      <aside class="founder" data-reveal>
+      <aside class="founder band-dark" data-reveal>
+        <p class="label label--tick">{locale === 'az' ? 'Təsisçi' : 'Founder'}</p>
         <p class="h3">{copy.founder}</p>
         <a class="link-arrow" href={href(locale, '/about/')}>{copy.founderLink} →</a>
       </aside>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="process-title">
+  <section class="section process" aria-labelledby="process-title">
     <div class="container">
       <div class="section-head">
-        <p class="label">{copy.processLabel}</p>
+        <p class="label label--tick">{copy.processLabel}</p>
         <h2 id="process-title" class="h2">{copy.processTitle}</h2>
       </div>
       <ol class="steps" role="list">
-        {copy.steps.map(([h, p], i) => <li data-reveal><span class="num">{String(i + 1).padStart(2, '0')}</span><h3 class="h4">{h}</h3><p class="muted">{p}</p></li>)}
+        {copy.steps.map(([h, p], i) => <li data-reveal style={`transition-delay:${i * 80}ms`}><span class="num">{String(i + 1).padStart(2, '0')}</span><h3 class="h4">{h}</h3><p class="muted">{p}</p></li>)}
       </ol>
       <p class="more"><a class="link-arrow" href={href(locale, '/process/')}>{copy.processLink} →</a></p>
     </div>
@@ -192,45 +195,74 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.n
   <CTA locale={locale} />
 </Base>
 
-<style>
-  .hero { padding-block: clamp(3.5rem, 2rem + 7vw, 8.5rem) clamp(3rem, 2rem + 5vw, 6.5rem); border-bottom: 1px solid var(--line); }
-  .hero-grid { display: grid; gap: var(--s-8); }
-  @media (min-width: 1000px) { .hero-grid { grid-template-columns: 8fr 4fr; align-items: end; } }
-  .hero h1 { margin: var(--s-5) 0 var(--s-6); max-width: 16ch; }
-  .row { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
-  .index { border-top: 1px solid var(--metal); }
-  .index li { display: grid; grid-template-columns: 2.5rem 1fr; padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
-  .idx-title { font-weight: 560; }
-  .idx-sub { grid-column: 2; font-size: var(--step--1); }
+<script>
+  // Hero loop: decorative, muted, user can pause; static poster with reduced motion.
+  document.querySelectorAll<HTMLButtonElement>('.hero-media [data-toggle]').forEach((b) => {
+    const v = b.parentElement!.querySelector('video')!;
+    const sync = () => { b.setAttribute('aria-pressed', String(v.paused)); b.classList.toggle('paused', v.paused); };
+    v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+    b.addEventListener('click', () => { if (v.paused) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
+  });
+</script>
 
-  .reel { padding-top: var(--s-8); }
-  .reel figure { margin: 0; }
-  .reel video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-lg); background: #111; }
-  .reel figcaption { margin-top: var(--s-3); }
-  .work-grid { display: grid; gap: var(--s-8) var(--s-5); grid-template-columns: 1fr; }
+<style>
+  .hero { padding-block: clamp(3rem, 1.5rem + 6vw, 7.5rem) clamp(2.5rem, 1.5rem + 4vw, 5rem); overflow: hidden; }
+  .hero-grid { display: grid; gap: var(--s-7) var(--s-7); }
+  @media (min-width: 1000px) {
+    .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: 'main main' 'side media'; align-items: end; }
+    .hero-main { grid-area: main; } .hero-media { grid-area: media; } .hero-side { grid-area: side; }
+  }
+  .hero h1 { margin-top: var(--s-5); max-width: 15ch; }
+  .hero h1 .line-in { display: block; }
+  .hero-side .lead { color: var(--ink-2); max-width: 34em; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .hero-media { position: relative; margin: 0; }
+  .hero-media video { width: 100%; height: auto; aspect-ratio: 1024 / 576; object-fit: cover; border-radius: var(--radius-lg); background: var(--c-ink-2); }
+  .hero-media figcaption { margin-top: var(--s-3); }
+  .vp { position: absolute; right: var(--s-3); top: var(--s-3); width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: rgb(17 21 34 / 0.72); backdrop-filter: blur(6px); cursor: pointer; display: grid; place-items: center; }
+  .vp span { width: 0.7rem; height: 0.8rem; border-inline: 3px solid var(--c-lime); }
+  .vp.paused span { width: 0; height: 0; border: 0; border-left: 0.75rem solid var(--c-lime); border-block: 0.45rem solid transparent; margin-left: 3px; }
+  .index { margin-top: clamp(3rem, 2rem + 4vw, 5.5rem); display: grid; border-top: 1px solid var(--line-strong); }
+  @media (min-width: 760px) { .index { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .index { grid-template-columns: repeat(4, 1fr); } }
+  .index li { display: grid; gap: var(--s-1); padding: var(--s-5) var(--s-5) var(--s-5) 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 1100px) { .index li { border-bottom: 0; } .index li + li { padding-left: var(--s-5); border-left: 1px solid var(--line); } }
+  .index .label { color: var(--c-lime); }
+  .idx-title { font-family: var(--font-display); font-stretch: 112%; font-weight: 640; font-size: var(--step-1); letter-spacing: -0.015em; }
+  .idx-sub { font-size: var(--step--1); color: var(--muted); }
+
+  .section-head.single { grid-template-columns: 1fr; }
+  .work .section-head h2 { max-width: 20ch; }
+  .work-grid { display: grid; gap: var(--s-9) var(--s-6); grid-template-columns: 1fr; }
   @media (min-width: 760px) { .work-grid { grid-template-columns: repeat(2, 1fr); } .w-feature { grid-column: 1 / -1; } }
   @media (min-width: 1100px) { .work-grid { grid-template-columns: repeat(3, 1fr); } }
-  .work-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4); margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+  .work-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4); margin-top: var(--s-9); padding-top: var(--s-5); border-top: 1px solid var(--line); }
   .work-foot p { margin: 0; max-width: 60ch; font-size: var(--step--1); }
 
-  .problems { display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
-  .problems li { display: grid; gap: var(--s-2) var(--s-5); padding: var(--s-6) 0; border-bottom: 1px solid var(--line); }
-  @media (min-width: 900px) { .problems li { grid-template-columns: 4fr 4fr 4fr; align-items: baseline; } .problems li .label { grid-column: 1; } }
-  .problems p { margin: 0; color: var(--ink-2); }
-  @media (max-width: 899px) { .problems h3 { margin-top: var(--s-2); } }
-  .more { margin: var(--s-6) 0 0; }
+  .problems { display: grid; border-top: 1px solid var(--line-strong); }
+  .problems li { display: grid; gap: var(--s-3) var(--s-6); padding: var(--s-7) 0; border-bottom: 1px solid var(--line-strong); }
+  @media (min-width: 900px) { .problems li { grid-template-columns: 2fr 6fr 4fr; align-items: start; } }
+  .pnum { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: var(--step-3); line-height: 0.9; color: var(--c-lime); }
+  .problems h3 { max-width: 22ch; }
+  .problems p { margin: 0; color: var(--ink-2); max-width: 40ch; }
+  .more { margin: var(--s-7) 0 0; }
 
+  .why-wrap { display: grid; gap: var(--s-8); }
+  @media (min-width: 1100px) { .why-wrap { grid-template-columns: 8fr 4fr; align-items: end; } }
   .why-grid { display: grid; gap: var(--s-7) var(--s-6); }
   @media (min-width: 760px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .why-grid { grid-template-columns: repeat(4, 1fr); } }
-  .why-grid li { padding-top: var(--s-4); border-top: 1px solid var(--ink); }
+  .why-grid li { padding-top: var(--s-4); border-top: 2px solid var(--ink); }
   .why-grid h3 { margin-bottom: var(--s-3); }
-  .founder { margin-top: var(--s-9); padding: var(--s-7); border-radius: var(--radius-lg); background: var(--paper-2); display: grid; gap: var(--s-5); justify-items: start; }
-  .founder p { margin: 0; max-width: 34ch; }
+  .founder { padding: var(--s-7) var(--s-6); border-radius: var(--radius-lg); display: grid; gap: var(--s-5); justify-items: start; }
+  .founder p { margin: 0; }
+  .founder .h3 { font-size: var(--step-1); line-height: 1.3; }
 
-  .steps { display: grid; gap: var(--s-5); counter-reset: s; }
+  .process { background: var(--paper-2); }
+  .steps { display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
   @media (min-width: 760px) { .steps { grid-template-columns: repeat(4, 1fr); } }
-  .steps li { padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--radius-lg); min-height: 11rem; display: grid; align-content: start; gap: var(--s-2); }
-  .num { font-family: var(--font-display); font-size: var(--step-3); color: var(--metal); line-height: 1; margin-bottom: var(--s-4); }
+  .steps li { padding: var(--s-6) var(--s-5) var(--s-6) 0; display: grid; align-content: start; gap: var(--s-2); }
+  @media (min-width: 760px) { .steps li + li { padding-left: var(--s-5); border-left: 1px solid var(--line); } }
+  @media (max-width: 759px) { .steps li { border-bottom: 1px solid var(--line); } }
+  .num { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: var(--step-4); color: var(--c-blue); line-height: 0.9; margin-bottom: var(--s-4); }
   .steps p { margin: 0; }
 </style>

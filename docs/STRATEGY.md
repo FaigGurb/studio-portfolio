@@ -36,7 +36,7 @@ Differentiators we can substantiate today:
 
 What we deliberately do not claim: team size, client logos, awards, metrics, testimonials.
 
-## 4. Visual direction: premium minimalism + modern technology + quiet luxury
+## 4. Visual direction (superseded 2026-12-10 by docs/DESIGN_SYSTEM.md "Signal")
 
 - Warm paper background, near-black ink, one deep "Caspian" green accent. Dark mode follows the OS.
 - High-contrast optical-size serif (Fraunces) for statements; neutral grotesk (Instrument Sans) for reading; monospace (JetBrains Mono) for metadata, a quiet nod to engineering.

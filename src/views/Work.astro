@@ -26,7 +26,7 @@ const statuses = ['commercial', 'personal', 'internal', 'concept', 'prototype', 
         {usedStatuses.map((s) => <button type="button" class="chip f" aria-pressed="false" data-filter={s}>{t(locale, `status.${s}` as UIKey)}</button>)}
       </div>
       <div class="grid-work">
-        {projects.map((p, i) => <ProjectCard project={p} locale={locale} headingLevel="h2" eager={i < 2} />)}
+        {projects.map((p, i) => <ProjectCard project={p} locale={locale} headingLevel="h2" eager={i < 2} index={i} />)}
       </div>
       <p class="empty muted" hidden aria-live="polite">{t(locale, 'work.empty')}</p>
       <p class="notice documenting">{t(locale, 'work.documenting')}</p>
@@ -44,9 +44,19 @@ const statuses = ['commercial', 'personal', 'internal', 'concept', 'prototype', 
 <style>
   .filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-7); }
   .f { cursor: pointer; min-height: 40px; padding-inline: 1em; background: transparent; }
-  .f[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .grid-work { display: grid; gap: var(--s-8) var(--s-5); }
+  .f[aria-pressed='true'] { background: var(--c-blue); color: #fff; border-color: var(--c-blue); }
+  .f:hover { border-color: var(--ink); }
+  /* Editorial rhythm: rows of 7/5, 4/4/4, 5/7 on a 12-column grid. */
+  .grid-work { display: grid; gap: var(--s-9) var(--s-6); }
   @media (min-width: 760px) { .grid-work { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) {
+    .grid-work { grid-template-columns: repeat(12, 1fr); align-items: start; }
+    .grid-work > :global(article) { grid-column: span 4; }
+    .grid-work > :global(article:nth-of-type(7n + 1)) { grid-column: span 7; }
+    .grid-work > :global(article:nth-of-type(7n + 2)) { grid-column: span 5; margin-top: var(--s-9); }
+    .grid-work > :global(article:nth-of-type(7n + 6)) { grid-column: span 5; }
+    .grid-work > :global(article:nth-of-type(7n + 7)) { grid-column: span 7; }
+  }
   .grid-work > :global([hidden]) { display: none; }
   .documenting { margin-top: var(--s-8); }
   .legend { margin-top: var(--s-6); border-top: 1px solid var(--line); padding-top: var(--s-4); }

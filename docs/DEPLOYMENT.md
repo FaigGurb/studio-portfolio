@@ -29,3 +29,6 @@ Pages project → **Custom domains** → add the domain. Then set `SITE_URL=http
 ## Security headers
 
 `public/_headers` sets CSP, HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and long-term caching for hashed assets in `/_astro/`.
+
+## Current state (2026-12-10)
+Push to `main` → Cloudflare Pages auto-build (~1–2 min) → https://studio-portfolio-egz.pages.dev. Pages per-file limit 25 MiB; largest video `vr-event.mp4` 21.3 MiB. The cloud container cannot reach `*.pages.dev`; verify in a browser.

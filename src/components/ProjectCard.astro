@@ -4,21 +4,30 @@ import StatusBadge from './StatusBadge.astro';
 import { href, pick, t, type Locale } from '../i18n';
 import type { UIKey } from '../i18n/ui';
 import type { Project } from '../lib/projects';
-interface Props { project: Project; locale: Locale; size?: 'large' | 'default'; headingLevel?: 'h2' | 'h3'; eager?: boolean }
-const { project, locale, size = 'default', headingLevel = 'h3', eager = false } = Astro.props;
+interface Props { project: Project; locale: Locale; size?: 'large' | 'default'; headingLevel?: 'h2' | 'h3'; eager?: boolean; index?: number }
+const { project, locale, size = 'default', headingLevel = 'h3', eager = false, index } = Astro.props;
 const d = project.data;
 const H = headingLevel;
 const url = href(locale, `/work/${project.id}/`);
+// Hover preview: only for projects that have both a real cover and a real video.
+const preview = d.cover && d.videos?.[0]?.src;
+// Poster variant gives rhythm across a grid: ink, electric blue, warm white.
+const variant = ['ink', 'blue', 'ink', 'light'][(index ?? [...project.id].reduce((a, c) => a + c.charCodeAt(0), 0)) % 4];
+const discs = d.disciplines.map((x) => t(locale, `disc.${x}` as UIKey));
 ---
-<article class:list={['card', `card--${size}`]} data-status={d.status} data-disciplines={d.disciplines.join(' ')}>
+<article class:list={['card', `card--${size}`, { 'has-cover': !!d.cover }]} data-status={d.status} data-disciplines={d.disciplines.join(' ')}>
   <a href={url} class="media" data-reveal="mask" tabindex="-1" aria-hidden="true" style={d.tint ? `--tint:${d.tint}` : undefined}>
     {d.cover ? (
-      <Image src={d.cover} alt="" widths={[...new Set([480, 800, 1200].filter((x) => x < d.cover!.width).concat(d.cover!.width))]} quality={88} sizes={size === 'large' ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+      <Image src={d.cover} alt="" widths={[...new Set([480, 800, 1200, 1600].filter((x) => x < d.cover!.width).concat(d.cover!.width))]} quality={88} sizes={size === 'large' ? '(min-width: 1000px) 66vw, 100vw' : '(min-width: 1100px) 40vw, (min-width: 760px) 50vw, 100vw'} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
     ) : (
-      <div class="placeholder">
-        <span class="mono">{pick(d.title, locale)}</span>
+      <div class:list={["poster", `poster--${variant}`]}>
+        <span class="p-top label">{typeof index === 'number' ? String(index + 1).padStart(2, '0') : ''}<span>{d.year}</span></span>
+        <span class="p-title">{pick(d.title, locale)}</span>
+        <span class="p-disc label">{discs.join(' / ')}</span>
       </div>
     )}
+    {preview && <video class="preview" muted loop playsinline preload="none" data-preview={preview}></video>}
+    <span class="go" aria-hidden="true">↗</span>
   </a>
   <div class="body">
     <div class="meta">
@@ -27,31 +36,64 @@ const url = href(locale, `/work/${project.id}/`);
     </div>
     <H class="title"><a href={url}>{pick(d.title, locale)}</a></H>
     <p class="summary">{pick(d.summary, locale)}</p>
-    <p class="label discs">{d.disciplines.map((x) => t(locale, `disc.${x}` as UIKey)).join(' · ')}</p>
+    <p class="label discs">{discs.join(' · ')}</p>
   </div>
 </article>
 <style>
   .card { position: relative; display: grid; gap: var(--s-4); align-content: start; }
-  .media { display: block; overflow: hidden; border-radius: var(--radius-lg); background: var(--paper-2); aspect-ratio: 1200 / 630; }
-  @media (min-width: 1000px) { .card--large { grid-template-columns: 8fr 4fr; gap: var(--s-6); align-items: end; } .card--large .body { padding-bottom: var(--s-2); } }
-  .media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-slow) var(--ease); }
-  .card:hover .media :global(img) { transform: scale(1.03); transition-duration: 900ms; }
-  .card .media { transition: border-radius var(--t-med) var(--ease); }
-  .card:hover .media { border-radius: calc(var(--radius-lg) * 2); }
-  .placeholder { width: 100%; height: 100%; display: grid; place-items: center; background:
-      radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--tint, var(--accent)) 55%, transparent), transparent 60%),
-      linear-gradient(160deg, color-mix(in srgb, var(--tint, var(--accent)) 90%, #000), #0e0e0d);
-    color: #f4f2ed; }
-  .placeholder .mono { font-family: var(--font-display); font-size: var(--step-2); letter-spacing: -0.02em; opacity: 0.92; }
+  .media { position: relative; display: block; overflow: hidden; border-radius: var(--radius-lg); background: var(--c-ink); aspect-ratio: 1200 / 630; isolation: isolate; }
+  @media (min-width: 1000px) { .card--large { grid-template-columns: 8fr 4fr; gap: var(--s-7); align-items: end; } .card--large .body { padding-bottom: var(--s-2); } }
+  .media :global(img), .preview { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out), opacity var(--t-med) var(--ease); }
+  .preview { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .card.is-previewing .preview { opacity: 1; }
+  .card:hover .media :global(img) { transform: scale(1.035); }
+
+  /* Typographic poster for projects without publishable imagery. Honest: no fake screenshots. */
+  .poster { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(1rem, 0.6rem + 1.4vw, 1.75rem); color: var(--c-white);
+    background:
+      radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--tint, var(--c-blue)) 85%, transparent), transparent 70%),
+      linear-gradient(150deg, var(--c-ink-2), var(--c-ink) 70%);
+    transition: background-position var(--t-slow) var(--ease); }
+  .poster::after { content: ''; position: absolute; right: clamp(1rem, 0.6rem + 1.4vw, 1.75rem); bottom: clamp(1rem, 0.6rem + 1.4vw, 1.75rem); width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c-lime); }
+  .p-top { display: flex; justify-content: space-between; color: rgb(244 242 235 / 0.7); }
+  .p-title { align-self: end; font-family: var(--font-display); font-stretch: 118%; font-weight: 720; font-size: clamp(1.5rem, 1rem + 1.8vw, 2.6rem); line-height: 0.98; letter-spacing: -0.035em; max-width: 13ch; text-wrap: balance; margin-bottom: var(--s-3); }
+  .card--large .p-title { font-size: clamp(2rem, 1.2rem + 3vw, 4rem); }
+  .p-disc { color: rgb(244 242 235 / 0.7); padding-right: 2rem; }
+  .poster--blue { background: radial-gradient(80% 100% at 100% 0%, #6b7bff, transparent 70%), #3a49ee; }
+  .poster--light { background: radial-gradient(80% 100% at 100% 0%, color-mix(in srgb, var(--tint, var(--c-blue)) 22%, transparent), transparent 70%), var(--c-white-2); color: var(--c-ink); }
+  .poster--light .p-top, .poster--light .p-disc { color: #4a5063; }
+  .poster--light::after { background: var(--c-blue); }
+  .poster--light { box-shadow: inset 0 0 0 1px rgb(17 21 34 / 0.1); }
+  .poster--blue .p-top, .poster--blue .p-disc { color: #eef0ff; }
+  .poster .p-title { transition: transform var(--t-slow) var(--ease-out); }
+  .card:hover .poster .p-title { transform: translateY(-4px); }
+
+  .go { position: absolute; top: var(--s-4); right: var(--s-4); z-index: 2; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; background: var(--c-blue); color: #fff; font-size: 1.1rem; transform: scale(0.6) rotate(-45deg); opacity: 0; transition: transform var(--t-med) var(--ease-out), opacity var(--t-med) var(--ease); }
+  .card:hover .go, .card:focus-within .go { transform: none; opacity: 1; }
+
   .body { display: grid; gap: var(--s-3); align-content: start; }
   .meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
-  .title { font-family: var(--font-display); font-weight: 400; font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.15; }
+  .title { font-family: var(--font-display); font-stretch: 110%; font-weight: 660; font-size: var(--step-2); letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
   .card--large .title { font-size: var(--step-3); }
-  .title a { text-decoration: none; }
+  .title a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size var(--t-med) var(--ease-out), color var(--t-fast) var(--ease); }
   .title a::after { content: ''; position: absolute; inset: 0; }
-  .title a:hover { color: var(--accent); }
+  .card:hover .title a { background-size: 100% 2px; color: var(--accent); }
   .summary { color: var(--ink-2); margin: 0; max-width: 46ch; }
   .discs { margin: 0; }
   .card:focus-within { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: var(--radius-lg); }
   .card :global(a:focus-visible) { outline: none; }
+  @media (prefers-reduced-motion: reduce) { .preview { display: none; } }
 </style>
+<script>
+  // Hover preview: load the project video only when a fine pointer hovers the card.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('video[data-preview]').forEach((v) => {
+      const card = v.closest<HTMLElement>('.card')!;
+      card.addEventListener('mouseenter', () => {
+        if (!v.src) v.src = v.dataset.preview!;
+        v.play().then(() => card.classList.add('is-previewing')).catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => { card.classList.remove('is-previewing'); v.pause(); });
+    });
+  }
+</script>

@@ -15,10 +15,10 @@ const nav = [
 ] as const;
 const isActive = (p: string) => current === p || current.startsWith(p);
 ---
-<header class="site-header">
+<header class="site-header surface-dark">
   <div class="container bar">
     <a class="brand" href={href(locale, '/')} aria-label={`${site.name}, home`}>
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3.5" y="12.5" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="12" r="8.5" fill="currentColor"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3.5" y="12.5" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="12" r="8.5" fill="var(--pop)"/></svg>
       <span>{site.name}</span>
     </a>
 
@@ -42,7 +42,7 @@ const isActive = (p: string) => current === p || current.startsWith(p);
           ),
         )}
       </div>
-      <a class="btn cta" href={href(locale, '/contact/')}>{t(locale, 'nav.cta')}</a>
+      <a class="btn btn--accent cta" href={href(locale, '/contact/')}>{t(locale, 'nav.cta')}</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
         <span class="menu-label" data-open={t(locale, 'nav.menu')} data-close={t(locale, 'nav.close')}>{t(locale, 'nav.menu')}</span>
         <span class="burger" aria-hidden="true"><i></i><i></i></span>
@@ -71,7 +71,7 @@ const isActive = (p: string) => current === p || current.startsWith(p);
     border-bottom: 1px solid var(--line);
   }
   .bar { display: flex; align-items: center; gap: var(--s-5); min-height: 68px; }
-  .brand { display: inline-flex; align-items: center; gap: 0.6em; text-decoration: none; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6em; text-decoration: none; font-family: var(--font-display); font-stretch: 115%; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
   .mark { width: 26px; height: 26px; }
   .nav { margin-left: auto; }
   .nav ul { display: flex; gap: var(--s-1); }

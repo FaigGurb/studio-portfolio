@@ -45,10 +45,10 @@ const ld = [{
 ---
 <Base locale={locale} title={L(d.title)} description={L(d.summary)!} type="article" jsonLd={ld}>
   <article>
-    <header class="cs-head">
+    <header class:list={["cs-head band-dark", { "has-cover": !!d.cover }]}>
       <div class="container">
         <p class="crumbs label"><a href={href(locale, '/work/')}>{t(locale, 'nav.work')}</a> / {d.year}</p>
-        <h1 class="h1">{L(d.title)}</h1>
+        <h1 class="display rise" style="--i:1">{L(d.title)}</h1>
         <p class="lead">{L(d.summary)}</p>
         <StatusBadge status={d.status} locale={locale} withHelp />
         {d.disclaimer && <p class="notice disclaimer"><strong>{locale === 'az' ? 'Qeyd:' : 'Note:'}</strong> {L(d.disclaimer)}</p>}
@@ -56,9 +56,9 @@ const ld = [{
     </header>
 
     {d.cover && (
-      <div class="container cover" data-reveal="mask">
+      <div class="cover-wrap"><div class="container cover" data-reveal="mask">
         <Image src={d.cover} alt={L(d.coverAlt) ?? ''} widths={fit(d.cover.width, [800, 1280, 1920])} sizes={`(min-width: 1320px) ${Math.min(1272, d.cover.width)}px, 100vw`} quality={90} loading="eager" fetchpriority="high" style={`max-width:${d.cover.width}px`} />
-      </div>
+      </div></div>
     )}
 
     <div class="container cs-body">
@@ -119,10 +119,10 @@ const ld = [{
     </div>
 
     {next && next.id !== project.id && (
-      <nav class="next container" aria-label={t(locale, 'work.next')}>
-        <a href={href(locale, `/work/${next.id}/`)}>
-          <span class="label">{t(locale, 'work.next')}</span>
-          <span class="h2">{pick(next.data.title, locale)} →</span>
+      <nav class="next surface-blue" aria-label={t(locale, 'work.next')}>
+        <a class="container" href={href(locale, `/work/${next.id}/`)}>
+          <span class="label label--tick">{t(locale, 'work.next')}</span>
+          <span class="display">{pick(next.data.title, locale)} <span class="arr" aria-hidden="true">→</span></span>
         </a>
       </nav>
     )}
@@ -130,12 +130,19 @@ const ld = [{
   <CTA locale={locale} />
 </Base>
 <style>
-  .cs-head { padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--s-7); }
+  .cs-head { padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) var(--s-8); }
+  .cs-head.has-cover { padding-bottom: clamp(6rem, 4rem + 8vw, 12rem); }
+  .cs-head .lead { color: var(--ink-2); }
+  .cs-head :global(.status-help) { color: var(--muted); }
+  .cs-head .notice { background: var(--c-ink-2); border-color: var(--line-strong); color: var(--ink-2); }
+  .cs-head .notice strong { color: var(--c-lime); }
+  .cover-wrap { margin-top: calc(-1 * clamp(5rem, 3.5rem + 7vw, 10.5rem)); }
   .crumbs a { color: inherit; }
-  .cs-head h1 { margin: var(--s-4) 0 var(--s-5); max-width: 18ch; }
+  .crumbs { color: var(--muted); }
+  .cs-head h1 { margin: var(--s-5) 0 var(--s-5); max-width: 16ch; }
   .cs-head .lead { margin-bottom: var(--s-5); }
   .disclaimer { margin-top: var(--s-5); max-width: 46rem; }
-  .cover :global(img) { display: block; width: 100%; height: auto; margin-inline: auto; border-radius: var(--radius-lg); }
+  .cover :global(img) { display: block; width: 100%; height: auto; margin-inline: auto; border-radius: var(--radius-lg); box-shadow: 0 30px 80px -40px rgb(17 21 34 / 0.6); }
   .cs-body { display: grid; gap: var(--s-8); padding-block: var(--s-9); }
   @media (min-width: 1000px) { .cs-body { grid-template-columns: 4fr 8fr; } .facts { position: sticky; top: 92px; align-self: start; } }
   dl { margin: 0; display: grid; gap: var(--s-4); }
@@ -147,6 +154,8 @@ const ld = [{
   .toc a:hover { color: var(--accent); }
   .block { margin-bottom: var(--s-8); scroll-margin-top: 90px; }
   .block h2 { margin-bottom: var(--s-4); }
+  .block > h2::before { content: ''; display: block; width: 2.5rem; height: 3px; background: var(--c-blue); margin-bottom: var(--s-4); }
+  .facts dd { font-weight: 500; }
   .objectives { padding-left: 1.2em; display: grid; gap: var(--s-2); color: var(--ink-2); max-width: 40rem; }
   .films { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s-6) var(--s-5); align-items: start; }
   .film { grid-column: span 6; }
@@ -160,7 +169,8 @@ const ld = [{
   .gallery figure { margin: 0; }
   .gallery :global(img) { display: block; width: 100%; height: auto; margin-inline: auto; border-radius: var(--radius-lg); background: var(--paper-2); }
   figcaption { font-size: var(--step--1); margin-top: var(--s-2); }
-  .next { border-top: 1px solid var(--line); }
-  .next a { display: grid; gap: var(--s-2); padding-block: var(--s-8); text-decoration: none; }
-  .next a:hover .h2 { color: var(--accent); }
+  .next a { display: grid; gap: var(--s-4); padding-block: clamp(4rem, 3rem + 5vw, 8rem); text-decoration: none; }
+  .next .display { max-width: 18ch; }
+  .next .arr { display: inline-block; color: var(--c-lime); transition: transform var(--t-med) var(--ease-out); }
+  .next a:hover .arr { transform: translateX(0.25em); }
 </style>

@@ -1,9 +1,9 @@
 # STATUS — 2026-12-10
 
 - Live: https://studio-portfolio-egz.pages.dev (Cloudflare Pages, auto-deploy from `main`).
-- Brand: TriTurn Studio (provisional). Contacts: email, WhatsApp, LinkedIn, GitHub (temporary, in `src/config/site.ts`).
-- Content: 33 projects (MOKA concept, 7 GAID games, installations & XR reel, 12 anonymized client/prototype projects, 3 Lab demos), EN + AZ from the same YAML.
-- Current cycle: "Visual refinement & media quality" brief (owner, 2026-12-10).
-  - Phase 1 audit ✓ · Phase 2 media restoration ✓ (this commit)
-  - Phase 3 design refinement ○ · Phase 4 content consistency ○ · Phase 5 QA ○ · Phase 6 delivery/report ○
+- Brand: TriTurn Studio (provisional), only in `src/config/site.ts`. Contacts temporary, same file.
+- Content: 24 projects, EN + AZ from the same YAML (parity verified).
+- Cycle "Visual refinement & media quality" (owner brief 2026-12-10): Phases 1–6 done.
+  - Design "Signal": ink #111522 / warm white #F4F2EB / electric blue #4D5FFF / lime #C8F36A; Archivo + Onest (both have ə). See docs/DESIGN_SYSTEM.md.
+  - QA: docs/QA_REPORT.md (Lighthouse home mobile 95/100/100/100, 0 overflow at 375–1920).
 - Build: `npm run build` 0 errors, `npm test` passes.

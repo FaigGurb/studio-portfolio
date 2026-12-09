@@ -66,7 +66,7 @@ const faqLd = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
       </ol>
     </div>
   </section>
-  <section class="section" aria-labelledby="faq-h">
+  <section class="section band-dark" aria-labelledby="faq-h">
     <div class="container">
       <div class="section-head"><p class="label">{c.faqLabel}</p><h2 id="faq-h" class="h2">{c.faqTitle}</h2></div>
       <div class="faq">{c.faq.map(([q, a]) => <details><summary>{q}</summary><p class="muted">{a}</p></details>)}</div>
