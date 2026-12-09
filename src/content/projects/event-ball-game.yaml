@@ -24,5 +24,5 @@ media:
 videos:
   - src: /media/installations/projection-wall-game.mp4
     poster: /media/installations/projection-wall-game.jpg
-    ratio: 540 / 960
+    ratio: 576 / 1024
     title: { en: "Projection ball game", az: "Proyeksiya top oyunu" }

@@ -1,0 +1,33 @@
+# CLAUDE.md — studio-portfolio
+
+Rules for every session on this repo. Short on purpose.
+
+## Owner rules
+- Public brand: **TriTurn Studio** (provisional). Change it ONLY in `src/config/site.ts` (`name`, `shortName`) + OG images in `public/og/`.
+- Reports to the owner: **Azerbaijani**, short.
+- Budget: **$0**. Free tiers only (GitHub, Cloudflare Pages free). No paid APIs, hosting, fonts, stock.
+- Economical Claude usage: no subagents, narrow searches, read line ranges, no long logs. Start new sessions from `HANDOFF.md`.
+- Honesty: never invent clients, metrics, testimonials, awards. MOKA stays a **concept**.
+- Never name clients/brands of the installation work (owner has not approved). Private repos → description only, no code, no logos.
+- Never commit secrets or original source footage.
+
+## Stack & commands
+- Astro 7 static, EN at `/`, AZ at `/az/`. Node 22.
+- `npm run build` (astro check + build) · `npm test` (scripts/verify-build.mjs) · `npm run dev`.
+- Deploy: push to `main` → Cloudflare Pages auto-deploys (~1–2 min) → https://studio-portfolio-egz.pages.dev
+- Container cannot reach *.pages.dev; verify live via the browser tool.
+- Commit author: `-c user.name="Faig Gurbanli" -c user.email="153843325+FaigGurb@users.noreply.github.com"`.
+
+## File map
+- `src/config/site.ts` brand, founder, contacts (single source of truth).
+- `src/i18n/` UI strings EN/AZ, helpers.
+- `src/content/projects/*.yaml` one file per project, both languages inside (parity by design).
+- `src/views/` page bodies; `src/pages/` thin EN + `az/` wrappers.
+- `src/styles/global.css` tokens, motion. `src/components/` header, footer, cards, lab demos.
+- `public/media/` web video exports + posters. `src/assets/projects/` image masters (Astro makes WebP).
+- `docs/` reports and guides. `STATUS.md`, `TASKS.md`, `HANDOFF.md` updated at the end of every phase.
+
+## Media rules
+- Encode from originals only (`/mnt/project-files/` zip + lv_0_*.mp4), never from a web export.
+- H.264 CRF ~20, native resolution and fps, faststart, no audio (music rights unknown). Each file < 25 MiB (Pages limit).
+- Posters/stills: JPEG q≈95 from original frames at native size. No upscaling.

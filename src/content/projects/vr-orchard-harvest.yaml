@@ -28,5 +28,5 @@ media:
 videos:
   - src: /media/installations/vr-orchard.mp4
     poster: /media/installations/vr-orchard.jpg
-    ratio: 1024 / 450
+    ratio: 1312 / 576
     title: { en: "VR harvest game", az: "VR m\u0259hsul y\u0131\u011fma oyunu" }

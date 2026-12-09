@@ -13,7 +13,7 @@ const url = href(locale, `/work/${project.id}/`);
 <article class:list={['card', `card--${size}`]} data-status={d.status} data-disciplines={d.disciplines.join(' ')}>
   <a href={url} class="media" data-reveal="mask" tabindex="-1" aria-hidden="true" style={d.tint ? `--tint:${d.tint}` : undefined}>
     {d.cover ? (
-      <Image src={d.cover} alt="" widths={[480, 800, 1200]} sizes={size === 'large' ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+      <Image src={d.cover} alt="" widths={[...new Set([480, 800, 1200].filter((x) => x < d.cover!.width).concat(d.cover!.width))]} quality={88} sizes={size === 'large' ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
     ) : (
       <div class="placeholder">
         <span class="mono">{pick(d.title, locale)}</span>

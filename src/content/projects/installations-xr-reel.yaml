@@ -61,7 +61,7 @@ videos:
     title: { en: "Standalone VR experience", az: "Müstəqil VR təcrübəsi" }
   - src: /media/installations/vr-orchard.mp4
     poster: /media/installations/vr-orchard.jpg
-    ratio: 1024 / 450
+    ratio: 1312 / 576
     title: { en: "VR harvest game", az: "VR məhsul yığma oyunu" }
   - src: /media/installations/vr-training.mp4
     poster: /media/installations/vr-training.jpg
@@ -69,19 +69,19 @@ videos:
     title: { en: "VR task-based training scene", az: "Tapşırıq əsaslı VR təlim səhnəsi" }
   - src: /media/installations/vr-event.mp4
     poster: /media/installations/vr-event.jpg
-    ratio: 540 / 960
+    ratio: 810 / 1440
     title: { en: "VR zone at a corporate event (with an event partner)", az: "Korporativ tədbirdə VR zona (tədbir partnyoru ilə)" }
   - src: /media/installations/tv-motion-game.mp4
     poster: /media/installations/tv-motion-game.jpg
-    ratio: 540 / 960
+    ratio: 576 / 1024
     title: { en: "Motion-controlled TV game", az: "H\u0259r\u0259k\u0259tl\u0259 idar\u0259 olunan TV oyunu" }
   - src: /media/installations/projection-wall-game.mp4
     poster: /media/installations/projection-wall-game.jpg
-    ratio: 540 / 960
+    ratio: 576 / 1024
     title: { en: "Projection ball game", az: "Proyeksiya top oyunu" }
   - src: /media/installations/slot-car-track.mp4
     poster: /media/installations/slot-car-track.jpg
-    ratio: 540 / 960
+    ratio: 576 / 1024
     title: { en: "Interactive race track", az: "\u0130nteraktiv yar\u0131\u015f treki" }
   - src: /media/installations/vr-chair.mp4
     poster: /media/installations/vr-chair.jpg
@@ -93,7 +93,7 @@ videos:
     title: { en: "Runner game on an outdoor screen", az: "A\u00e7\u0131q ekranda qa\u00e7\u0131\u015f oyunu" }
   - src: /media/installations/wall-display.mp4
     poster: /media/installations/wall-display.jpg
-    ratio: 540 / 960
+    ratio: 576 / 1024
     title: { en: "Interactive wall display", az: "\u0130nteraktiv divar ekran\u0131" }
 media:
   - src: ../../assets/projects/stills/touch-wall-1.jpg

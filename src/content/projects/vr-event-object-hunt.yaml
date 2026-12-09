@@ -24,5 +24,5 @@ media:
 videos:
   - src: /media/installations/vr-event.mp4
     poster: /media/installations/vr-event.jpg
-    ratio: 540 / 960
+    ratio: 810 / 1440
     title: { en: "VR zone at a corporate event", az: "Korporativ t\u0259dbird\u0259 VR zona" }
