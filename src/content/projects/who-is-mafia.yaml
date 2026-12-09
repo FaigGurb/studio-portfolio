@@ -1,0 +1,22 @@
+# Source: Google Play listing (https://play.google.com/store/apps/details?id=com.GaidTech.MafiaCard), publisher GAID. Facts limited to the store page.
+published: true
+order: 54
+status: commercial
+year: 2026
+title: { en: "Who Is Mafia? Mafia Cards", az: "Who Is Mafia? Mafia Cards" }
+summary: { en: "A party card game: find the mafia among your friends.", az: "Dostlar arasında mafiyanı tapmaq üçün kart oyunu." }
+client: { en: "GAID (publisher)", az: "GAID (naşir)" }
+role: { en: "Unity game development", az: "Unity ilə oyun hazırlanması" }
+disclaimer:
+  en: "Published by GAID on Google Play. Built by our founder as a Unity developer at GAID; the store listing belongs to GAID."
+  az: "Google Play-də GAID tərəfindən dərc olunub. Təsisçimiz GAID-də Unity proqramçısı kimi işləyərkən hazırlayıb; mağaza səhifəsi GAID-ə məxsusdur."
+disciplines: [games, unity, mobile]
+technologies: [Unity, C#, Android]
+tint: "#4A2B2B"
+links:
+  live: https://play.google.com/store/apps/details?id=com.GaidTech.MafiaCard
+facts:
+  - label: { en: Platform, az: Platforma }
+    value: { en: "Android (Google Play)", az: "Android (Google Play)" }
+  - label: { en: Genre, az: Janr }
+    value: { en: "Card", az: "Kart" }

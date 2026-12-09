@@ -119,6 +119,15 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.n
     </div>
   </section>
 
+  <section class="reel" aria-label={locale === 'az' ? 'Seçilmiş işlərdən video' : 'Showreel of selected work'}>
+    <div class="container">
+      <figure data-reveal="mask">
+        <video src="/media/installations/showreel.mp4" poster="/media/installations/showreel.jpg" muted loop playsinline preload="none" controls data-autoplay aria-label={locale === 'az' ? 'Seçilmiş instalyasiya və XR işlərindən montaj' : 'Montage of selected installation and XR work'}></video>
+        <figcaption class="label">{locale === 'az' ? 'Real layihələrdən görüntülər · 2023–2026' : 'Footage from real projects · 2023–2026'}</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="work-title">
     <div class="container">
       <div class="section-head">
@@ -194,6 +203,10 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.n
   .idx-title { font-weight: 560; }
   .idx-sub { grid-column: 2; font-size: var(--step--1); }
 
+  .reel { padding-top: var(--s-8); }
+  .reel figure { margin: 0; }
+  .reel video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-lg); background: #111; }
+  .reel figcaption { margin-top: var(--s-3); }
   .work-grid { display: grid; gap: var(--s-8) var(--s-5); grid-template-columns: 1fr; }
   @media (min-width: 760px) { .work-grid { grid-template-columns: repeat(2, 1fr); } .w-feature { grid-column: 1 / -1; } }
   @media (min-width: 1100px) { .work-grid { grid-template-columns: repeat(3, 1fr); } }

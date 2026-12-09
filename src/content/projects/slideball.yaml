@@ -1,0 +1,22 @@
+# Source: Google Play listing (https://play.google.com/store/apps/details?id=com.GaidTech.SlideBall2), publisher GAID. Facts limited to the store page.
+published: true
+order: 58
+status: commercial
+year: 2026
+title: { en: "SlideBall", az: "SlideBall" }
+summary: { en: "A casual ball game published on Google Play.", az: "Google Play-də dərc olunmuş kazual top oyunu." }
+client: { en: "GAID (publisher)", az: "GAID (naşir)" }
+role: { en: "Unity game development", az: "Unity ilə oyun hazırlanması" }
+disclaimer:
+  en: "Published by GAID on Google Play. Built by our founder as a Unity developer at GAID; the store listing belongs to GAID."
+  az: "Google Play-də GAID tərəfindən dərc olunub. Təsisçimiz GAID-də Unity proqramçısı kimi işləyərkən hazırlayıb; mağaza səhifəsi GAID-ə məxsusdur."
+disciplines: [games, unity, mobile]
+technologies: [Unity, C#, Android]
+tint: "#2F4A43"
+links:
+  live: https://play.google.com/store/apps/details?id=com.GaidTech.SlideBall2
+facts:
+  - label: { en: Platform, az: Platforma }
+    value: { en: "Android (Google Play)", az: "Android (Google Play)" }
+  - label: { en: Genre, az: Janr }
+    value: { en: "Casual", az: "Kazual" }

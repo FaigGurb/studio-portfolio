@@ -1,0 +1,22 @@
+# Source: Google Play listing (https://play.google.com/store/apps/details?id=com.gaid.jellyjarblast), publisher GAID. Facts limited to the store page.
+published: true
+order: 60
+status: commercial
+year: 2026
+title: { en: "Jelly Jar Blast", az: "Jelly Jar Blast" }
+summary: { en: "Drop jelly blocks, clear lines and fill the jar in a sweet block puzzle.", az: "Jele blokları atın, xətləri təmizləyin və şirin blok tapmacasında bankanı doldurun." }
+client: { en: "GAID (publisher)", az: "GAID (naşir)" }
+role: { en: "Unity game development", az: "Unity ilə oyun hazırlanması" }
+disclaimer:
+  en: "Published by GAID on Google Play. Built by our founder as a Unity developer at GAID; the store listing belongs to GAID."
+  az: "Google Play-də GAID tərəfindən dərc olunub. Təsisçimiz GAID-də Unity proqramçısı kimi işləyərkən hazırlayıb; mağaza səhifəsi GAID-ə məxsusdur."
+disciplines: [games, unity, mobile]
+technologies: [Unity, C#, Android]
+tint: "#5B3A55"
+links:
+  live: https://play.google.com/store/apps/details?id=com.gaid.jellyjarblast
+facts:
+  - label: { en: Platform, az: Platforma }
+    value: { en: "Android (Google Play)", az: "Android (Google Play)" }
+  - label: { en: Genre, az: Janr }
+    value: { en: "Puzzle", az: "Tapmaca" }

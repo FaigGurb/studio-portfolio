@@ -1,0 +1,22 @@
+# Source: Google Play listing (https://play.google.com/store/apps/details?id=com.GaidTech.ColorMerge), publisher GAID. Facts limited to the store page.
+published: true
+order: 57
+status: commercial
+year: 2026
+title: { en: "Color Merge Deluxe", az: "Color Merge Deluxe" }
+summary: { en: "Blend colours and solve puzzles in a vibrant puzzle adventure.", az: "Rəngləri qarışdırın və canlı tapmaca macərasında bulmacaları həll edin." }
+client: { en: "GAID (publisher)", az: "GAID (naşir)" }
+role: { en: "Unity game development", az: "Unity ilə oyun hazırlanması" }
+disclaimer:
+  en: "Published by GAID on Google Play. Built by our founder as a Unity developer at GAID; the store listing belongs to GAID."
+  az: "Google Play-də GAID tərəfindən dərc olunub. Təsisçimiz GAID-də Unity proqramçısı kimi işləyərkən hazırlayıb; mağaza səhifəsi GAID-ə məxsusdur."
+disciplines: [games, unity, mobile]
+technologies: [Unity, C#, Android]
+tint: "#6A4A2E"
+links:
+  live: https://play.google.com/store/apps/details?id=com.GaidTech.ColorMerge
+facts:
+  - label: { en: Platform, az: Platforma }
+    value: { en: "Android (Google Play)", az: "Android (Google Play)" }
+  - label: { en: Genre, az: Janr }
+    value: { en: "Casual", az: "Kazual" }

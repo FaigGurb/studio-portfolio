@@ -1,0 +1,69 @@
+# Footage supplied by the owner (2026-12-10). Clients are intentionally not named until confirmed.
+published: true
+order: 90
+featured: true
+status: commercial
+year: 2023–2026
+title: { en: "Interactive installations & XR", az: "İnteraktiv instalyasiyalar və XR" }
+summary:
+  en: "Selected footage of touch walls, map tables, projection games, AR and VR experiences in use at exhibitions, museums and brand events."
+  az: "Sərgilərdə, muzeylərdə və brend tədbirlərində istifadə olunan toxunma divarları, xəritə masaları, proyeksiya oyunları, AR və VR təcrübələrindən seçilmiş görüntülər."
+role: { en: "Unity development of the interactive software", az: "İnteraktiv proqram təminatının Unity ilə hazırlanması" }
+disclaimer:
+  en: "Real footage of installations our founder developed, including work done as a Unity developer at Customar Interactive. Clients are not named here; brand marks visible in the footage belong to their owners."
+  az: "Təsisçimizin hazırladığı instalyasiyaların real görüntüləri, o cümlədən Customar Interactive-də Unity proqramçısı kimi görülən işlər. Müştərilərin adı burada çəkilmir; görüntülərdə görünən brend işarələri sahiblərinə məxsusdur."
+disciplines: [interactive, xr, unity, games]
+technologies: [Unity, C#, Touch screens, Projection, AR Foundation, XR Interaction Toolkit, Meta Quest]
+cover: ../../assets/projects/installations-cover.jpg
+coverAlt: { en: "Visitor using an interactive map of Azerbaijan on a large touch table.", az: "Ziyarətçi böyük toxunma masasında Azərbaycanın interaktiv xəritəsindən istifadə edir." }
+sections:
+  overview:
+    en: |
+      Interactive installations are where software meets a physical space and a real crowd. This reel collects footage from deployed work: multi-screen touch walls, interactive map tables, full-body projection games, branded event games, tablet AR over physical models, and VR experiences for training and play.
+    az: |
+      İnteraktiv instalyasiyalar proqram təminatının fiziki məkan və real ziyarətçilərlə görüşdüyü yerdir. Bu toplu quraşdırılmış işlərdən görüntüləri birləşdirir: çoxekranlı toxunma divarları, interaktiv xəritə masaları, bütün bədənlə oynanan proyeksiya oyunları, brend tədbir oyunları, fiziki maketlər üzərində planşet AR və təlim və əyləncə üçün VR təcrübələri.
+videos:
+  - src: /media/installations/touch-wall.mp4
+    poster: /media/installations/touch-wall.jpg
+    ratio: 1024 / 576
+    title: { en: "Multi-screen touch wall", az: "Çoxekranlı toxunma divarı" }
+  - src: /media/installations/map-table.mp4
+    poster: /media/installations/map-table.jpg
+    ratio: 1024 / 576
+    title: { en: "Interactive map table", az: "İnteraktiv xəritə masası" }
+  - src: /media/installations/immersive-room.mp4
+    poster: /media/installations/immersive-room.jpg
+    ratio: 832 / 464
+    title: { en: "Immersive projection room with touch table", az: "Toxunma masalı immersiv proyeksiya otağı" }
+  - src: /media/installations/touch-table.mp4
+    poster: /media/installations/touch-table.jpg
+    ratio: 832 / 464
+    title: { en: "Accessible touch table at an event stand", az: "Tədbir stendində əlçatan toxunma masası" }
+  - src: /media/installations/floor-projection.mp4
+    poster: /media/installations/floor-projection.jpg
+    ratio: 576 / 1024
+    title: { en: "Full-body floor and wall projection game", az: "Bütün bədənlə oynanan döşəmə və divar proyeksiya oyunu" }
+  - src: /media/installations/bike-race.mp4
+    poster: /media/installations/bike-race.jpg
+    ratio: 832 / 464
+    title: { en: "Pedal-powered racing installation", az: "Pedalla idarə olunan yarış instalyasiyası" }
+  - src: /media/installations/branded-game.mp4
+    poster: /media/installations/branded-game.jpg
+    ratio: 640 / 368
+    title: { en: "Branded catch game for an event", az: "Tədbir üçün brend tutma oyunu" }
+  - src: /media/installations/ar-tablet.mp4
+    poster: /media/installations/ar-tablet.jpg
+    ratio: 1024 / 576
+    title: { en: "Tablet AR over a physical model", az: "Fiziki maket üzərində planşet AR" }
+  - src: /media/installations/vr-headset.mp4
+    poster: /media/installations/vr-headset.jpg
+    ratio: 480 / 832
+    title: { en: "Standalone VR experience", az: "Müstəqil VR təcrübəsi" }
+  - src: /media/installations/vr-orchard.mp4
+    poster: /media/installations/vr-orchard.jpg
+    ratio: 1024 / 450
+    title: { en: "VR harvest game", az: "VR məhsul yığma oyunu" }
+  - src: /media/installations/vr-training.mp4
+    poster: /media/installations/vr-training.jpg
+    ratio: 1024 / 576
+    title: { en: "VR task-based training scene", az: "Tapşırıq əsaslı VR təlim səhnəsi" }
