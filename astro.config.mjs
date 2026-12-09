@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // The production URL. Change this when a custom domain is connected.
-const SITE = process.env.SITE_URL ?? 'https://studio-portfolio.pages.dev';
+const SITE = process.env.SITE_URL ?? 'https://studio-portfolio-egz.pages.dev';
 
 export default defineConfig({
   site: SITE,
