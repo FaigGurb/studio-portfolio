@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import LabDemo from '../components/lab/LabDemo.astro';
+import CTA from '../components/CTA.astro';
+import { getProjects } from '../lib/projects';
+import { href, pick, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const items = (await getProjects()).filter((p) => p.data.labDemo);
+const c = {
+  en: { title: 'Interactive Lab', desc: 'Live experiments and technical demos you can use in the browser: generative graphics, pathfinding and an on-device text classifier.', eyebrow: 'Interactive Lab', h1: 'Things we build to learn. Try them here.', lead: 'Small, honest experiments that run in your browser with no tracking and no paid services. They show how we think about interaction, algorithms and AI, at a scale you can inspect.', more: 'Notes and details' },
+  az: { title: 'İnteraktiv Laboratoriya', desc: 'Brauzerdə istifadə edə biləcəyiniz canlı eksperimentlər və texniki demolar: generativ qrafika, yol tapma və cihazda işləyən mətn təsnifatçısı.', eyebrow: 'İnteraktiv Laboratoriya', h1: 'Öyrənmək üçün qurduqlarımız. Burada sınayın.', lead: 'Brauzerinizdə izləmə və ödənişli xidmət olmadan işləyən kiçik, dürüst eksperimentlər. Qarşılıqlı əlaqə, alqoritmlər və süni intellekt barədə necə düşündüyümüzü yoxlaya biləcəyiniz miqyasda göstərir.', more: 'Qeydlər və detallar' },
+}[locale];
+---
+<Base locale={locale} title={c.title} description={c.desc}>
+  <PageHero eyebrow={c.eyebrow} title={c.h1} lead={c.lead} />
+  {items.map((p, i) => (
+    <section class="section exp" aria-labelledby={`exp-${p.id}`}>
+      <div class="container grid">
+        <div class="meta">
+          <p class="label">{String(i + 1).padStart(2, '0')}</p>
+          <h2 id={`exp-${p.id}`} class="h2">{pick(p.data.title, locale)}</h2>
+          <StatusBadge status={p.data.status} locale={locale} />
+          <p class="muted">{pick(p.data.summary, locale)}</p>
+          <p class="label">{p.data.technologies.join(' · ')}</p>
+          <a class="link-arrow" href={href(locale, `/work/${p.id}/`)}>{c.more} →</a>
+        </div>
+        <div class="stage"><LabDemo name={p.data.labDemo!} locale={locale} /></div>
+      </div>
+    </section>
+  ))}
+  <CTA locale={locale} />
+</Base>
+<style>
+  .meta, .stage { grid-column: 1 / -1; }
+  @media (min-width: 1000px) { .meta { grid-column: 1 / span 4; } .stage { grid-column: 5 / -1; } }
+  .meta { display: grid; gap: var(--s-3); align-content: start; justify-items: start; }
+  .meta p { margin: 0; }
+</style>

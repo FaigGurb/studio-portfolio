@@ -1,0 +1,59 @@
+---
+import { site } from '../config/site';
+import { href, pick, t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const year = new Date().getFullYear();
+const explore = [
+  ['/work/', 'nav.work'], ['/services/', 'nav.services'], ['/process/', 'nav.process'],
+  ['/lab/', 'nav.lab'], ['/insights/', 'nav.insights'], ['/about/', 'nav.about'], ['/contact/', 'nav.contact'],
+] as const;
+const channels = [
+  ['email', 'Email'], ['whatsapp', 'WhatsApp'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'],
+] as const;
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="top">
+      <div class="intro">
+        <p class="h3">{t(locale, 'footer.tagline')}</p>
+        <p class="label">{site.name} · {pick(site.city, locale)}</p>
+      </div>
+      <nav aria-label={t(locale, 'footer.explore')}>
+        <p class="label">{t(locale, 'footer.explore')}</p>
+        <ul role="list">{explore.map(([p, k]) => <li><a href={href(locale, p)}>{t(locale, k)}</a></li>)}</ul>
+      </nav>
+      <div>
+        <p class="label">{t(locale, 'footer.connect')}</p>
+        <ul role="list">
+          {channels.map(([k, name]) => {
+            const c = site.contact[k];
+            return c.placeholder
+              ? <li class="muted">{name} <span class="soon">· {t(locale, 'contact.coming')}</span></li>
+              : <li><a href={c.href} rel="noopener" target={c.href.startsWith('http') ? '_blank' : undefined}>{name}</a></li>;
+          })}
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <p>© {year} {site.name}. {t(locale, 'footer.rights')}</p>
+      <p>{t(locale, 'footer.built')}</p>
+      <a href="#top" class="to-top">{t(locale, 'footer.top')} ↑</a>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--invert-bg); color: var(--invert-ink); padding-block: var(--s-9) var(--s-6); margin-top: 0; }
+  .site-footer :global(.label), .site-footer .muted { color: color-mix(in srgb, var(--invert-ink) 62%, transparent); }
+  .top { display: grid; gap: var(--s-7); grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .top { grid-template-columns: 6fr 3fr 3fr; } }
+  .intro .h3 { max-width: 22ch; margin-bottom: var(--s-5); }
+  ul { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .soon { font-size: 0.85em; }
+  .bottom { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-9); padding-top: var(--s-5); border-top: 1px solid color-mix(in srgb, var(--invert-ink) 16%, transparent); font-size: var(--step--1); color: color-mix(in srgb, var(--invert-ink) 62%, transparent); }
+  .bottom p { margin: 0; }
+  .to-top { margin-left: auto; }
+  .site-footer :global(:focus-visible) { outline-color: var(--invert-ink); }
+</style>

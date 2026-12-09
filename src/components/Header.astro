@@ -1,0 +1,122 @@
+---
+import { site } from '../config/site';
+import { basePath, href, locales, localeMeta, t, type Locale } from '../i18n';
+
+interface Props { locale: Locale; available: Locale[] }
+const { locale, available } = Astro.props;
+const current = basePath(Astro.url.pathname);
+const nav = [
+  ['/work/', 'nav.work'],
+  ['/services/', 'nav.services'],
+  ['/process/', 'nav.process'],
+  ['/lab/', 'nav.lab'],
+  ['/insights/', 'nav.insights'],
+  ['/about/', 'nav.about'],
+] as const;
+const isActive = (p: string) => current === p || current.startsWith(p);
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href={href(locale, '/')} aria-label={`${site.name}, home`}>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3.5" y="12.5" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="20" cy="12" r="8.5" fill="currentColor"/></svg>
+      <span>{site.name}</span>
+    </a>
+
+    <nav class="nav" aria-label={t(locale, 'nav.primary')}>
+      <ul role="list">
+        {nav.map(([p, k]) => (
+          <li><a href={href(locale, p)} aria-current={isActive(p) ? 'page' : undefined}>{t(locale, k)}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <div class="lang" role="group" aria-label={t(locale, 'lang.switch')}>
+        {locales.map((l) =>
+          l === locale ? (
+            <span class="lang-item is-current" aria-current="true" title={localeMeta[l].label}>{localeMeta[l].short}</span>
+          ) : (
+            <a class="lang-item" href={href(l, available.includes(l) ? current : '/')} hreflang={localeMeta[l].htmlLang} lang={localeMeta[l].htmlLang} title={localeMeta[l].label}>
+              <span aria-hidden="true">{localeMeta[l].short}</span><span class="visually-hidden">{localeMeta[l].label}</span>
+            </a>
+          ),
+        )}
+      </div>
+      <a class="btn cta" href={href(locale, '/contact/')}>{t(locale, 'nav.cta')}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="menu-label" data-open={t(locale, 'nav.menu')} data-close={t(locale, 'nav.close')}>{t(locale, 'nav.menu')}</span>
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="mobile-nav" hidden>
+    <nav class="container" aria-label={t(locale, 'nav.primary')}>
+      <ul role="list">
+        {nav.map(([p, k], i) => (
+          <li><a href={href(locale, p)} aria-current={isActive(p) ? 'page' : undefined}><span class="label">0{i + 1}</span>{t(locale, k)}</a></li>
+        ))}
+        <li><a href={href(locale, '/contact/')} aria-current={isActive('/contact/') ? 'page' : undefined}><span class="label">07</span>{t(locale, 'nav.contact')}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: var(--s-5); min-height: 68px; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6em; text-decoration: none; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+  .mark { width: 26px; height: 26px; }
+  .nav { margin-left: auto; }
+  .nav ul { display: flex; gap: var(--s-1); }
+  .nav a { display: block; padding: 0.5em 0.75em; text-decoration: none; font-size: 0.94rem; color: var(--ink-2); border-radius: 999px; transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+  .nav a:hover { color: var(--ink); background: var(--paper-2); }
+  .nav a[aria-current='page'] { color: var(--ink); background: var(--paper-2); }
+  .actions { display: flex; align-items: center; gap: var(--s-3); }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; font-family: var(--font-mono); font-size: 0.72rem; }
+  .lang-item { display: grid; place-items: center; min-width: 34px; min-height: 30px; border-radius: 999px; text-decoration: none; color: var(--muted); }
+  .lang-item:hover { color: var(--ink); }
+  .lang-item.is-current { background: var(--ink); color: var(--paper); }
+  .cta { min-height: 40px; padding: 0.6em 1.1em; font-size: 0.9rem; }
+  .menu-btn { display: none; align-items: center; gap: 0.6em; min-height: 44px; padding: 0 0.4em 0 0.8em; background: none; border: 0; cursor: pointer; font-size: 0.94rem; }
+  .burger { display: grid; gap: 5px; width: 22px; }
+  .burger i { display: block; height: 1.5px; background: currentColor; transition: transform var(--t-med) var(--ease); }
+  .menu-btn[aria-expanded='true'] .burger i:first-child { transform: translateY(3.25px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] .burger i:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+  .mobile-nav { border-top: 1px solid var(--line); background: var(--paper); height: calc(100dvh - 68px); overflow-y: auto; }
+  .mobile-nav ul { padding-block: var(--s-5); }
+  .mobile-nav a { display: flex; align-items: baseline; gap: var(--s-4); padding: var(--s-3) 0; text-decoration: none; font-family: var(--font-display); font-size: var(--step-3); letter-spacing: -0.02em; border-bottom: 1px solid var(--line); }
+  .mobile-nav a[aria-current='page'] { color: var(--accent); }
+
+  @media (max-width: 1080px) {
+    .nav, .cta { display: none; }
+    .menu-btn { display: inline-flex; }
+    .actions { margin-left: auto; }
+  }
+  @media (max-width: 420px) { .brand span { font-size: 0.95rem; } }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const panel = document.getElementById('mobile-nav');
+  const label = btn?.querySelector<HTMLElement>('.menu-label');
+  function setOpen(open: boolean) {
+    if (!btn || !panel || !label) return;
+    btn.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    label.textContent = open ? label.dataset.close! : label.dataset.open!;
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) panel.querySelector<HTMLAnchorElement>('a')?.focus();
+  }
+  btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
+  });
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => e.matches && setOpen(false));
+</script>

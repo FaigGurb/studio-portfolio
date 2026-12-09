@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import LabDemo from '../components/lab/LabDemo.astro';
+import CTA from '../components/CTA.astro';
+import { getProjects, type Project } from '../lib/projects';
+import { href, pick, t, type Locale } from '../i18n';
+import type { UIKey } from '../i18n/ui';
+
+interface Props { locale: Locale; project: Project }
+const { locale, project } = Astro.props;
+const d = project.data;
+const s = d.sections;
+const L = <T,>(v: { en: T; az?: T } | undefined) => (v ? (v[locale] ?? v.en) : undefined);
+
+const textSections = (['overview', 'challenge', 'solution', 'design', 'ux', 'architecture', 'implementation', 'demos', 'results'] as const)
+  .map((k) => ({ k, text: L(s[k] as { en: string; az?: string } | undefined) }));
+const objectives = L(s.objectives);
+const toc = [
+  ...textSections.filter((x) => x.text).map((x) => x.k),
+  ...(objectives?.length ? ['objectives'] : []),
+  ...(d.labDemo ? ['demo'] : []),
+  ...(d.media.length ? ['media'] : []),
+];
+const order = ['overview', 'challenge', 'objectives', 'solution', 'demo', 'design', 'ux', 'architecture', 'implementation', 'demos', 'results', 'media'];
+toc.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+const tocLabel = (k: string) => (k === 'demo' ? (locale === 'az' ? 'Canlı demo' : 'Try it') : t(locale, `cs.${k}` as UIKey));
+
+const all = await getProjects();
+const next = all[(all.findIndex((p) => p.id === project.id) + 1) % all.length];
+const paras = (txt: string) => txt.trim().split(/\n\s*\n/);
+const linkLabels: Record<string, UIKey> = { live: 'work.live', demo: 'work.demo', repo: 'work.repo', video: 'work.video' };
+const links = Object.entries(d.links).filter(([, v]) => v) as [string, string][];
+
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'CreativeWork', name: pick(d.title, locale), abstract: pick(d.summary, locale),
+  dateCreated: String(d.year), inLanguage: locale, keywords: d.technologies.join(', '),
+  url: new URL(href(locale, `/work/${project.id}/`), Astro.site).href,
+}];
+---
+<Base locale={locale} title={L(d.title)} description={L(d.summary)!} type="article" jsonLd={ld}>
+  <article>
+    <header class="cs-head">
+      <div class="container">
+        <p class="crumbs label"><a href={href(locale, '/work/')}>{t(locale, 'nav.work')}</a> / {d.year}</p>
+        <h1 class="h1">{L(d.title)}</h1>
+        <p class="lead">{L(d.summary)}</p>
+        <StatusBadge status={d.status} locale={locale} withHelp />
+        {d.disclaimer && <p class="notice disclaimer"><strong>{locale === 'az' ? 'Qeyd:' : 'Note:'}</strong> {L(d.disclaimer)}</p>}
+      </div>
+    </header>
+
+    {d.cover && (
+      <div class="container cover">
+        <Image src={d.cover} alt={L(d.coverAlt) ?? ''} widths={[800, 1280, 1920]} sizes="(min-width: 1320px) 1272px, 100vw" loading="eager" fetchpriority="high" />
+      </div>
+    )}
+
+    <div class="container cs-body">
+      <aside class="facts" aria-label={locale === 'az' ? 'Layihə faktları' : 'Project facts'}>
+        <dl>
+          <div><dt class="label">{t(locale, 'work.status')}</dt><dd>{t(locale, `status.${d.status}` as UIKey)}</dd></div>
+          <div><dt class="label">{t(locale, 'work.year')}</dt><dd>{d.year}</dd></div>
+          {d.client && <div><dt class="label">{t(locale, 'work.client')}</dt><dd>{L(d.client)}</dd></div>}
+          {d.role && <div><dt class="label">{t(locale, 'work.role')}</dt><dd>{L(d.role)}</dd></div>}
+          <div><dt class="label">{t(locale, 'work.disciplines')}</dt><dd>{d.disciplines.map((x) => t(locale, `disc.${x}` as UIKey)).join(', ')}</dd></div>
+          {d.facts.map((f) => <div><dt class="label">{L(f.label)}</dt><dd>{L(f.value)}</dd></div>)}
+          {d.technologies.length > 0 && <div><dt class="label">{t(locale, 'work.tech')}</dt><dd><ul class="chips" role="list">{d.technologies.map((x) => <li class="chip">{x}</li>)}</ul></dd></div>}
+          {links.length > 0 && (
+            <div><dt class="label">{t(locale, 'work.links')}</dt><dd><ul role="list" class="links">
+              {links.map(([k, v]) => <li><a class="link-arrow" href={v} target="_blank" rel="noopener">{t(locale, linkLabels[k])} ↗</a></li>)}
+            </ul></dd></div>
+          )}
+        </dl>
+        {toc.length > 2 && (
+          <nav class="toc" aria-label={t(locale, 'cs.contents')}>
+            <p class="label">{t(locale, 'cs.contents')}</p>
+            <ol role="list">{toc.map((k) => <li><a href={`#${k}`}>{tocLabel(k)}</a></li>)}</ol>
+          </nav>
+        )}
+      </aside>
+
+      <div class="content">
+        {order.map((k) => {
+          if (k === 'objectives') return objectives?.length ? (
+            <section id="objectives" class="block"><h2 class="h3">{t(locale, 'cs.objectives')}</h2><ol class="objectives">{objectives.map((o) => <li>{o}</li>)}</ol></section>
+          ) : null;
+          if (k === 'demo') return d.labDemo ? (
+            <section id="demo" class="block wide"><h2 class="h3">{tocLabel('demo')}</h2><LabDemo name={d.labDemo} locale={locale} /></section>
+          ) : null;
+          if (k === 'media') return d.media.length ? (
+            <section id="media" class="block wide"><h2 class="h3">{t(locale, 'cs.media')}</h2>
+              <div class="gallery">{d.media.map((m) => (
+                <figure><Image src={m.src} alt={L(m.alt)!} widths={[640, 1024, 1600]} sizes="(min-width: 1100px) 860px, 100vw" loading="lazy" />{m.caption && <figcaption class="muted">{L(m.caption)}</figcaption>}</figure>
+              ))}</div>
+            </section>
+          ) : null;
+          const sec = textSections.find((x) => x.k === k);
+          return sec?.text ? (
+            <section id={k} class="block prose"><h2 class="h3">{t(locale, `cs.${k}` as UIKey)}</h2>{paras(sec.text).map((p) => <p>{p}</p>)}</section>
+          ) : null;
+        })}
+      </div>
+    </div>
+
+    {next && next.id !== project.id && (
+      <nav class="next container" aria-label={t(locale, 'work.next')}>
+        <a href={href(locale, `/work/${next.id}/`)}>
+          <span class="label">{t(locale, 'work.next')}</span>
+          <span class="h2">{pick(next.data.title, locale)} →</span>
+        </a>
+      </nav>
+    )}
+  </article>
+  <CTA locale={locale} />
+</Base>
+<style>
+  .cs-head { padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--s-7); }
+  .crumbs a { color: inherit; }
+  .cs-head h1 { margin: var(--s-4) 0 var(--s-5); max-width: 18ch; }
+  .cs-head .lead { margin-bottom: var(--s-5); }
+  .disclaimer { margin-top: var(--s-5); max-width: 46rem; }
+  .cover :global(img) { width: 100%; border-radius: var(--radius-lg); }
+  .cs-body { display: grid; gap: var(--s-8); padding-block: var(--s-9); }
+  @media (min-width: 1000px) { .cs-body { grid-template-columns: 4fr 8fr; } .facts { position: sticky; top: 92px; align-self: start; } }
+  dl { margin: 0; display: grid; gap: var(--s-4); }
+  dd { margin: var(--s-1) 0 0; }
+  .links { display: grid; gap: var(--s-2); }
+  .toc { margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+  .toc ol { display: grid; gap: var(--s-1); margin-top: var(--s-2); }
+  .toc a { text-decoration: none; color: var(--ink-2); font-size: var(--step--1); }
+  .toc a:hover { color: var(--accent); }
+  .block { margin-bottom: var(--s-8); scroll-margin-top: 90px; }
+  .block h2 { margin-bottom: var(--s-4); }
+  .objectives { padding-left: 1.2em; display: grid; gap: var(--s-2); color: var(--ink-2); max-width: 40rem; }
+  .gallery { display: grid; gap: var(--s-6); }
+  .gallery figure { margin: 0; }
+  .gallery :global(img) { width: 100%; border-radius: var(--radius-lg); background: var(--paper-2); }
+  figcaption { font-size: var(--step--1); margin-top: var(--s-2); }
+  .next { border-top: 1px solid var(--line); }
+  .next a { display: grid; gap: var(--s-2); padding-block: var(--s-8); text-decoration: none; }
+  .next a:hover .h2 { color: var(--accent); }
+</style>

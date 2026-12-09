@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<Base locale={locale} title={t(locale, '404.title')} description={t(locale, '404.body')} noindex available={[locale]}>
+  <section class="section"><div class="container nf">
+    <p class="label">404</p>
+    <h1 class="h1">{t(locale, '404.title')}</h1>
+    <p class="lead">{t(locale, '404.body')}</p>
+    <a class="btn" href={href(locale, '/')}>{t(locale, '404.home')}</a>
+  </div></section>
+</Base>
+<style>.nf { min-height: 50vh; display: grid; align-content: center; justify-items: start; gap: var(--s-4); }</style>

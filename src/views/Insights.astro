@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { getInsights, readingTime, slugOf } from '../lib/projects';
+import { formatDate, href, t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const posts = await getInsights(locale);
+const c = {
+  en: { title: 'Insights', desc: 'Notes from the studio on software, AI, games, XR and how we build.', eyebrow: 'Insights / Journal', h1: 'Notes from the studio.', lead: 'How we approach engineering, AI, interactive work and running honest projects.' },
+  az: { title: 'Yazılar', desc: 'Proqram təminatı, süni intellekt, oyunlar, XR və iş üsulumuz haqqında studiyadan qeydlər.', eyebrow: 'Yazılar / Jurnal', h1: 'Studiyadan qeydlər.', lead: 'Mühəndisliyə, süni intellektə, interaktiv işlərə və dürüst layihə idarəçiliyinə yanaşmamız.' },
+}[locale];
+---
+<Base locale={locale} title={c.title} description={c.desc}>
+  <PageHero eyebrow={c.eyebrow} title={c.h1} lead={c.lead} />
+  <section class="section section--tight">
+    <div class="container">
+      <ol class="posts" role="list">
+        {posts.map((p) => (
+          <li>
+            <article>
+              <p class="label"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, locale)}</time> · {readingTime(p.body)} {t(locale, 'insights.min')}</p>
+              <h2 class="h3"><a href={href(locale, `/insights/${slugOf(p.id)}/`)}>{p.data.title}</a></h2>
+              <p class="muted">{p.data.description}</p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+<style>
+  .posts { border-top: 1px solid var(--line-strong); }
+  .posts li { border-bottom: 1px solid var(--line); }
+  article { position: relative; display: grid; gap: var(--s-2); padding: var(--s-7) 0; }
+  @media (min-width: 900px) { article { grid-template-columns: 3fr 6fr 3fr; align-items: baseline; gap: var(--s-6); } }
+  h2 a { text-decoration: none; } h2 a::after { content: ''; position: absolute; inset: 0; }
+  article:hover h2 { color: var(--accent); }
+  article p { margin: 0; }
+  article:focus-within { outline: 2px solid var(--focus); outline-offset: 4px; }
+  article :global(a:focus-visible) { outline: none; }
+</style>

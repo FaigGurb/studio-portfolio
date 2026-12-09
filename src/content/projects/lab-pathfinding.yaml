@@ -1,0 +1,25 @@
+published: true
+order: 29
+status: demo
+year: 2026
+title:
+  en: Pathfinding Sandbox
+  az: Yol Tapma Sandbox-u
+summary:
+  en: Draw walls and watch A* find the shortest route in real time. The same search sits behind enemy navigation in games and route planning in tools.
+  az: Divarlar çəkin və A* alqoritminin ən qısa yolu real vaxtda necə tapdığını izləyin. Oyunlarda düşmən naviqasiyasının və alətlərdə marşrut planlamasının arxasında eyni axtarış dayanır.
+disciplines: [games, software]
+technologies: [A* search, TypeScript, Canvas 2D]
+tint: '#3A3550'
+labDemo: pathfinding
+sections:
+  overview:
+    en: |
+      A 4-way grid with a Manhattan-distance heuristic. Explored cells are shaded so you can see how much work the search does, which is the number that matters when hundreds of agents path at once.
+    az: |
+      Manhetten məsafəsi evristikası ilə 4 istiqamətli tor. Axtarışın nə qədər iş gördüyünü görmək üçün yoxlanılan xanalar rənglənir. Yüzlərlə agent eyni anda yol axtaranda vacib olan məhz bu rəqəmdir.
+  implementation:
+    en: |
+      Binary-heap open set, typed arrays for scores, and pointer events for drawing with mouse, pen or touch. Keyboard users can move a cursor with the arrow keys and toggle walls with Space.
+    az: |
+      Açıq siyahı üçün binar heap, xallar üçün tipli massivlər və siçan, qələm və ya toxunuşla çəkmək üçün pointer hadisələri. Klaviatura istifadəçiləri ox düymələri ilə kursoru hərəkət etdirə və Space ilə divar qoya bilər.

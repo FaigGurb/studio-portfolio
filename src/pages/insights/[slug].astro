@@ -1,0 +1,16 @@
+---
+import View from '../../views/Article.astro';
+import { getInsights, slugOf } from '../../lib/projects';
+import type { Locale } from '../../i18n';
+export async function getStaticPaths() {
+  const mine = await getInsights('en');
+  const other = await getInsights('az');
+  return mine.map((post) => {
+    const hasOther = other.some((o) => o.data.translationKey === post.data.translationKey && slugOf(o.id) === slugOf(post.id));
+    const available: Locale[] = hasOther ? ['en', 'az'] : ['en'];
+    return { params: { slug: slugOf(post.id) }, props: { post, available } };
+  });
+}
+const { post, available } = Astro.props;
+---
+<View locale="en" post={post} available={available} />

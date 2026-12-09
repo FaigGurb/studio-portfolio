@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import type { Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = {
+  en: {
+    title: 'Our process', desc: 'How we work: discovery, definition, iterative build, launch and continuous improvement, with clear outputs at every step.',
+    eyebrow: 'Our process', h1: 'Predictable steps for unpredictable problems.', lead: 'Every engagement follows the same backbone. What changes is the depth of each step, which we agree with you up front.',
+    youGet: 'You receive',
+    steps: [
+      ['Discover', 'We learn your goals, users, constraints and existing systems. We ask the uncomfortable questions early, including whether the project should exist at all.', ['Problem statement', 'Success criteria', 'Risks and open questions']],
+      ['Define', 'We turn findings into a scope, an architecture and an honest estimate. For interactive work, this includes a playable or clickable prototype.', ['Scope and priorities', 'Technical architecture', 'Timeline and estimate']],
+      ['Design', 'UX flows, interface design and, for games and XR, the core interaction loop. Accessibility and performance budgets are set here, not at the end.', ['Flows and UI designs', 'Design system', 'Interaction prototype']],
+      ['Build', 'Short cycles of one to two weeks, each ending with something working you can try. You see progress, not status reports.', ['Working demos each cycle', 'Shared task board', 'Code in your repository']],
+      ['Test & launch', 'Functional, device and accessibility testing, then a controlled release with monitoring in place.', ['Test notes', 'Release checklist', 'Monitoring set-up']],
+      ['Evolve', 'After launch we measure, fix and improve, or hand everything over cleanly to your team.', ['Documentation', 'Handover session', 'Improvement backlog']],
+    ],
+    faqLabel: 'Questions', faqTitle: 'Common questions.',
+    faq: [
+      ['How long does a project take?', 'A discovery sprint usually takes one to two weeks. Build time depends entirely on scope; you get a written timeline before any commitment.'],
+      ['Do we own the code?', 'Yes. Code lives in a repository you control, and all accounts are created in your name.'],
+      ['Can you work with our existing team?', 'Yes. We can lead a project end to end or join your team for a specific part, such as the AI layer, the game or the AR experience.'],
+      ['Which languages do you work in?', 'Azerbaijani and English, for both communication and product content.'],
+      ['Do you work with clients outside Azerbaijan?', 'Yes. We work remotely across time zones, with written updates and regular demo calls.'],
+    ],
+  },
+  az: {
+    title: 'Prosesimiz', desc: 'Necə işləyirik: araşdırma, müəyyənləşdirmə, mərhələli hazırlama, buraxılış və davamlı təkmilləşdirmə; hər addımda aydın nəticələrlə.',
+    eyebrow: 'Prosesimiz', h1: 'Gözlənilməz problemlər üçün proqnozlaşdırıla bilən addımlar.', lead: 'Hər əməkdaşlıq eyni əsas üzərində qurulur. Dəyişən yalnız hər addımın dərinliyidir və bunu əvvəlcədən sizinlə razılaşdırırıq.',
+    youGet: 'Siz alırsınız',
+    steps: [
+      ['Araşdırma', 'Məqsədlərinizi, istifadəçilərinizi, məhdudiyyətləri və mövcud sistemləri öyrənirik. Narahat edici sualları, o cümlədən layihənin ümumiyyətlə lazım olub-olmadığını, erkən soruşuruq.', ['Problemin təsviri', 'Uğur meyarları', 'Risklər və açıq suallar']],
+      ['Müəyyənləşdirmə', 'Tapıntıları həcmə, arxitekturaya və dürüst qiymətləndirməyə çeviririk. İnteraktiv işlərdə buna oynanıla və ya klikləyilə bilən prototip daxildir.', ['Həcm və prioritetlər', 'Texniki arxitektura', 'Müddət və qiymətləndirmə']],
+      ['Dizayn', 'UX axınları, interfeys dizaynı, oyun və XR üçün isə əsas qarşılıqlı əlaqə dövrü. Əlçatanlıq və performans limitləri sonda yox, burada müəyyən edilir.', ['Axınlar və UI dizaynları', 'Dizayn sistemi', 'Qarşılıqlı əlaqə prototipi']],
+      ['Hazırlama', 'Bir-iki həftəlik qısa dövrlər; hər biri sınaya biləcəyiniz işlək nəticə ilə bitir. Status hesabatları yox, irəliləyiş görürsünüz.', ['Hər dövrdə işlək demo', 'Ortaq tapşırıq lövhəsi', 'Kod sizin repozitoriyanızda']],
+      ['Test və buraxılış', 'Funksional, cihaz və əlçatanlıq testləri, ardınca monitorinqlə nəzarətli buraxılış.', ['Test qeydləri', 'Buraxılış yoxlama siyahısı', 'Monitorinq quraşdırması']],
+      ['İnkişaf', 'Buraxılışdan sonra ölçür, düzəldir və təkmilləşdiririk və ya hər şeyi komandanıza səliqəli təhvil veririk.', ['Sənədləşmə', 'Təhvil sessiyası', 'Təkmilləşdirmə siyahısı']],
+    ],
+    faqLabel: 'Suallar', faqTitle: 'Tez-tez verilən suallar.',
+    faq: [
+      ['Layihə nə qədər çəkir?', 'Araşdırma sprinti adətən bir-iki həftə çəkir. Hazırlama müddəti tamamilə həcmdən asılıdır; hər hansı öhdəlikdən əvvəl yazılı qrafik alırsınız.'],
+      ['Kod bizə məxsus olur?', 'Bəli. Kod sizin idarə etdiyiniz repozitoriyada saxlanılır və bütün hesablar sizin adınıza açılır.'],
+      ['Mövcud komandamızla işləyə bilərsiniz?', 'Bəli. Layihəni başdan sona apara və ya müəyyən hissə üçün, məsələn, süni intellekt qatı, oyun və ya AR təcrübəsi üçün komandanıza qoşula bilərik.'],
+      ['Hansı dillərdə işləyirsiniz?', 'Həm ünsiyyət, həm də məhsul məzmunu üçün Azərbaycan və ingilis dillərində.'],
+      ['Azərbaycandan kənar müştərilərlə işləyirsiniz?', 'Bəli. Yazılı yeniləmələr və müntəzəm demo zəngləri ilə müxtəlif saat qurşaqlarında uzaqdan işləyirik.'],
+    ],
+  },
+}[locale];
+const faqLd = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+---
+<Base locale={locale} title={c.title} description={c.desc} jsonLd={faqLd}>
+  <PageHero eyebrow={c.eyebrow} title={c.h1} lead={c.lead} />
+  <section class="section">
+    <div class="container">
+      <ol class="timeline" role="list">
+        {c.steps.map(([h, p, out], i) => (
+          <li data-reveal>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div><h2 class="h3">{h}</h2><p class="muted">{p}</p></div>
+            <div class="out"><p class="label">{c.youGet}</p><ul role="list">{(out as string[]).map((o) => <li>{o}</li>)}</ul></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="faq-h">
+    <div class="container">
+      <div class="section-head"><p class="label">{c.faqLabel}</p><h2 id="faq-h" class="h2">{c.faqTitle}</h2></div>
+      <div class="faq">{c.faq.map(([q, a]) => <details><summary>{q}</summary><p class="muted">{a}</p></details>)}</div>
+    </div>
+  </section>
+  <CTA locale={locale} />
+</Base>
+<style>
+  .timeline { border-top: 1px solid var(--line-strong); }
+  .timeline > li { display: grid; gap: var(--s-4) var(--s-6); padding: var(--s-7) 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 900px) { .timeline > li { grid-template-columns: 2fr 6fr 4fr; } }
+  .num { font-family: var(--font-display); font-size: var(--step-4); line-height: 1; color: var(--accent); font-weight: 300; }
+  .timeline h2 { margin-bottom: var(--s-3); }
+  .timeline p { margin: 0; max-width: 46ch; }
+  .out ul { display: grid; gap: var(--s-1); margin-top: var(--s-2); }
+  .out li::before { content: '— '; color: var(--muted); }
+  .faq { border-top: 1px solid var(--line-strong); max-width: 56rem; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: var(--s-5) 0; font-weight: 560; font-size: var(--step-1); list-style: none; display: flex; justify-content: space-between; gap: var(--s-4); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-family: var(--font-mono); color: var(--muted); }
+  details[open] summary::after { content: '−'; }
+  details p { padding-bottom: var(--s-5); margin: 0; max-width: 60ch; }
+</style>

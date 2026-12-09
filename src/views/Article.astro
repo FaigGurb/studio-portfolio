@@ -1,0 +1,31 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import { readingTime } from '../lib/projects';
+import { formatDate, href, t, type Locale } from '../i18n';
+import { site } from '../config/site';
+interface Props { locale: Locale; post: CollectionEntry<'insights'>; available: Locale[] }
+const { locale, post, available } = Astro.props;
+const { Content } = await render(post);
+const ld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), inLanguage: locale, author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } }];
+---
+<Base locale={locale} title={post.data.title} description={post.data.description} type="article" available={available} jsonLd={ld}>
+  <article class="container post">
+    <header>
+      <p class="label"><a href={href(locale, '/insights/')}>{t(locale, 'insights.back')}</a> · <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, locale)}</time> · {readingTime(post.body)} {t(locale, 'insights.min')}</p>
+      <h1 class="h1">{post.data.title}</h1>
+      <p class="lead">{post.data.description}</p>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+  <CTA locale={locale} />
+</Base>
+<style>
+  .post { padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--s-9); }
+  header { max-width: 50rem; margin-bottom: var(--s-8); padding-bottom: var(--s-6); border-bottom: 1px solid var(--line); }
+  header a { color: inherit; }
+  h1 { margin: var(--s-4) 0 var(--s-5); }
+  .prose { font-size: 1.0625rem; margin-inline: 0; }
+  @media (min-width: 1000px) { .prose { margin-left: calc(100% / 12 * 3); } }
+</style>

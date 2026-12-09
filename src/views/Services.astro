@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import { href, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = {
+  en: {
+    title: 'Services', desc: 'Software and product development, AI and automation, game and Unity development, AR/VR/XR and interactive experiences.',
+    eyebrow: 'Services', h1: 'Four capabilities, one team.', lead: 'Most projects need more than one of these. That is the point of a hybrid studio: no hand-offs between agencies, one plan and one point of contact.',
+    deliver: 'What you get', tech: 'Typical technology', fit: 'A good fit when',
+    groups: [
+      { id: 'software', name: 'Software & digital products', intro: 'Web platforms, mobile apps and custom internal tools, from first prototype to production.',
+        deliver: ['Product discovery and scoping', 'UX/UI design and design systems', 'Web applications and websites', 'Mobile apps (cross-platform or native)', 'APIs, integrations and admin tools', 'Documentation and handover'],
+        tech: 'TypeScript, React, Astro, Next.js, Flutter, Node.js, PostgreSQL, Cloudflare',
+        fit: 'You need a product that real users rely on, and you want to own the code.' },
+      { id: 'ai', name: 'AI & intelligent automation', intro: 'Practical AI that saves hours: assistants, document and message processing, classification and workflow automation.',
+        deliver: ['Automation audit: which steps are worth it', 'Baseline prototypes to prove value early', 'LLM-based assistants with your own data', 'Classification, extraction and routing', 'Integration into existing tools', 'Cost and quality monitoring'],
+        tech: 'Python, TypeScript, LLM APIs chosen per project, vector search, workflow tools',
+        fit: 'A repeated task costs your team time every week, and you want proof before a big investment.' },
+      { id: 'games', name: 'Game development & Unity', intro: 'Mobile games, branded and promotional games, serious games and real-time 3D applications.',
+        deliver: ['Game concept and prototyping', 'Unity development (C#, URP)', 'Gameplay, UI and progression systems', 'Branded and campaign games', 'Performance optimisation for mobile', 'Store release support'],
+        tech: 'Unity 6, C#, URP, Android / iOS, WebGL',
+        fit: 'You want to engage an audience through play, or need a real-time 3D application.' },
+      { id: 'xr', name: 'AR / VR / XR & interactive experiences', intro: 'Training simulations, AR activations, touch installations and exhibits for physical spaces and events.',
+        deliver: ['VR training and simulations', 'Mobile and web AR', 'Touch-screen and large-display installations', 'Interactive exhibits and kiosks', 'Product and space visualisation', 'On-site setup guidance'],
+        tech: 'Unity XR Interaction Toolkit, AR Foundation, ARCore, WebXR, MindAR, Three.js',
+        fit: 'Your message lands better when people can see, touch or step into it.' },
+    ],
+    modelsLabel: 'Engagement models', modelsTitle: 'Ways to work together.',
+    models: [
+      ['Discovery sprint', 'A short, fixed-scope engagement to define the problem, architecture and estimate. You keep every document even if you build elsewhere.'],
+      ['Fixed-scope project', 'A defined deliverable, timeline and price, agreed after discovery.'],
+      ['Ongoing partnership', 'A monthly capacity for products that keep evolving: features, maintenance and improvement.'],
+    ],
+    pricing: 'Pricing depends on scope. Every engagement starts with a free first conversation and a written estimate.',
+  },
+  az: {
+    title: 'Xidmətlər', desc: 'Proqram və məhsul hazırlanması, süni intellekt və avtomatlaşdırma, oyun və Unity hazırlanması, AR/VR/XR və interaktiv təcrübələr.',
+    eyebrow: 'Xidmətlər', h1: 'Dörd bacarıq, bir komanda.', lead: 'Əksər layihələrə bunlardan birdən çoxu lazımdır. Hibrid studiyanın mənası budur: agentliklər arasında ötürmə yoxdur, bir plan və bir əlaqə şəxsi var.',
+    deliver: 'Nə alırsınız', tech: 'Tipik texnologiyalar', fit: 'Nə zaman uyğundur',
+    groups: [
+      { id: 'software', name: 'Proqram təminatı və rəqəmsal məhsullar', intro: 'İlk prototipdən istehsala qədər veb platformalar, mobil tətbiqlər və xüsusi daxili alətlər.',
+        deliver: ['Məhsul araşdırması və həcmin müəyyənləşdirilməsi', 'UX/UI dizayn və dizayn sistemləri', 'Veb tətbiqlər və saytlar', 'Mobil tətbiqlər (kross-platforma və ya native)', 'API-lər, inteqrasiyalar və idarəetmə alətləri', 'Sənədləşmə və təhvil'],
+        tech: 'TypeScript, React, Astro, Next.js, Flutter, Node.js, PostgreSQL, Cloudflare',
+        fit: 'Real istifadəçilərin güvəndiyi məhsul lazımdır və kodun sahibi olmaq istəyirsiniz.' },
+      { id: 'ai', name: 'Süni intellekt və ağıllı avtomatlaşdırma', intro: 'Saatlarla vaxta qənaət edən praktik süni intellekt: assistentlər, sənəd və mesaj emalı, təsnifat və iş axınlarının avtomatlaşdırılması.',
+        deliver: ['Avtomatlaşdırma auditi: hansı addımlar dəyər', 'Dəyəri erkən sübut edən baza prototipləri', 'Öz məlumatlarınızla işləyən LLM assistentləri', 'Təsnifat, məlumat çıxarma və yönləndirmə', 'Mövcud alətlərə inteqrasiya', 'Xərc və keyfiyyət monitorinqi'],
+        tech: 'Python, TypeScript, layihəyə görə seçilən LLM API-ləri, vektor axtarışı, iş axını alətləri',
+        fit: 'Təkrarlanan tapşırıq hər həftə komandanızın vaxtını alır və böyük investisiyadan əvvəl sübut istəyirsiniz.' },
+      { id: 'games', name: 'Oyun hazırlanması və Unity', intro: 'Mobil oyunlar, brend və təşviq oyunları, təlim oyunları və real vaxtda 3D tətbiqlər.',
+        deliver: ['Oyun konsepti və prototip', 'Unity hazırlanması (C#, URP)', 'Oyun mexanikası, UI və irəliləyiş sistemləri', 'Brend və kampaniya oyunları', 'Mobil üçün performans optimallaşdırması', 'Mağazaya buraxılış dəstəyi'],
+        tech: 'Unity 6, C#, URP, Android / iOS, WebGL',
+        fit: 'Auditoriyanı oyun vasitəsilə cəlb etmək istəyirsiniz və ya real vaxtda 3D tətbiq lazımdır.' },
+      { id: 'xr', name: 'AR / VR / XR və interaktiv təcrübələr', intro: 'Fiziki məkanlar və tədbirlər üçün təlim simulyasiyaları, AR aktivasiyaları, toxunma instalyasiyaları və sərgilər.',
+        deliver: ['VR təlim və simulyasiyalar', 'Mobil və veb AR', 'Toxunma ekranı və böyük ekran instalyasiyaları', 'İnteraktiv sərgilər və kiosklar', 'Məhsul və məkan vizuallaşdırması', 'Yerində quraşdırma üzrə dəstək'],
+        tech: 'Unity XR Interaction Toolkit, AR Foundation, ARCore, WebXR, MindAR, Three.js',
+        fit: 'Mesajınız insanlar onu görə, toxuna və ya içinə daxil ola biləndə daha yaxşı çatır.' },
+    ],
+    modelsLabel: 'Əməkdaşlıq modelləri', modelsTitle: 'Birgə işləmə yolları.',
+    models: [
+      ['Araşdırma sprinti', 'Problemi, arxitekturanı və qiyməti müəyyən edən qısa, sabit həcmli iş. Başqa yerdə qursanız belə, bütün sənədlər sizdə qalır.'],
+      ['Sabit həcmli layihə', 'Araşdırmadan sonra razılaşdırılan dəqiq nəticə, müddət və qiymət.'],
+      ['Davamlı tərəfdaşlıq', 'İnkişaf etməyə davam edən məhsullar üçün aylıq iş həcmi: yeni funksiyalar, texniki xidmət və təkmilləşdirmə.'],
+    ],
+    pricing: 'Qiymət həcmdən asılıdır. Hər əməkdaşlıq pulsuz ilk söhbət və yazılı qiymətləndirmə ilə başlayır.',
+  },
+}[locale];
+---
+<Base locale={locale} title={c.title} description={c.desc}>
+  <PageHero eyebrow={c.eyebrow} title={c.h1} lead={c.lead}>
+    <nav class="jump" aria-label={c.eyebrow}><ul role="list" class="chips">{c.groups.map((g) => <li><a class="chip" href={`#${g.id}`}>{g.name}</a></li>)}</ul></nav>
+  </PageHero>
+  {c.groups.map((g, i) => (
+    <section id={g.id} class="section svc" aria-labelledby={`${g.id}-h`}>
+      <div class="container grid">
+        <div class="svc-head">
+          <p class="label">0{i + 1}</p>
+          <h2 id={`${g.id}-h`} class="h2">{g.name}</h2>
+          <p class="lead">{g.intro}</p>
+        </div>
+        <div class="svc-body">
+          <h3 class="label">{c.deliver}</h3>
+          <ul class="deliver" role="list">{g.deliver.map((d) => <li>{d}</li>)}</ul>
+          <div class="pair">
+            <div><h3 class="label">{c.tech}</h3><p>{g.tech}</p></div>
+            <div><h3 class="label">{c.fit}</h3><p>{g.fit}</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+  <section class="section models" aria-labelledby="models-h">
+    <div class="container">
+      <div class="section-head"><p class="label">{c.modelsLabel}</p><h2 id="models-h" class="h2">{c.modelsTitle}</h2></div>
+      <ol class="mgrid" role="list">{c.models.map(([h, p]) => <li><h3 class="h4">{h}</h3><p class="muted">{p}</p></li>)}</ol>
+      <p class="notice">{c.pricing} <a href={href(locale, '/contact/')}>→</a></p>
+    </div>
+  </section>
+  <CTA locale={locale} />
+</Base>
+<style>
+  .jump { margin-top: var(--s-6); }
+  .jump a { text-decoration: none; min-height: 36px; }
+  .jump a:hover { border-color: var(--ink); }
+  .svc-head, .svc-body { grid-column: 1 / -1; }
+  @media (min-width: 1000px) { .svc-head { grid-column: 1 / span 5; } .svc-body { grid-column: 7 / -1; } }
+  .svc-head h2 { margin: var(--s-3) 0 var(--s-4); }
+  .deliver { margin: var(--s-3) 0 var(--s-7); border-top: 1px solid var(--line); }
+  .deliver li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .pair { display: grid; gap: var(--s-5); }
+  @media (min-width: 640px) { .pair { grid-template-columns: 1fr 1fr; } }
+  .pair p { margin: var(--s-2) 0 0; color: var(--ink-2); }
+  .mgrid { display: grid; gap: var(--s-5); margin-bottom: var(--s-6); }
+  @media (min-width: 900px) { .mgrid { grid-template-columns: repeat(3, 1fr); } }
+  .mgrid li { padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  .mgrid h3 { margin-bottom: var(--s-3); }
+  .mgrid p { margin: 0; }
+</style>

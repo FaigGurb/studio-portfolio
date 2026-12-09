@@ -1,0 +1,25 @@
+published: true
+order: 30
+status: experiment
+year: 2026
+title:
+  en: Signal Field
+  az: Siqnal Sahəsi
+summary:
+  en: A generative flow field that responds to your pointer. Built for this site to test how much motion a page can carry while staying calm and fast.
+  az: "Göstəricinizə reaksiya verən generativ axın sahəsi. Bu sayt üçün qurulub: səhifə sakit və sürətli qalaraq nə qədər hərəkət daşıya bilər."
+disciplines: [creative-tech, web]
+technologies: [Canvas 2D, TypeScript, Value noise]
+tint: '#2F4A43'
+labDemo: signal-field
+sections:
+  overview:
+    en: |
+      About 900 particles follow a slowly drifting noise field; the pointer bends the field around it. It pauses when off-screen or when the tab is hidden, and it does not start at all for people who prefer reduced motion.
+    az: |
+      Təxminən 900 hissəcik yavaş-yavaş sürüşən küy sahəsini izləyir; göstərici sahəni öz ətrafında əyir. Ekrandan kənarda olanda və ya tab gizlənəndə dayanır, azaldılmış hərəkət seçən istifadəçilər üçün isə ümumiyyətlə başlamır.
+  implementation:
+    en: |
+      Plain Canvas 2D with no libraries. Frame cost stays low by drawing short trails onto a translucent fill instead of clearing, and by capping the device pixel ratio at 2.
+    az: |
+      Kitabxanasız, sadə Canvas 2D. Hər kadrı təmizləmək əvəzinə yarımşəffaf dolğu üzərinə qısa izlər çəkməklə və cihaz piksel nisbətini 2 ilə məhdudlaşdırmaqla kadr xərci aşağı saxlanılır.

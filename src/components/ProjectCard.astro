@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import StatusBadge from './StatusBadge.astro';
+import { href, pick, t, type Locale } from '../i18n';
+import type { UIKey } from '../i18n/ui';
+import type { Project } from '../lib/projects';
+interface Props { project: Project; locale: Locale; size?: 'large' | 'default'; headingLevel?: 'h2' | 'h3'; eager?: boolean }
+const { project, locale, size = 'default', headingLevel = 'h3', eager = false } = Astro.props;
+const d = project.data;
+const H = headingLevel;
+const url = href(locale, `/work/${project.id}/`);
+---
+<article class:list={['card', `card--${size}`]} data-status={d.status} data-disciplines={d.disciplines.join(' ')} data-reveal>
+  <a href={url} class="media" tabindex="-1" aria-hidden="true" style={d.tint ? `--tint:${d.tint}` : undefined}>
+    {d.cover ? (
+      <Image src={d.cover} alt="" widths={[480, 800, 1200]} sizes={size === 'large' ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+    ) : (
+      <div class="placeholder">
+        <span class="mono">{pick(d.title, locale)}</span>
+      </div>
+    )}
+  </a>
+  <div class="body">
+    <div class="meta">
+      <StatusBadge status={d.status} locale={locale} />
+      <span class="label">{d.year}</span>
+    </div>
+    <H class="title"><a href={url}>{pick(d.title, locale)}</a></H>
+    <p class="summary">{pick(d.summary, locale)}</p>
+    <p class="label discs">{d.disciplines.map((x) => t(locale, `disc.${x}` as UIKey)).join(' · ')}</p>
+  </div>
+</article>
+<style>
+  .card { position: relative; display: grid; gap: var(--s-4); align-content: start; }
+  .media { display: block; overflow: hidden; border-radius: var(--radius-lg); background: var(--paper-2); aspect-ratio: 1200 / 630; }
+  @media (min-width: 1000px) { .card--large { grid-template-columns: 8fr 4fr; gap: var(--s-6); align-items: end; } .card--large .body { padding-bottom: var(--s-2); } }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-slow) var(--ease); }
+  .card:hover .media :global(img) { transform: scale(1.02); }
+  .placeholder { width: 100%; height: 100%; display: grid; place-items: center; background:
+      radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--tint, var(--accent)) 55%, transparent), transparent 60%),
+      linear-gradient(160deg, color-mix(in srgb, var(--tint, var(--accent)) 90%, #000), #0e0e0d);
+    color: #f4f2ed; }
+  .placeholder .mono { font-family: var(--font-display); font-size: var(--step-2); letter-spacing: -0.02em; opacity: 0.92; }
+  .body { display: grid; gap: var(--s-3); align-content: start; }
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+  .title { font-family: var(--font-display); font-weight: 400; font-size: var(--step-2); letter-spacing: -0.02em; line-height: 1.15; }
+  .card--large .title { font-size: var(--step-3); }
+  .title a { text-decoration: none; }
+  .title a::after { content: ''; position: absolute; inset: 0; }
+  .title a:hover { color: var(--accent); }
+  .summary { color: var(--ink-2); margin: 0; max-width: 46ch; }
+  .discs { margin: 0; }
+  .card:focus-within { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: var(--radius-lg); }
+  .card :global(a:focus-visible) { outline: none; }
+</style>

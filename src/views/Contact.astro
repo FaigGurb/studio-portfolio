@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config/site';
+import { t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ct = site.contact;
+const c = {
+  en: {
+    title: 'Contact', desc: `Start a project with ${site.name}: email, WhatsApp, LinkedIn or a structured project brief.`,
+    eyebrow: 'Contact', h1: 'Tell us what you want to build.', lead: 'Write to us directly, or use the brief builder below to put the essentials in one message. We read every inquiry ourselves.',
+    channels: 'Direct channels',
+    builder: 'Project brief builder', builderNote: 'This does not send anything from the website. It prepares a message in your own email or WhatsApp app, so you can review it before sending.',
+    name: 'Your name', company: 'Company (optional)', type: 'What do you need?', types: ['Web or mobile product', 'AI or automation', 'Game or Unity project', 'AR / VR / XR or installation', 'Not sure yet'],
+    timeline: 'Timeline (optional)', timelines: ['As soon as possible', 'In 1–3 months', 'In 3–6 months', 'Just exploring'],
+    budget: 'Budget range (optional)', message: 'What are you trying to achieve?', required: 'required',
+    email: 'Prepare email', wa: 'Prepare WhatsApp message', copy: 'Copy brief', copied: 'Copied to clipboard',
+    subject: 'Project inquiry', missing: 'Please fill in your name and what you are trying to achieve.',
+    pendingTitle: 'Contact details are being set up.', pending: 'Our studio email, WhatsApp number and LinkedIn page will appear here shortly. Until then you can copy your brief and reach us through GitHub.',
+    replyIn: (h: number) => `We usually reply within ${h} hours on working days.`,
+    lang: 'We answer in Azerbaijani or English.',
+  },
+  az: {
+    title: 'Əlaqə', desc: `${site.name} ilə layihəyə başlayın: e-poçt, WhatsApp, LinkedIn və ya strukturlaşdırılmış layihə təsviri.`,
+    eyebrow: 'Əlaqə', h1: 'Nə qurmaq istədiyinizi bizə deyin.', lead: 'Bizə birbaşa yazın və ya əsas məlumatları bir mesajda toplamaq üçün aşağıdakı layihə təsviri formasından istifadə edin. Hər müraciəti özümüz oxuyuruq.',
+    channels: 'Birbaşa kanallar',
+    builder: 'Layihə təsviri hazırlayıcı', builderNote: 'Bu sayt heç nə göndərmir. Mesaj sizin öz e-poçt və ya WhatsApp tətbiqinizdə hazırlanır, göndərməzdən əvvəl yoxlaya bilərsiniz.',
+    name: 'Adınız', company: 'Şirkət (istəyə bağlı)', type: 'Nəyə ehtiyacınız var?', types: ['Veb və ya mobil məhsul', 'Süni intellekt və ya avtomatlaşdırma', 'Oyun və ya Unity layihəsi', 'AR / VR / XR və ya instalyasiya', 'Hələ əmin deyiləm'],
+    timeline: 'Müddət (istəyə bağlı)', timelines: ['Mümkün qədər tez', '1–3 ay ərzində', '3–6 ay ərzində', 'Sadəcə araşdırıram'],
+    budget: 'Büdcə aralığı (istəyə bağlı)', message: 'Nəyə nail olmaq istəyirsiniz?', required: 'mütləqdir',
+    email: 'E-poçt hazırla', wa: 'WhatsApp mesajı hazırla', copy: 'Təsviri kopyala', copied: 'Kopyalandı',
+    subject: 'Layihə müraciəti', missing: 'Zəhmət olmasa adınızı və nəyə nail olmaq istədiyinizi yazın.',
+    pendingTitle: 'Əlaqə məlumatları hazırlanır.', pending: 'Studiyanın e-poçtu, WhatsApp nömrəsi və LinkedIn səhifəsi tezliklə burada olacaq. O vaxta qədər təsvirinizi kopyalayıb bizə GitHub vasitəsilə yaza bilərsiniz.',
+    replyIn: (h: number) => `İş günlərində adətən ${h} saat ərzində cavab veririk.`,
+    lang: 'Azərbaycan və ya ingilis dilində cavab veririk.',
+  },
+}[locale];
+const rows = [
+  { k: 'email', name: 'Email', ch: ct.email },
+  { k: 'whatsapp', name: 'WhatsApp', ch: ct.whatsapp },
+  { k: 'linkedin', name: 'LinkedIn', ch: ct.linkedin },
+  { k: 'github', name: 'GitHub', ch: ct.github },
+];
+const anyPending = ct.email.placeholder || ct.whatsapp.placeholder;
+const cfg = { email: ct.email.placeholder ? '' : ct.email.href.replace(/^mailto:/, ''), wa: ct.whatsapp.placeholder ? '' : ct.whatsapp.href, subject: `${c.subject} · ${site.name}`, missing: c.missing, copied: c.copied, labels: { name: c.name, company: c.company, type: c.type, timeline: c.timeline, budget: c.budget, message: c.message } };
+---
+<Base locale={locale} title={c.title} description={c.desc}>
+  <PageHero eyebrow={c.eyebrow} title={c.h1} lead={c.lead} />
+  <section class="section">
+    <div class="container grid">
+      <div class="channels">
+        <h2 class="label">{c.channels}</h2>
+        <ul role="list">
+          {rows.map(({ name, ch }) => (
+            <li>
+              <span class="label">{name}</span>
+              {ch.placeholder
+                ? <span class="pending">{t(locale, 'contact.coming')}</span>
+                : <a href={ch.href} target={ch.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{ch.value}</a>}
+            </li>
+          ))}
+        </ul>
+        <p class="muted small">{site.replyWithinHours ? `${c.replyIn(site.replyWithinHours)} ` : ''}{c.lang}</p>
+        {anyPending && <div class="notice"><p><strong>{c.pendingTitle}</strong> {c.pending}</p></div>}
+      </div>
+
+      <div class="builder">
+        <h2 class="h3">{c.builder}</h2>
+        <p class="muted small">{c.builderNote}</p>
+        <form id="brief" novalidate data-cfg={JSON.stringify(cfg)}>
+          <div class="two">
+            <label><span>{c.name} <span class="req">({c.required})</span></span><input name="name" required autocomplete="name" /></label>
+            <label>{c.company}<input name="company" autocomplete="organization" /></label>
+          </div>
+          <fieldset>
+            <legend>{c.type}</legend>
+            <div class="opts">{c.types.map((o, i) => <label class="opt"><input type="radio" name="type" value={o} checked={i === 0} /> <span>{o}</span></label>)}</div>
+          </fieldset>
+          <div class="two">
+            <label>{c.timeline}<select name="timeline"><option value="">—</option>{c.timelines.map((o) => <option>{o}</option>)}</select></label>
+            <label>{c.budget}<input name="budget" /></label>
+          </div>
+          <label><span>{c.message} <span class="req">({c.required})</span></span><textarea name="message" rows="6" required></textarea></label>
+          <p class="error" role="alert" hidden></p>
+          <div class="actions">
+            <button type="submit" class="btn" data-via="email" disabled={!cfg.email}>{c.email}</button>
+            <button type="button" class="btn btn--ghost" data-via="wa" disabled={!cfg.wa}>{c.wa}</button>
+            <button type="button" class="btn btn--ghost" data-via="copy">{c.copy}</button>
+            <span class="status label" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .channels, .builder { grid-column: 1 / -1; }
+  @media (min-width: 1000px) { .channels { grid-column: 1 / span 4; } .builder { grid-column: 6 / -1; } }
+  .channels ul { border-top: 1px solid var(--line-strong); margin: var(--s-3) 0 var(--s-5); }
+  .channels li { display: grid; gap: var(--s-1); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+  .channels a { font-size: var(--step-1); text-decoration: none; }
+  .channels a:hover { color: var(--accent); }
+  .pending { color: var(--muted); font-size: var(--step-1); }
+  .small { font-size: var(--step--1); }
+  .notice p { margin: 0; }
+  .builder h2 { margin-bottom: var(--s-3); }
+  form { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+  .two { display: grid; gap: var(--s-5); }
+  @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+  label, legend { display: grid; gap: var(--s-2); font-weight: 560; font-size: 0.95rem; }
+  .req { font-weight: 400; color: var(--muted); font-size: 0.85em; }
+  input:not([type='radio']), select, textarea { width: 100%; min-height: 48px; padding: 0.7em 0.9em; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); font-weight: 400; }
+  textarea { resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  .opts { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+  .opt { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; padding: 0 1em; border: 1px solid var(--line-strong); border-radius: 999px; font-weight: 400; cursor: pointer; }
+  .opt:has(input:checked) { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .opt input { accent-color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+  .error { color: var(--warn); margin: 0; }
+</style>
+<script>
+  const form = document.getElementById('brief') as HTMLFormElement | null;
+  if (form) {
+    const cfg = JSON.parse(form.dataset.cfg!);
+    const err = form.querySelector<HTMLElement>('.error')!;
+    const status = form.querySelector<HTMLElement>('.status')!;
+    function compose(): string | null {
+      const f = new FormData(form!);
+      const name = String(f.get('name') ?? '').trim(), message = String(f.get('message') ?? '').trim();
+      if (!name || !message) { err.textContent = cfg.missing; err.hidden = false; (form!.querySelector(name ? 'textarea' : 'input[name=name]') as HTMLElement).focus(); return null; }
+      err.hidden = true;
+      const L = cfg.labels;
+      return [
+        `${L.name}: ${name}`,
+        f.get('company') ? `${L.company}: ${f.get('company')}` : '',
+        `${L.type}: ${f.get('type')}`,
+        f.get('timeline') ? `${L.timeline}: ${f.get('timeline')}` : '',
+        f.get('budget') ? `${L.budget}: ${f.get('budget')}` : '',
+        '', `${L.message}:`, message,
+      ].filter((x, i) => x !== '' || i === 5).join('\n');
+    }
+    form.addEventListener('submit', (e) => { e.preventDefault(); const b = compose(); if (b && cfg.email) location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(cfg.subject)}&body=${encodeURIComponent(b)}`; });
+    form.querySelector('[data-via="wa"]')!.addEventListener('click', () => { const b = compose(); if (b && cfg.wa) window.open(`${cfg.wa}?text=${encodeURIComponent(b)}`, '_blank', 'noopener'); });
+    form.querySelector('[data-via="copy"]')!.addEventListener('click', async () => { const b = compose(); if (!b) return; try { await navigator.clipboard.writeText(b); status.textContent = cfg.copied; } catch { status.textContent = ''; } });
+  }
+</script>

@@ -1,0 +1,92 @@
+---
+import type { Locale } from '../../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = locale === 'az'
+  ? { help: 'Divar çəkmək üçün tora basıb sürüşdürün. Klaviatura: oxlarla hərəkət edin, Space ilə divar qoyun/götürün.', clear: 'Divarları təmizlə', random: 'Təsadüfi divarlar', grid: 'Yol tapma toru', explored: 'yoxlanılan xana', path: 'yol uzunluğu', none: 'Yol yoxdur' }
+  : { help: 'Press and drag on the grid to draw walls. Keyboard: move with arrow keys, toggle a wall with Space.', clear: 'Clear walls', random: 'Random walls', grid: 'Pathfinding grid', explored: 'cells explored', path: 'path length', none: 'No path' };
+---
+<figure class="demo pathfinding" data-none={L.none} data-explored={L.explored} data-path={L.path}>
+  <canvas tabindex="0" role="img" aria-label={L.grid} aria-describedby="pf-help"></canvas>
+  <figcaption>
+    <p id="pf-help" class="hint">{L.help}</p>
+    <div class="controls">
+      <button type="button" class="btn btn--ghost" data-act="random">{L.random}</button>
+      <button type="button" class="btn btn--ghost" data-act="clear">{L.clear}</button>
+      <output class="label" aria-live="polite"></output>
+    </div>
+  </figcaption>
+</figure>
+<style>
+  .demo { margin: 0; }
+  canvas { width: 100%; aspect-ratio: 2 / 1; border-radius: var(--radius-lg); background: #16151d; touch-action: none; cursor: crosshair; }
+  .hint { font-size: var(--step--1); color: var(--muted); margin: var(--s-3) 0; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+  .controls .btn { min-height: 40px; font-size: 0.85rem; }
+  output { margin-left: auto; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.pathfinding').forEach((fig) => {
+    const canvas = fig.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const out = fig.querySelector('output')!;
+    const COLS = 40, ROWS = 20, N = COLS * ROWS;
+    const walls = new Uint8Array(N);
+    const start = 2 + 10 * COLS, goal = 37 + 10 * COLS;
+    let cursor = start + 1, drawing = -1;
+    const idx = (x: number, y: number) => x + y * COLS;
+    function astar() {
+      const g = new Float32Array(N).fill(Infinity), came = new Int32Array(N).fill(-1), closed = new Uint8Array(N);
+      const heap: [number, number][] = [];
+      const push = (f: number, i: number) => { heap.push([f, i]); let c = heap.length - 1; while (c > 0) { const p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; [heap[p], heap[c]] = [heap[c], heap[p]]; c = p; } };
+      const pop = () => { const top = heap[0], last = heap.pop()!; if (heap.length) { heap[0] = last; let c = 0; for (;;) { const l = 2 * c + 1, r = l + 1; let m = c; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === c) break; [heap[m], heap[c]] = [heap[c], heap[m]]; c = m; } } return top[1]; };
+      const gx = goal % COLS, gy = (goal / COLS) | 0, h = (i: number) => Math.abs((i % COLS) - gx) + Math.abs(((i / COLS) | 0) - gy);
+      g[start] = 0; push(h(start), start); let explored = 0;
+      while (heap.length) {
+        const cur = pop(); if (closed[cur]) continue; closed[cur] = 1; explored++;
+        if (cur === goal) break;
+        const x = cur % COLS, y = (cur / COLS) | 0;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) continue;
+          const n = idx(nx, ny); if (walls[n] || closed[n]) continue;
+          const ng = g[cur] + 1; if (ng < g[n]) { g[n] = ng; came[n] = cur; push(ng + h(n), n); }
+        }
+      }
+      const path: number[] = []; if (came[goal] !== -1) { for (let c = goal; c !== -1; c = came[c]) path.push(c); }
+      return { closed, path, explored };
+    }
+    function draw() {
+      const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      canvas.width = r.width * dpr; canvas.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const cw = r.width / COLS, ch = r.height / ROWS;
+      const { closed, path, explored } = astar();
+      ctx.fillStyle = '#16151d'; ctx.fillRect(0, 0, r.width, r.height);
+      for (let i = 0; i < N; i++) {
+        const x = (i % COLS) * cw, y = ((i / COLS) | 0) * ch;
+        if (walls[i]) { ctx.fillStyle = '#d9d4ea'; ctx.fillRect(x + 1, y + 1, cw - 2, ch - 2); }
+        else if (closed[i]) { ctx.fillStyle = 'rgba(134,120,200,0.22)'; ctx.fillRect(x + 1, y + 1, cw - 2, ch - 2); }
+      }
+      ctx.strokeStyle = '#86c2b1'; ctx.lineWidth = Math.max(2, cw * 0.28); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+      path.forEach((p, k) => { const x = (p % COLS + 0.5) * cw, y = (((p / COLS) | 0) + 0.5) * ch; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+      for (const [p, c] of [[start, '#86c2b1'], [goal, '#f0b37e']] as const) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc((p % COLS + 0.5) * cw, (((p / COLS) | 0) + 0.5) * ch, Math.min(cw, ch) * 0.38, 0, 7); ctx.fill(); }
+      if (document.activeElement === canvas) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect((cursor % COLS) * cw + 1, ((cursor / COLS) | 0) * ch + 1, cw - 2, ch - 2); }
+      out.textContent = path.length ? `${explored} ${fig.dataset.explored} · ${path.length - 1} ${fig.dataset.path}` : fig.dataset.none!;
+    }
+    function cellAt(e: PointerEvent) { const r = canvas.getBoundingClientRect(); const x = Math.floor(((e.clientX - r.left) / r.width) * COLS), y = Math.floor(((e.clientY - r.top) / r.height) * ROWS); return x >= 0 && y >= 0 && x < COLS && y < ROWS ? idx(x, y) : -1; }
+    function paint(i: number) { if (i < 0 || i === start || i === goal) return; if (walls[i] !== drawing) { walls[i] = drawing; draw(); } }
+    canvas.addEventListener('pointerdown', (e) => { const i = cellAt(e); if (i < 0) return; canvas.setPointerCapture(e.pointerId); drawing = walls[i] ? 0 : 1; paint(i); });
+    canvas.addEventListener('pointermove', (e) => { if (drawing >= 0) paint(cellAt(e)); });
+    canvas.addEventListener('pointerup', () => { drawing = -1; });
+    canvas.addEventListener('keydown', (e) => {
+      const x = cursor % COLS, y = (cursor / COLS) | 0; let nx = x, ny = y;
+      if (e.key === 'ArrowRight') nx++; else if (e.key === 'ArrowLeft') nx--; else if (e.key === 'ArrowDown') ny++; else if (e.key === 'ArrowUp') ny--;
+      else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (cursor !== start && cursor !== goal) { walls[cursor] ^= 1; draw(); } return; } else return;
+      e.preventDefault(); cursor = idx(Math.max(0, Math.min(COLS - 1, nx)), Math.max(0, Math.min(ROWS - 1, ny))); draw();
+    });
+    canvas.addEventListener('focus', draw); canvas.addEventListener('blur', draw);
+    fig.querySelector('[data-act="clear"]')!.addEventListener('click', () => { walls.fill(0); draw(); });
+    fig.querySelector('[data-act="random"]')!.addEventListener('click', () => { for (let i = 0; i < N; i++) walls[i] = i !== start && i !== goal && Math.random() < 0.28 ? 1 : 0; draw(); });
+    for (let y = 3; y < 17; y++) walls[idx(20, y)] = 1;
+    new ResizeObserver(draw).observe(canvas);
+  });
+</script>

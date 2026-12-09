@@ -1,0 +1,69 @@
+---
+import { t, type Locale } from '../../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const label = locale === 'az' ? 'Göstəriciyə reaksiya verən generativ hissəcik sahəsi (dekorativ)' : 'Generative particle field that reacts to the pointer (decorative)';
+---
+<figure class="demo signal-field">
+  <canvas role="img" aria-label={label}></canvas>
+  <button type="button" class="demo-toggle" data-pause={t(locale, 'motion.pause')} data-play={t(locale, 'motion.play')}>{t(locale, 'motion.pause')}</button>
+</figure>
+<style>
+  .demo { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; background: #0f1513; aspect-ratio: 16 / 9; }
+  canvas { width: 100%; height: 100%; touch-action: pan-y; }
+  .demo-toggle { position: absolute; right: 12px; bottom: 12px; min-height: 36px; padding: 0 0.9em; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.3); background: rgb(0 0 0 / 0.45); color: #f4f2ed; font-size: 0.8rem; cursor: pointer; }
+</style>
+<script>
+  // Simple value-noise flow field. Pauses off-screen / hidden tab; static frame for reduced motion.
+  function hash(x: number, y: number) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }
+  function noise(x: number, y: number) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  document.querySelectorAll<HTMLElement>('.signal-field').forEach((fig) => {
+    const canvas = fig.querySelector('canvas')!;
+    const btn = fig.querySelector<HTMLButtonElement>('.demo-toggle')!;
+    const ctx = canvas.getContext('2d')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, dpr = 1, raf = 0, visible = false, paused = reduce, t = 0;
+    const pointer = { x: -1e4, y: -1e4 };
+    const N = 900;
+    const px = new Float32Array(N), py = new Float32Array(N);
+    function resize() {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      const r = canvas.getBoundingClientRect(); w = r.width; h = r.height;
+      canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (let i = 0; i < N; i++) { px[i] = Math.random() * w; py[i] = Math.random() * h; }
+      ctx.fillStyle = '#0f1513'; ctx.fillRect(0, 0, w, h);
+    }
+    function step() {
+      ctx.fillStyle = 'rgba(15,21,19,0.08)'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(134,194,177,0.55)'; ctx.lineWidth = 1; ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const x = px[i], y = py[i];
+        let a = noise(x * 0.0032, y * 0.0032 + t) * Math.PI * 4;
+        const dx = x - pointer.x, dy = y - pointer.y, d2 = dx * dx + dy * dy;
+        if (d2 < 22000) a += Math.atan2(dy, dx) * (1 - d2 / 22000);
+        const nx = x + Math.cos(a) * 1.4, ny = y + Math.sin(a) * 1.4;
+        ctx.moveTo(x, y); ctx.lineTo(nx, ny);
+        px[i] = nx; py[i] = ny;
+        if (nx < 0 || nx > w || ny < 0 || ny > h || Math.random() < 0.004) { px[i] = Math.random() * w; py[i] = Math.random() * h; }
+      }
+      ctx.stroke(); t += 0.0016;
+    }
+    function loop() { step(); raf = requestAnimationFrame(loop); }
+    function sync() { cancelAnimationFrame(raf); if (visible && !paused && !document.hidden) raf = requestAnimationFrame(loop); }
+    function setLabel() { btn.textContent = paused ? btn.dataset.play! : btn.dataset.pause!; btn.setAttribute('aria-pressed', String(paused)); }
+    resize();
+    if (reduce) { for (let i = 0; i < 120; i++) step(); }
+    setLabel();
+    new ResizeObserver(() => { resize(); if (paused) for (let i = 0; i < 120; i++) step(); }).observe(canvas);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(canvas);
+    document.addEventListener('visibilitychange', sync);
+    btn.addEventListener('click', () => { paused = !paused; setLabel(); sync(); });
+    canvas.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; });
+    canvas.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; });
+  });
+</script>

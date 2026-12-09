@@ -1,0 +1,25 @@
+published: true
+order: 28
+status: demo
+year: 2026
+title:
+  en: Message Router
+  az: Mesaj Marşrutlayıcısı
+summary:
+  en: A tiny bilingual text classifier that runs entirely in your browser and routes a customer message to the right team, with its confidence shown.
+  az: Tamamilə brauzerinizdə işləyən və müştəri mesajını etibar dərəcəsini göstərərək düzgün komandaya yönləndirən kiçik ikidilli mətn təsnifatçısı.
+disciplines: [ai, software]
+technologies: [Naive Bayes, TypeScript]
+tint: '#4A3B2A'
+labDemo: message-router
+sections:
+  overview:
+    en: |
+      Type a message in English or Azerbaijani and the model routes it to Sales, Support or Billing. It is trained on a few dozen example sentences we wrote by hand, so treat it as a demonstration of the idea, not a production model.
+    az: |
+      İngilis və ya Azərbaycan dilində mesaj yazın, model onu Satış, Dəstək və ya Ödəniş komandasına yönləndirsin. O, əl ilə yazdığımız bir neçə onlarla nümunə cümlə üzərində öyrədilib, ona görə bunu istehsal modeli yox, ideyanın nümayişi kimi qəbul edin.
+  implementation:
+    en: |
+      Multinomial Naive Bayes with Laplace smoothing over lower-cased word tokens. No network calls and no paid API: the whole model is a few kilobytes of JavaScript. Real automation work starts the same way, with a cheap baseline that proves whether the data supports the idea before anything larger is built.
+    az: |
+      Kiçik hərflərə salınmış söz tokenləri üzərində Laplas hamarlaşdırması ilə multinomial Naive Bayes. Şəbəkə sorğusu və ödənişli API yoxdur: bütün model bir neçə kilobayt JavaScript-dir. Real avtomatlaşdırma işi də belə başlayır: daha böyük bir şey qurmazdan əvvəl məlumatın ideyanı dəstəkləyib-dəstəkləmədiyini sübut edən ucuz baza modeli ilə.

@@ -1,0 +1,108 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/instrument-sans/index.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import { basePath, href, locales, localeMeta, t, defaultLocale, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description: string;
+  /** Path for OG image, absolute from site root. */
+  image?: string;
+  /** Locales this page exists in. Defaults to all. */
+  available?: Locale[];
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { locale, title, description, image = `/og/${locale}.png`, available = [...locales], type = 'website', noindex = false, jsonLd = [] } = Astro.props;
+
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${locale === 'az' ? 'Hibrid texnologiya studiyası' : 'Hybrid technology studio'}`;
+const enPath = basePath(Astro.url.pathname);
+const canonical = new URL(href(locale, enPath), Astro.site);
+const alternates = available.map((l) => ({ l, url: new URL(href(l, enPath), Astro.site).href }));
+const ogImage = new URL(image, Astro.site).href;
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: new URL('/', Astro.site).href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  address: { '@type': 'PostalAddress', addressLocality: 'Baku', addressCountry: 'AZ' },
+  founder: { '@type': 'Person', name: site.founder.name.en },
+  sameAs: Object.values(site.contact).filter((c) => !c.placeholder && c.href.startsWith('https://')).map((c) => c.href),
+};
+---
+<!doctype html>
+<html lang={localeMeta[locale].htmlLang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {alternates.map(({ l, url }) => <link rel="alternate" hreflang={localeMeta[l].htmlLang} href={url} />)}
+    {available.includes(defaultLocale) && <link rel="alternate" hreflang="x-default" href={new URL(href(defaultLocale, enPath), Astro.site).href} />}
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={localeMeta[locale].ogLocale} />
+    {available.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={localeMeta[l].ogLocale} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10100f" media="(prefers-color-scheme: dark)" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify([orgLd, ...jsonLd])} />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{t(locale, 'skip')}</a>
+    <Header locale={locale} available={available} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <script>
+      // Reveal-on-scroll. Content is visible without JS; motion only when allowed.
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                (e.target as HTMLElement).classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

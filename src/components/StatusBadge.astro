@@ -1,0 +1,18 @@
+---
+import { t, type Locale } from '../i18n';
+import type { UIKey } from '../i18n/ui';
+interface Props { status: string; locale: Locale; withHelp?: boolean }
+const { status, locale, withHelp = false } = Astro.props;
+const verified = status === 'commercial' || status === 'internal';
+---
+<span class:list={['status', `status--${status}`, { verified }]} title={t(locale, `status.help.${status}` as UIKey)}>
+  <span class="dot" aria-hidden="true"></span>{t(locale, `status.${status}` as UIKey)}
+</span>
+{withHelp && <p class="status-help">{t(locale, `status.help.${status}` as UIKey)}</p>}
+<style>
+  .status { display: inline-flex; align-items: center; gap: 0.5em; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-2); padding: 0.35em 0.75em; border: 1px solid var(--line-strong); border-radius: 999px; white-space: nowrap; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: transparent; border: 1.5px solid currentColor; }
+  .verified .dot { background: var(--accent); border-color: var(--accent); }
+  .status--in-development .dot { border-style: dashed; }
+  .status-help { margin: var(--s-2) 0 0; font-size: var(--step--1); color: var(--muted); }
+</style>

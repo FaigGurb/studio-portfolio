@@ -1,0 +1,81 @@
+---
+import type { Locale } from '../../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = locale === 'az'
+  ? { label: 'Müştəri mesajı', ph: 'Məs.: Fakturada səhv məbləğ var, düzəldə bilərsiniz?', btn: 'Yönləndir', sales: 'Satış', support: 'Dəstək', billing: 'Ödəniş', note: 'Kiçik nümayiş modeli. Mətn cihazınızdan çıxmır.', try: 'Nümunələr:' , ex: ['Qiymət təklifi almaq istəyirəm', 'Tətbiq açılmır, xəta verir', 'Ödənişim iki dəfə çıxılıb'] }
+  : { label: 'Customer message', ph: 'e.g. The invoice shows the wrong amount, can you fix it?', btn: 'Route', sales: 'Sales', support: 'Support', billing: 'Billing', note: 'Tiny demonstration model. Your text never leaves your device.', try: 'Try:', ex: ['I would like a quote for a new app', 'The app crashes when I log in', 'I was charged twice this month'] };
+---
+<div class="demo router" data-labels={JSON.stringify({ sales: L.sales, support: L.support, billing: L.billing })}>
+  <form>
+    <label for="mr-input" class="label">{L.label}</label>
+    <div class="row">
+      <input id="mr-input" type="text" autocomplete="off" placeholder={L.ph} />
+      <button class="btn" type="submit">{L.btn}</button>
+    </div>
+    <p class="examples"><span class="muted">{L.try}</span> {L.ex.map((e) => <button type="button" class="chip ex">{e}</button>)}</p>
+  </form>
+  <div class="result" aria-live="polite"></div>
+  <p class="note muted">{L.note}</p>
+</div>
+<style>
+  .router { padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-2); }
+  .row { display: flex; gap: var(--s-3); margin-top: var(--s-2); flex-wrap: wrap; }
+  input { flex: 1 1 260px; min-height: 48px; padding: 0 1em; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper); }
+  .examples { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin: var(--s-4) 0 0; font-size: var(--step--1); }
+  .ex { cursor: pointer; background: var(--paper); }
+  .ex:hover { border-color: var(--accent); }
+  .result { display: grid; gap: var(--s-2); margin-top: var(--s-5); }
+  .result:empty { display: none; }
+  .result :global(.bar) { display: grid; grid-template-columns: 7rem 1fr 3.5rem; gap: var(--s-3); align-items: center; font-size: var(--step--1); }
+  .result :global(.track) { height: 8px; border-radius: 99px; background: var(--paper-3); overflow: hidden; }
+  .result :global(.fill) { height: 100%; background: var(--muted); border-radius: 99px; transition: width var(--t-med) var(--ease); }
+  .result :global(.top .fill) { background: var(--accent); }
+  .result :global(.top) { font-weight: 600; }
+  .note { font-size: var(--step--1); margin: var(--s-4) 0 0; }
+</style>
+<script>
+  // Hand-written training sentences (EN + AZ). Small on purpose: it is a demonstration.
+  const DATA: Record<string, string[]> = {
+    sales: [
+      'i would like a quote for a new project', 'how much does a mobile app cost', 'can we schedule a call about building a website',
+      'we want to build a vr training app', 'do you make games for brands', 'pricing for an ai chatbot', 'proposal for an interactive installation',
+      'yeni layihə üçün qiymət təklifi istəyirəm', 'mobil tətbiq neçəyə başa gəlir', 'sayt hazırlamaq üçün görüş təyin edək',
+      'vr təlim tətbiqi qurmaq istəyirik', 'brend üçün oyun hazırlayırsınız', 'süni intellekt çatbotu qiyməti', 'əməkdaşlıq təklifi',
+    ],
+    support: [
+      'the app crashes when i log in', 'the website is not loading', 'i found a bug on the checkout page', 'password reset does not work',
+      'the headset does not connect', 'error message after the update', 'the screen is frozen', 'feature is broken since yesterday',
+      'tətbiq girişdə bağlanır', 'sayt açılmır', 'səhifədə xəta tapdım', 'şifrəni bərpa etmək alınmır', 'yeniləmədən sonra xəta verir',
+      'ekran donub qalır', 'funksiya dünəndən işləmir',
+    ],
+    billing: [
+      'i was charged twice this month', 'the invoice shows the wrong amount', 'please send a receipt', 'how do i change my payment card',
+      'refund for last payment', 'when is the next invoice due', 'vat on the invoice is wrong',
+      'ödənişim iki dəfə çıxılıb', 'fakturada səhv məbləğ var', 'qəbz göndərin zəhmət olmasa', 'ödəniş kartını necə dəyişim',
+      'son ödənişin geri qaytarılması', 'növbəti faktura nə vaxtdır', 'fakturada ədv səhvdir',
+    ],
+  };
+  const tok = (s: string) => s.toLocaleLowerCase('az').normalize('NFC').match(/[\p{L}\p{N}]+/gu) ?? [];
+  const classes = Object.keys(DATA);
+  const counts: Record<string, Map<string, number>> = {}, totals: Record<string, number> = {};
+  const vocab = new Set<string>();
+  for (const c of classes) { counts[c] = new Map(); totals[c] = 0; for (const s of DATA[c]) for (const w of tok(s)) { counts[c].set(w, (counts[c].get(w) ?? 0) + 1); totals[c]++; vocab.add(w); } }
+  const nDocs = classes.reduce((n, c) => n + DATA[c].length, 0);
+  function classify(text: string) {
+    const words = tok(text);
+    const logp = classes.map((c) => { let lp = Math.log(DATA[c].length / nDocs); for (const w of words) lp += Math.log(((counts[c].get(w) ?? 0) + 1) / (totals[c] + vocab.size)); return lp; });
+    const m = Math.max(...logp), ex = logp.map((l) => Math.exp(l - m)), sum = ex.reduce((a, b) => a + b, 0);
+    return classes.map((c, i) => ({ c, p: ex[i] / sum })).sort((a, b) => b.p - a.p);
+  }
+  document.querySelectorAll<HTMLElement>('.router').forEach((root) => {
+    const labels = JSON.parse(root.dataset.labels!);
+    const form = root.querySelector('form')!, input = root.querySelector('input')!, out = root.querySelector('.result')!;
+    function run() {
+      if (!input.value.trim()) { out.innerHTML = ''; return; }
+      out.innerHTML = classify(input.value).map((r, i) => `<div class="bar ${i ? '' : 'top'}"><span>${labels[r.c]}</span><span class="track"><span class="fill" style="width:${(r.p * 100).toFixed(1)}%"></span></span><span>${Math.round(r.p * 100)}%</span></div>`).join('');
+    }
+    form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+    root.querySelectorAll<HTMLButtonElement>('.ex').forEach((b) => b.addEventListener('click', () => { input.value = b.textContent!; run(); }));
+  });
+</script>

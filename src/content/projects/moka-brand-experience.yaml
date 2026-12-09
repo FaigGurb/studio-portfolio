@@ -1,0 +1,98 @@
+# Verified from the public repository github.com/FaigGurb/moka-brand (README).
+# Status is "concept": unsolicited brand proposal, not commissioned by MOKA.
+published: true
+order: 100
+featured: true
+status: concept
+year: 2026
+title:
+  en: MOKA Brand Experience
+  az: MOKA Brend Təcrübəsi
+summary:
+  en: A speculative identity and interactive brand platform for a Baku coffee roastery, with a trilingual site, WebAR experiences, mini-games and a full brand kit.
+  az: "Bakıdakı qəhvə qovurma emalatxanası üçün təklif xarakterli korporativ kimlik və interaktiv brend platforması: üçdilli sayt, WebAR təcrübələri, mini oyunlar və tam brend paketi."
+disclaimer:
+  en: Concept / test work. This is not the official website of MOKA Coffee Roastery and was not commissioned by it.
+  az: Konsept / test işi. MOKA Coffee Roastery-nin rəsmi saytı deyil və onun sifarişi ilə hazırlanmayıb.
+role:
+  en: Identity, design and full-stack front-end development
+  az: Kimlik, dizayn və tam front-end hazırlanması
+disciplines: [brand, web, xr, games, creative-tech]
+technologies:
+  - Next.js 15 (static export)
+  - React 19
+  - TypeScript
+  - Tailwind CSS 4
+  - Three.js / React Three Fiber
+  - GSAP + ScrollTrigger
+  - A-Frame + MindAR
+  - model-viewer
+cover: ../../assets/projects/moka-cover.png
+coverAlt:
+  en: MOKA wordmark built from four coffee-brewer shapes, beside the line "4 letters. 4 brews. 1 line."
+  az: Dörd qəhvə dəmləmə alətinin formasından qurulan MOKA loqosu və "4 hərf. 4 dəmləmə. 1 xətt." yazısı.
+links:
+  live: https://faiggurb.github.io/moka-brand/
+  repo: https://github.com/FaigGurb/moka-brand
+facts:
+  - label: { en: Languages, az: Dillər }
+    value: { en: Azerbaijani · English · Russian, az: Azərbaycan · İngilis · Rus }
+  - label: { en: Deliverables, az: Nəticələr }
+    value:
+      en: Website, brand book, 3 WebAR scenes, 3 mini-games, loyalty concept, print and social templates
+      az: Sayt, brend kitabı, 3 WebAR səhnəsi, 3 mini oyun, sadiqlik konsepti, çap və sosial media şablonları
+sections:
+  overview:
+    en: |
+      MOKA Brand Experience is a self-initiated proposal: what a complete, digital-first identity could look like for a specialty coffee roastery in Baku. The logo is built from four brewer silhouettes (moka pot, cup, Chemex, V60) cut by a single signature line, and that line became the system for everything else.
+    az: |
+      MOKA Brend Təcrübəsi öz təşəbbüsümüzlə hazırlanmış təklifdir: Bakıdakı xüsusi qəhvə emalatxanası üçün tam, rəqəmsal yönümlü kimlik necə görünə bilər. Loqo dörd dəmləmə alətinin siluetindən (moka qazanı, fincan, Chemex, V60) qurulub və tək imza xətti ilə kəsilir. Bu xətt qalan hər şey üçün sistemə çevrildi.
+  objectives:
+    en:
+      - Build one visual idea that works on a cup sleeve, a package label and a 3D scene.
+      - Make the brand something people can play with, not only look at.
+      - Support Azerbaijani, English and Russian from day one, including every Azerbaijani letter and the ₼ sign.
+      - Ship it on free, open-source tooling with no server costs.
+    az:
+      - Stəkan qolunda, paket etiketində və 3D səhnədə eyni dərəcədə işləyən vahid vizual ideya qurmaq.
+      - Brendi təkcə baxılan yox, həm də oynanılan bir şeyə çevirmək.
+      - İlk gündən Azərbaycan, ingilis və rus dillərini dəstəkləmək, bütün Azərbaycan hərfləri və ₼ işarəsi daxil.
+      - Pulsuz, açıq mənbəli alətlərlə, server xərci olmadan təhvil vermək.
+  solution:
+    en: |
+      A static, trilingual brand site with a 3D hero and a scroll-driven story, plus a brand book with downloadable assets. Around it sit three WebAR experiences (scan the cup-sleeve card, place products at real scale on a table, and a face-tracked "coffee selfie"), three small browser games, and a loyalty-club concept with QR discount codes stored locally on the device.
+    az: |
+      3D hero və scroll ilə idarə olunan hekayəsi olan statik, üçdilli brend saytı və yüklənə bilən materiallarla brend kitabı. Bunun ətrafında üç WebAR təcrübəsi (stəkan qolu kartını skan et, məhsulları real ölçüdə masaya qoy və üz izləməli "qəhvə selfisi"), üç kiçik brauzer oyunu və endirim QR kodlarını cihazda saxlayan sadiqlik klubu konsepti var.
+  design:
+    en: |
+      The signature line encodes meaning: on packaging its height shows roast level, high for light roasts and low for dark ones, so a shelf of bags reads as a scale. Patterns alternate the four brewer shapes in espresso, paper and copper colourways.
+    az: |
+      İmza xətti məna daşıyır: paketdə onun hündürlüyü qovurma səviyyəsini göstərir (açıq qovurmada yuxarıda, tünddə aşağıda), beləliklə rəfdəki paketlər özü bir şkala yaradır. Naxışlar dörd alət formasını espresso, kağız və mis rəngləri ilə növbələyir.
+  architecture:
+    en: |
+      Next.js 15 with static export, React 19 and TypeScript; Tailwind CSS 4 design tokens; Three.js through React Three Fiber for the 3D scenes; GSAP ScrollTrigger for the story. The AR hub runs separately on A-Frame with MindAR (image and face tracking) and model-viewer, which hands off to Quick Look on iPhone and Scene Viewer on Android. Everything deploys as static files.
+    az: |
+      Statik export ilə Next.js 15, React 19 və TypeScript; Tailwind CSS 4 dizayn tokenləri; 3D səhnələr üçün React Three Fiber vasitəsilə Three.js; hekayə üçün GSAP ScrollTrigger. AR mərkəzi ayrıca A-Frame, MindAR (şəkil və üz izləmə) və model-viewer üzərində işləyir; iPhone-da Quick Look, Android-də Scene Viewer açılır. Hamısı statik fayllar kimi yerləşdirilir.
+media:
+  - src: ../../assets/projects/moka-main.webp
+    alt:
+      en: Three pattern panels made of the four brewer shapes, in espresso on paper, paper on espresso, and espresso on copper.
+      az: "Dörd alət formasından ibarət üç naxış paneli: kağız üzərində espresso, espresso üzərində kağız və mis üzərində espresso."
+    caption:
+      en: Pattern system. Four letters, one line.
+      az: Naxış sistemi. Dörd hərf, bir xətt.
+  - src: ../../assets/projects/moka-packaging.webp
+    alt:
+      en: Five coffee bags where the coloured band rises or falls with roast level, from green bean to French roast.
+      az: Rəngli zolağı qovurma səviyyəsinə görə qalxıb-enən beş qəhvə paketi, yaşıl dəndən French qovurmaya qədər.
+    caption:
+      en: The roast line. Line height equals roast level.
+      az: Qovurma xətti. Xəttin hündürlüyü qovurma səviyyəsidir.
+  - src: ../../assets/projects/moka-cups.webp
+    alt:
+      en: Takeaway cup and sleeve designs from the MOKA concept.
+      az: MOKA konseptindən götürülən stəkan və stəkan qolu dizaynları.
+  - src: ../../assets/projects/moka-store.webp
+    alt:
+      en: Store and signage applications from the MOKA concept.
+      az: MOKA konseptinin mağaza və lövhə tətbiqləri.

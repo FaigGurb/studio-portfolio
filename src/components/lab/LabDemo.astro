@@ -1,0 +1,11 @@
+---
+import SignalField from './SignalField.astro';
+import Pathfinding from './Pathfinding.astro';
+import MessageRouter from './MessageRouter.astro';
+import type { Locale } from '../../i18n';
+interface Props { name: string; locale: Locale }
+const { name, locale } = Astro.props;
+const map = { 'signal-field': SignalField, pathfinding: Pathfinding, 'message-router': MessageRouter } as const;
+const C = map[name as keyof typeof map];
+---
+{C && <C locale={locale} />}

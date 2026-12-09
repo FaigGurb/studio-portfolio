@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CTA from '../components/CTA.astro';
+import { getProjects } from '../lib/projects';
+import { t, type Locale } from '../i18n';
+import type { UIKey } from '../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const projects = await getProjects();
+const usedStatuses = [...new Set(projects.map((p) => p.data.status))];
+const copy = {
+  en: { title: 'Work', eyebrow: 'Work / Portfolio', h1: 'Projects, concepts and experiments.', lead: 'Each project carries a status so you know exactly what you are looking at: delivered commercial work, a self-initiated concept, a prototype or a technical demo.', desc: 'Portfolio of software, AI, game, Unity and XR projects, each labelled by status.', legend: 'What the labels mean' },
+  az: { title: 'İşlər', eyebrow: 'İşlər / Portfolio', h1: 'Layihələr, konseptlər və eksperimentlər.', lead: 'Hər layihənin statusu var ki, nəyə baxdığınızı dəqiq biləsiniz: təhvil verilmiş kommersiya işi, öz təşəbbüsümüzlə konsept, prototip və ya texniki demo.', desc: 'Statusu ilə etiketlənmiş proqram, süni intellekt, oyun, Unity və XR layihələrinin portfoliosu.', legend: 'Etiketlər nə deməkdir' },
+}[locale];
+const statuses = ['commercial', 'personal', 'internal', 'concept', 'prototype', 'experiment', 'demo', 'in-development'];
+---
+<Base locale={locale} title={copy.title} description={copy.desc}>
+  <PageHero eyebrow={copy.eyebrow} title={copy.h1} lead={copy.lead} />
+  <section class="section section--tight">
+    <div class="container">
+      <div class="filters" role="group" aria-label={t(locale, 'work.filter')} hidden>
+        <button type="button" class="chip f" aria-pressed="true" data-filter="all">{t(locale, 'work.filter.all')}</button>
+        {usedStatuses.map((s) => <button type="button" class="chip f" aria-pressed="false" data-filter={s}>{t(locale, `status.${s}` as UIKey)}</button>)}
+      </div>
+      <div class="grid-work">
+        {projects.map((p, i) => <ProjectCard project={p} locale={locale} headingLevel="h2" eager={i < 2} />)}
+      </div>
+      <p class="empty muted" hidden aria-live="polite">{t(locale, 'work.empty')}</p>
+      <p class="notice documenting">{t(locale, 'work.documenting')}</p>
+
+      <details class="legend">
+        <summary class="label">{copy.legend}</summary>
+        <dl>
+          {statuses.map((s) => <div><dt>{t(locale, `status.${s}` as UIKey)}</dt><dd class="muted">{t(locale, `status.help.${s}` as UIKey)}</dd></div>)}
+        </dl>
+      </details>
+    </div>
+  </section>
+  <CTA locale={locale} />
+</Base>
+<style>
+  .filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-7); }
+  .f { cursor: pointer; min-height: 40px; padding-inline: 1em; background: transparent; }
+  .f[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .grid-work { display: grid; gap: var(--s-8) var(--s-5); }
+  @media (min-width: 760px) { .grid-work { grid-template-columns: repeat(2, 1fr); } }
+  .grid-work > :global([hidden]) { display: none; }
+  .documenting { margin-top: var(--s-8); }
+  .legend { margin-top: var(--s-6); border-top: 1px solid var(--line); padding-top: var(--s-4); }
+  .legend summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  dl { display: grid; gap: var(--s-3); margin: var(--s-4) 0 0; }
+  @media (min-width: 760px) { dl { grid-template-columns: repeat(2, 1fr); } }
+  dt { font-weight: 600; } dd { margin: 0; font-size: var(--step--1); }
+</style>
+<script>
+  const group = document.querySelector<HTMLElement>('.filters');
+  if (group) {
+    group.hidden = false;
+    const cards = document.querySelectorAll<HTMLElement>('.grid-work > [data-status]');
+    const empty = document.querySelector<HTMLElement>('.empty')!;
+    group.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+      if (!b) return;
+      group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const f = b.dataset.filter;
+      let shown = 0;
+      cards.forEach((c) => { const ok = f === 'all' || c.dataset.status === f; c.hidden = !ok; if (ok) { shown++; c.classList.add('is-in'); } });
+      empty.hidden = shown > 0;
+    });
+  }
+</script>

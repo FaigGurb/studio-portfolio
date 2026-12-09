@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../config/site';
+import { pick, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = {
+  en: {
+    title: 'About', desc: `About ${site.name}: a hybrid technology studio in Baku combining software engineering, AI, games and XR.`,
+    eyebrow: 'About', h1: 'A studio where engineering and play meet.',
+    lead: `${site.name} is a young, independent technology studio in Baku. We combine software engineering, AI automation, game development and XR because real projects rarely fit into one of those boxes.`,
+    storyLabel: 'Why we exist',
+    story: [
+      'Companies in Azerbaijan and the region often need a product, an automation and an interactive experience at the same time, and end up coordinating several vendors who do not talk to each other.',
+      'We set up the studio to be the team that can carry all of it: a web platform, the AI that sits behind it, and the game or AR experience that brings people to it. We work for startups, small and medium businesses and enterprise teams, in Azerbaijani and English.',
+      'We are deliberately small. That means you work directly with the people building your project, and we only take on work we can deliver well.',
+    ],
+    founderLabel: 'Founder',
+    founderRole: 'Founder, Unity & XR developer',
+    founderBio: 'Unity developer with seven years of experience building mobile games, VR/AR/MR applications and interactive exhibits, including touch-screen and large-display installations for corporate clients. Holds an MBA in Management Information Systems and a B.Sc. in Oil & Gas Engineering.',
+    profile: 'GitHub profile',
+    valuesLabel: 'Principles', valuesTitle: 'What you can hold us to.',
+    values: [
+      ['Honesty about status', 'Every project on this site is labelled as commercial, concept, prototype or experiment. We do not invent clients, numbers or testimonials.'],
+      ['Ownership stays with you', 'Source code, accounts and documentation are yours at handover.'],
+      ['Right-sized technology', 'We choose tools for longevity and running cost, not for novelty.'],
+      ['Accessible by default', 'Keyboard support, contrast and reduced motion are part of the definition of done.'],
+    ],
+    notLabel: 'What we are not',
+    not: 'We are not a large agency and will not pretend to be one. For very large programmes we can propose a clear scope we own, and say openly what should go to a specialist.',
+  },
+  az: {
+    title: 'Haqqımızda', desc: `${site.name} haqqında: Bakıda proqram mühəndisliyi, süni intellekt, oyunlar və XR-ı birləşdirən hibrid texnologiya studiyası.`,
+    eyebrow: 'Haqqımızda', h1: 'Mühəndislik və oyunun görüşdüyü studiya.',
+    lead: `${site.name} Bakıda gənc, müstəqil texnologiya studiyasıdır. Proqram mühəndisliyini, süni intellektlə avtomatlaşdırmanı, oyun hazırlanmasını və XR-ı birləşdiririk, çünki real layihələr nadir hallarda bu qutulardan yalnız birinə sığır.`,
+    storyLabel: 'Niyə varıq',
+    story: [
+      'Azərbaycanda və regionda şirkətlərə çox vaxt eyni anda məhsul, avtomatlaşdırma və interaktiv təcrübə lazım olur və nəticədə bir-biri ilə danışmayan bir neçə podratçını əlaqələndirməli olurlar.',
+      'Studiyanı bunların hamısını daşıya bilən komanda olmaq üçün qurduq: veb platforma, onun arxasındakı süni intellekt və insanları ona gətirən oyun və ya AR təcrübəsi. Startaplar, kiçik və orta bizneslər və korporativ komandalar üçün Azərbaycan və ingilis dillərində işləyirik.',
+      'Qəsdən kiçik qalırıq. Bu o deməkdir ki, layihənizi quran insanlarla birbaşa işləyirsiniz və biz yalnız yaxşı icra edə biləcəyimiz işləri götürürük.',
+    ],
+    founderLabel: 'Təsisçi',
+    founderRole: 'Təsisçi, Unity və XR proqramçısı',
+    founderBio: 'Mobil oyunlar, VR/AR/MR tətbiqləri və interaktiv sərgilər, o cümlədən korporativ müştərilər üçün toxunma ekranı və böyük ekran instalyasiyaları üzrə yeddi illik təcrübəyə malik Unity proqramçısı. İdarəetmə informasiya sistemləri üzrə MBA və neft-qaz mühəndisliyi üzrə bakalavr dərəcəsi var.',
+    profile: 'GitHub profili',
+    valuesLabel: 'Prinsiplər', valuesTitle: 'Bizdən nə gözləyə bilərsiniz.',
+    values: [
+      ['Status barədə dürüstlük', 'Bu saytdakı hər layihə kommersiya, konsept, prototip və ya eksperiment kimi etiketlənib. Müştəri, rəqəm və ya rəy uydurmuruq.'],
+      ['Sahiblik sizdə qalır', 'Təhvil zamanı mənbə kodu, hesablar və sənədlər sizə verilir.'],
+      ['Ölçüyə uyğun texnologiya', 'Alətləri yeniliyə görə yox, uzunömürlülüyə və istismar xərcinə görə seçirik.'],
+      ['Standart olaraq əlçatan', 'Klaviatura dəstəyi, kontrast və azaldılmış hərəkət işin tamamlanma meyarının bir hissəsidir.'],
+    ],
+    notLabel: 'Nə deyilik',
+    not: 'Böyük agentlik deyilik və elə görünməyə çalışmırıq. Çox böyük proqramlar üçün öz məsuliyyətimizdə olan aydın həcm təklif edə və hansı hissənin ixtisaslaşmış komandaya getməli olduğunu açıq deyə bilərik.',
+  },
+}[locale];
+---
+<Base locale={locale} title={c.title} description={c.desc}>
+  <PageHero eyebrow={c.eyebrow} title={c.h1} lead={c.lead} />
+  <section class="section">
+    <div class="container grid">
+      <p class="label side">{c.storyLabel}</p>
+      <div class="prose main">{c.story.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="founder-h">
+    <div class="container grid">
+      <p class="label side">{c.founderLabel}</p>
+      <div class="main person">
+        <h2 id="founder-h" class="h2">{pick(site.founder.name, locale)}</h2>
+        <p class="label">{c.founderRole}</p>
+        <p class="prose">{c.founderBio}</p>
+        <a class="link-arrow" href={site.founder.github} target="_blank" rel="noopener">{c.profile} ↗</a>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="values-h">
+    <div class="container">
+      <div class="section-head"><p class="label">{c.valuesLabel}</p><h2 id="values-h" class="h2">{c.valuesTitle}</h2></div>
+      <ul class="vals" role="list">{c.values.map(([h, p]) => <li><h3 class="h4">{h}</h3><p class="muted">{p}</p></li>)}</ul>
+      <div class="notice not"><p><strong>{c.notLabel}.</strong> {c.not}</p></div>
+    </div>
+  </section>
+  <CTA locale={locale} />
+</Base>
+<style>
+  .side, .main { grid-column: 1 / -1; }
+  @media (min-width: 1000px) { .side { grid-column: 1 / span 4; } .main { grid-column: 5 / span 7; } }
+  .prose p:first-child { font-size: var(--step-1); color: var(--ink); }
+  .person { display: grid; gap: var(--s-3); justify-items: start; }
+  .person .prose { margin: var(--s-3) 0; }
+  .vals { display: grid; gap: var(--s-6); }
+  @media (min-width: 760px) { .vals { grid-template-columns: repeat(2, 1fr); } }
+  .vals li { padding-top: var(--s-4); border-top: 1px solid var(--ink); }
+  .vals h3 { margin-bottom: var(--s-2); }
+  .not { margin-top: var(--s-8); }
+  .not p { margin: 0; }
+</style>
