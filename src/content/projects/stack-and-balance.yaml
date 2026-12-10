@@ -20,3 +20,15 @@ facts:
     value: { en: "Android (Google Play)", az: "Android (Google Play)" }
   - label: { en: Genre, az: Janr }
     value: { en: "Casual", az: "Kazual" }
+cover: ../../assets/projects/stills/gp-stack-and-balance-cover.jpg
+coverAlt: { en: "Google Play store screenshots of Stack & Balance.", az: "Stack & Balance oyununun Google Play mağaza ekran görüntüləri." }
+media:
+  - src: ../../assets/projects/stills/gp-stack-and-balance-1.jpg
+    alt: { en: "Stack & Balance, Google Play screenshot 1.", az: "Stack & Balance, Google Play ekran görüntüsü 1." }
+    caption: { en: "Screenshot from the Google Play listing.", az: "Google Play səhifəsindən ekran görüntüsü." }
+  - src: ../../assets/projects/stills/gp-stack-and-balance-2.jpg
+    alt: { en: "Stack & Balance, Google Play screenshot 2.", az: "Stack & Balance, Google Play ekran görüntüsü 2." }
+    caption: { en: "Screenshot from the Google Play listing.", az: "Google Play səhifəsindən ekran görüntüsü." }
+  - src: ../../assets/projects/stills/gp-stack-and-balance-3.jpg
+    alt: { en: "Stack & Balance, Google Play screenshot 3.", az: "Stack & Balance, Google Play ekran görüntüsü 3." }
+    caption: { en: "Screenshot from the Google Play listing.", az: "Google Play səhifəsindən ekran görüntüsü." }

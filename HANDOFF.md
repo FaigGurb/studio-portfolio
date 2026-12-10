@@ -2,6 +2,8 @@
 
 Read `CLAUDE.md` (rules), then `STATUS.md`, `TASKS.md`, `docs/TODO.md`. Do not re-read the whole repo.
 
+**2026-12-10 media round 3:** 7 new installation videos + Google Play screenshots on 7 games live. Next: Unity folder media (needs device access), see docs/TODO.md.
+
 ## Where we are
 Owner brief "Visual refinement, media quality restoration & premium upgrade" is complete (Phases 1–6). Waiting on owner feedback / inputs in docs/TODO.md.
 

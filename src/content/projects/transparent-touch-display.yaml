@@ -12,7 +12,14 @@ disclaimer:
 disciplines: [interactive, unity]
 technologies: [Unity, C#, Transparent touch display]
 tint: "#3A4E5A"
+cover: ../../assets/projects/stills/transparent-table-expo.jpg
+coverAlt: { en: "Visitors using the touch display at an exhibition stand.", az: "Ziyarətçilər sərgi stendində toxunma ekranından istifadə edir." }
 sections:
   overview:
     en: "The layout keeps large areas of the screen clear so the object behind it remains part of the story, while touch reveals information on top."
     az: "Ekran\u0131n b\u00f6y\u00fck hiss\u0259si bo\u015f saxlan\u0131l\u0131r ki, arxadak\u0131 obyekt hekay\u0259nin bir hiss\u0259si olaraq qals\u0131n, toxunduqda is\u0259 \u00fcz\u0259rind\u0259 m\u0259lumat a\u00e7\u0131l\u0131r."
+videos:
+  - src: /media/installations/transparent-table-expo.mp4
+    poster: /media/installations/transparent-table-expo.jpg
+    ratio: 832 / 464
+    title: { en: "Touch display in use at the exhibition", az: "Sərgidə istifadə olunan toxunma ekranı" }

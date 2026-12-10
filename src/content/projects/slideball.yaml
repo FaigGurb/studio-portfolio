@@ -20,3 +20,12 @@ facts:
     value: { en: "Android (Google Play)", az: "Android (Google Play)" }
   - label: { en: Genre, az: Janr }
     value: { en: "Casual", az: "Kazual" }
+cover: ../../assets/projects/stills/gp-slideball-cover.jpg
+coverAlt: { en: "Google Play store screenshots of SlideBall.", az: "SlideBall oyununun Google Play mağaza ekran görüntüləri." }
+media:
+  - src: ../../assets/projects/stills/gp-slideball-1.jpg
+    alt: { en: "SlideBall, Google Play screenshot 1.", az: "SlideBall, Google Play ekran görüntüsü 1." }
+    caption: { en: "Screenshot from the Google Play listing.", az: "Google Play səhifəsindən ekran görüntüsü." }
+  - src: ../../assets/projects/stills/gp-slideball-2.jpg
+    alt: { en: "SlideBall, Google Play screenshot 2.", az: "SlideBall, Google Play ekran görüntüsü 2." }
+    caption: { en: "Screenshot from the Google Play listing.", az: "Google Play səhifəsindən ekran görüntüsü." }

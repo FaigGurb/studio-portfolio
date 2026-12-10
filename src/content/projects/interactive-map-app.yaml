@@ -12,3 +12,10 @@ disclaimer:
 disciplines: [interactive, unity]
 technologies: [Unity, C#, Touch screens]
 tint: "#3A5C5C"
+cover: ../../assets/projects/stills/map-kiosk.jpg
+coverAlt: { en: "Visitor tapping a point on the interactive map kiosk.", az: "Ziyarətçi interaktiv xəritə kioskunda nöqtəyə toxunur." }
+videos:
+  - src: /media/installations/map-kiosk.mp4
+    poster: /media/installations/map-kiosk.jpg
+    ratio: 576 / 1024
+    title: { en: "Map kiosk in use", az: "İstifadədə olan xəritə kiosku" }

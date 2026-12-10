@@ -95,6 +95,34 @@ videos:
     poster: /media/installations/wall-display.jpg
     ratio: 576 / 1024
     title: { en: "Interactive wall display", az: "\u0130nteraktiv divar ekran\u0131" }
+  - src: /media/installations/transparent-table-expo.mp4
+    poster: /media/installations/transparent-table-expo.jpg
+    ratio: 832 / 464
+    title: { en: "Touch table at an industry exhibition", az: "Sənaye sərgisində toxunma masası" }
+  - src: /media/installations/touch-app-catalogue.mp4
+    poster: /media/installations/touch-app-catalogue.jpg
+    ratio: 1040 / 576
+    title: { en: "Exhibition touch app: equipment catalogue (screen recording)", az: "Sərgi toxunma tətbiqi: avadanlıq kataloqu (ekran yazısı)" }
+  - src: /media/installations/touch-app-dashboard.mp4
+    poster: /media/installations/touch-app-dashboard.jpg
+    ratio: 832 / 464
+    title: { en: "Exhibition touch app: map and statistics (screen recording)", az: "Sərgi toxunma tətbiqi: xəritə və statistika (ekran yazısı)" }
+  - src: /media/installations/projection-kiosk-room.mp4
+    poster: /media/installations/projection-kiosk-room.jpg
+    ratio: 1024 / 576
+    title: { en: "Projection room with a touch kiosk", az: "Toxunma kiosku olan proyeksiya otağı" }
+  - src: /media/installations/visitor-centre-screen.mp4
+    poster: /media/installations/visitor-centre-screen.jpg
+    ratio: 1024 / 576
+    title: { en: "Touch-screen virtual tour", az: "Toxunma ekranında virtual tur" }
+  - src: /media/installations/map-kiosk.mp4
+    poster: /media/installations/map-kiosk.jpg
+    ratio: 576 / 1024
+    title: { en: "Portrait touch kiosk with an interactive map", az: "İnteraktiv xəritəli şaquli toxunma kiosku" }
+  - src: /media/installations/vr-sleigh.mp4
+    poster: /media/installations/vr-sleigh.jpg
+    ratio: 576 / 1024
+    title: { en: "Seated VR ride at a brand pop-up", az: "Brend stendində oturaq VR təcrübəsi" }
 media:
   - src: ../../assets/projects/stills/touch-wall-1.jpg
     alt: { en: "Multi-screen touch wall in use.", az: "\u0130stifad\u0259d\u0259 olan \u00e7oxekranl\u0131 toxunma divar\u0131." }
