@@ -1,0 +1,25 @@
+# Source: owner's own event footage (2026-12-10). Client intentionally not named.
+published: true
+order: 96
+status: commercial
+year: "2023–2026"
+title: { en: "Touch-screen guide for a carpet museum", az: "Xalça muzeyi üçün toxunma ekranlı bələdçi" }
+summary: { en: "Touch tables that let museum visitors browse carpets, read their story and bring a miniature painting to life with AI.", az: "Muzey ziyarətçilərinin xalçalara baxıb tarixçəsini oxuduğu və miniatürü süni intellektlə canlandırdığı toxunma masaları." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description and our own footage are published here."
+  az: "Təsisçimiz Customar Interactive-də Unity proqramçısı kimi hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu gizli qalır; burada yalnız təsvir və öz çəkilişlərimiz dərc olunur."
+disciplines: [interactive, unity, ai]
+technologies: [Unity, C#, Touch screens, AI image animation]
+tint: "#6A2430"
+cover: ../../assets/projects/stills/museum-carpet-touch.jpg
+coverAlt: { en: "A visitor browsing carpets on a touch table in a museum hall.", az: "Ziyarətçi muzey zalında toxunma masasında xalçalara baxır." }
+sections:
+  overview:
+    en: "Large touch tables placed next to the real exhibits. Visitors pick a carpet, open its details (age, size, materials, colours, pattern) and can tap a button to animate a classical miniature with AI."
+    az: "Real eksponatların yanında yerləşən böyük toxunma masaları. Ziyarətçi xalçanı seçir, onun detallarını (dövr, ölçü, material, rəng, naxış) açır və bir düymə ilə klassik miniatürü süni intellektlə canlandıra bilir."
+videos:
+  - src: /media/installations/museum-carpet-touch.mp4
+    poster: /media/installations/museum-carpet-touch.jpg
+    ratio: 1920 / 1080
+    title: { en: "Touch tables in the museum hall", az: "Muzey zalında toxunma masaları" }

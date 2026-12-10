@@ -29,3 +29,12 @@ media:
   - src: ../../assets/projects/stills/gp-jelly-jar-blast-2.jpg
     alt: { en: "Jelly Jar Blast, Google Play screenshot 2.", az: "Jelly Jar Blast, Google Play ekran görüntüsü 2." }
     caption: { en: "Screenshot from the Google Play listing.", az: "Google Play səhifəsindən ekran görüntüsü." }
+videos:
+  - src: /media/games/jelly-jar-blast-gameplay.mp4
+    poster: /media/games/jelly-jar-blast-gameplay.jpg
+    ratio: 1080 / 1920
+    title: { en: "Gameplay recording", az: "Oyun görüntüsü" }
+  - src: /media/games/jelly-jar-blast-gravity-flip.mp4
+    poster: /media/games/jelly-jar-blast-gravity-flip.jpg
+    ratio: 1080 / 1920
+    title: { en: "Gravity flip moment", az: "Qravitasiya çevrilməsi anı" }

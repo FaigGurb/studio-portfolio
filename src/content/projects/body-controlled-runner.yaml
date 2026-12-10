@@ -12,7 +12,14 @@ disclaimer:
 disciplines: [games, unity, interactive]
 technologies: [Unity 6, C#, Webcam motion tracking]
 tint: "#2F4A5C"
+cover: ../../assets/projects/stills/snack-brand-motion-game.jpg
+coverAlt: { en: "A player in front of a screen with a motion camera at a brand pop-up.", az: "Brend stendində hərəkət kamerası olan ekran qarşısında oyunçu." }
 sections:
   overview:
     en: "Made for public spaces where nobody wants to hold a controller. Motion tracking from a standard webcam keeps the setup cheap and fast to install."
     az: "He\u00e7 kimin kontroller tutmaq ist\u0259m\u0259diyi ictimai m\u0259kanlar \u00fc\u00e7\u00fcn haz\u0131rlan\u0131b. Adi veb-kamera il\u0259 h\u0259r\u0259k\u0259t izl\u0259m\u0259 qur\u011funu ucuz v\u0259 tez qura\u015fd\u0131r\u0131lan edir."
+videos:
+  - src: /media/installations/snack-brand-motion-game.mp4
+    poster: /media/installations/snack-brand-motion-game.jpg
+    ratio: 1920 / 1080
+    title: { en: "Motion-controlled games at a brand pop-up", az: "Brend stendində hərəkətlə idarə olunan oyunlar" }

@@ -1,0 +1,25 @@
+# Source: owner's own event footage (2026-12-10). Client intentionally not named.
+published: true
+order: 93
+status: commercial
+year: "2023–2026"
+title: { en: "Music kiosks for a concert fan zone", az: "Konsert fan zonası üçün musiqi kioskları" }
+summary: { en: "Portrait touch kiosks with a timed music quiz and sing-along lyrics for fans before a concert.", az: "Konsertdən əvvəl fanatlar üçün vaxtlı musiqi viktorinası və mahnı sözləri olan şaquli toxunma kioskları." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description and our own footage are published here."
+  az: "Təsisçimiz Customar Interactive-də Unity proqramçısı kimi hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu gizli qalır; burada yalnız təsvir və öz çəkilişlərimiz dərc olunur."
+disciplines: [interactive, unity]
+technologies: [Unity, C#, Touch kiosks]
+tint: "#3A2A4A"
+cover: ../../assets/projects/stills/fan-zone-karaoke.jpg
+coverAlt: { en: "Fans playing on a portrait touch kiosk in a concert fan zone.", az: "Fanatlar konsert fan zonasında şaquli toxunma kioskunda oynayır." }
+sections:
+  overview:
+    en: "A sponsor activation for a concert: fans answer timed music questions on portrait touch kiosks and follow song lyrics on screen."
+    az: "Konsert üçün sponsor aktivasiyası: fanatlar şaquli toxunma kiosklarında vaxtlı musiqi suallarını cavablandırır və mahnı sözlərini ekranda izləyirlər."
+videos:
+  - src: /media/installations/fan-zone-karaoke.mp4
+    poster: /media/installations/fan-zone-karaoke.jpg
+    ratio: 1920 / 1080
+    title: { en: "Music kiosks in the fan zone", az: "Fan zonasında musiqi kioskları" }

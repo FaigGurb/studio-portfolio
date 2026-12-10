@@ -12,8 +12,8 @@ disclaimer:
 disciplines: [games, unity, interactive]
 technologies: [Unity, C#, Touch screens, Projection]
 tint: "#5C2F3A"
-cover: ../../assets/projects/stills/projection-wall-game-1.jpg
-coverAlt: { en: "Projected ball game on a wall at an event stand.", az: "T\u0259dbir stendind\u0259 divara proyeksiya olunan top oyunu." }
+cover: ../../assets/projects/stills/draw-brand-novruz-game.jpg
+coverAlt: { en: "A ball game on a portrait screen at a holiday pop-up.", az: "Bayram stendində şaquli ekranda top oyunu." }
 sections:
   overview:
     en: "Two pieces for the same brand: a large-format ball game that draws a crowd, and a touch kiosk that runs unattended in a mall."
@@ -22,7 +22,11 @@ media:
   - src: ../../assets/projects/stills/projection-wall-game-1.jpg
     alt: { en: "Projected ball game on a wall at an event stand.", az: "T\u0259dbir stendind\u0259 divara proyeksiya olunan top oyunu." }
 videos:
-  - src: /media/installations/projection-wall-game.mp4
-    poster: /media/installations/projection-wall-game.jpg
-    ratio: 576 / 1024
-    title: { en: "Projection ball game", az: "Proyeksiya top oyunu" }
+  - src: /media/installations/draw-brand-novruz-game.mp4
+    poster: /media/installations/draw-brand-novruz-game.jpg
+    ratio: 1920 / 1080
+    title: { en: "Holiday ball game at a brand pop-up", az: "Brend stendində bayram top oyunu" }
+  - src: /media/installations/draw-brand-remote-game.mp4
+    poster: /media/installations/draw-brand-remote-game.jpg
+    ratio: 720 / 1280
+    title: { en: "Playing with a remote control", az: "Pultla oyun" }

@@ -1,0 +1,25 @@
+# Source: owner's own event footage (2026-12-10). Client intentionally not named.
+published: true
+order: 94
+status: commercial
+year: "2023–2026"
+title: { en: "Digital presentations for a forum stand", az: "Forum stendi üçün rəqəmsal təqdimatlar" }
+summary: { en: "Interactive content for a national stand at an international forum: a curved wall with a touch-driven map and touch tables.", az: "Beynəlxalq forumda milli stend üçün interaktiv məzmun: toxunuşla idarə olunan xəritəli əyri divar və toxunma masaları." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description and our own footage are published here."
+  az: "Təsisçimiz Customar Interactive-də Unity proqramçısı kimi hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu gizli qalır; burada yalnız təsvir və öz çəkilişlərimiz dərc olunur."
+disciplines: [interactive, unity]
+technologies: [Unity, C#, Touch screens, Projection]
+tint: "#1E4E6A"
+cover: ../../assets/projects/stills/forum-national-stand.jpg
+coverAlt: { en: "A visitor exploring a city project on a curved interactive wall.", az: "Ziyarətçi əyri interaktiv divarda şəhər layihəsinə baxır." }
+sections:
+  overview:
+    en: "Visitors walk along a curved wall, choose a place on the map and the project story opens next to it. Touch tables around the stand carry the same content in a more personal format."
+    az: "Ziyarətçi əyri divar boyunca gəzir, xəritədə yer seçir və layihənin hekayəsi yanında açılır. Stenddəki toxunma masaları eyni məzmunu daha fərdi formatda təqdim edir."
+videos:
+  - src: /media/installations/forum-national-stand.mp4
+    poster: /media/installations/forum-national-stand.jpg
+    ratio: 1920 / 1080
+    title: { en: "The stand at the forum", az: "Stend forumda" }

@@ -23,3 +23,15 @@ videos:
     poster: /media/installations/transparent-table-expo.jpg
     ratio: 832 / 464
     title: { en: "Touch display in use at the exhibition", az: "Sərgidə istifadə olunan toxunma ekranı" }
+  - src: /media/installations/energy-expo-stand.mp4
+    poster: /media/installations/energy-expo-stand.jpg
+    ratio: 1920 / 1080
+    title: { en: "The energy exhibition stand", az: "Enerji sərgisi stendi" }
+  - src: /media/installations/controller-table-start.mp4
+    poster: /media/installations/controller-table-start.jpg
+    ratio: 1920 / 1080
+    title: { en: "Touch table with physical controllers", az: "Fiziki kontrollerli toxunma masası" }
+  - src: /media/installations/controller-table-closeup.mp4
+    poster: /media/installations/controller-table-closeup.jpg
+    ratio: 1080 / 1920
+    title: { en: "Controller on the table, close-up", az: "Masada kontroller, yaxın plan" }

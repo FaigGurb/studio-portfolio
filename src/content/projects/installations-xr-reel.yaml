@@ -23,10 +23,10 @@ sections:
     az: |
       İnteraktiv instalyasiyalar proqram təminatının fiziki məkan və real ziyarətçilərlə görüşdüyü yerdir. Bu toplu quraşdırılmış işlərdən görüntüləri birləşdirir: çoxekranlı toxunma divarları, interaktiv xəritə masaları, bütün bədənlə oynanan proyeksiya oyunları, brend tədbir oyunları, fiziki maketlər üzərində planşet AR və təlim və əyləncə üçün VR təcrübələri.
 videos:
-  - src: /media/installations/touch-wall.mp4
-    poster: /media/installations/touch-wall.jpg
-    ratio: 1024 / 576
-    title: { en: "Multi-screen touch wall", az: "Çoxekranlı toxunma divarı" }
+  - src: /media/installations/geology-museum-tour.mp4
+    poster: /media/installations/geology-museum-tour.jpg
+    ratio: 1920 / 1080
+    title: { en: "Touch screens in a university museum", az: "Universitet muzeyində toxunma ekranları" }
   - src: /media/installations/map-table.mp4
     poster: /media/installations/map-table.jpg
     ratio: 1024 / 576
@@ -47,10 +47,10 @@ videos:
     poster: /media/installations/bike-race.jpg
     ratio: 832 / 464
     title: { en: "Pedal-powered racing installation", az: "Pedalla idarə olunan yarış instalyasiyası" }
-  - src: /media/installations/branded-game.mp4
-    poster: /media/installations/branded-game.jpg
-    ratio: 640 / 368
-    title: { en: "Branded catch game for an event", az: "Tədbir üçün brend tutma oyunu" }
+  - src: /media/installations/snack-brand-motion-game.mp4
+    poster: /media/installations/snack-brand-motion-game.jpg
+    ratio: 1920 / 1080
+    title: { en: "Motion-controlled game at a brand pop-up", az: "Brend stendində hərəkətlə idarə olunan oyun" }
   - src: /media/installations/ar-tablet.mp4
     poster: /media/installations/ar-tablet.jpg
     ratio: 1024 / 576
@@ -71,14 +71,10 @@ videos:
     poster: /media/installations/vr-event.jpg
     ratio: 810 / 1440
     title: { en: "VR zone at a corporate event (with an event partner)", az: "Korporativ tədbirdə VR zona (tədbir partnyoru ilə)" }
-  - src: /media/installations/tv-motion-game.mp4
-    poster: /media/installations/tv-motion-game.jpg
-    ratio: 576 / 1024
-    title: { en: "Motion-controlled TV game", az: "H\u0259r\u0259k\u0259tl\u0259 idar\u0259 olunan TV oyunu" }
-  - src: /media/installations/projection-wall-game.mp4
-    poster: /media/installations/projection-wall-game.jpg
-    ratio: 576 / 1024
-    title: { en: "Projection ball game", az: "Proyeksiya top oyunu" }
+  - src: /media/installations/draw-brand-novruz-game.mp4
+    poster: /media/installations/draw-brand-novruz-game.jpg
+    ratio: 1920 / 1080
+    title: { en: "Holiday ball game at a brand pop-up", az: "Brend stendində bayram top oyunu" }
   - src: /media/installations/slot-car-track.mp4
     poster: /media/installations/slot-car-track.jpg
     ratio: 576 / 1024

@@ -10,3 +10,8 @@
 - Added 7 owner WhatsApp videos (installations reel; transparent touch display; interactive map kiosk). Skipped 15.19.49 (duplicate of map-table) and 15.22.32 (608x352, low-res duplicate). Owner to confirm the transparent-touch / map-kiosk project mapping.
 - Added Google Play store screenshots (cover composite + gallery) to all 7 GAID games.
 - Pending: media from owner's Unity folders (StackAndBalance, VoodooBlockPuzzle) needs device folder access.
+
+## Media round 4 (2026-12-10)
+- 14 owner event videos edited (Customar intro/outro cards cut, no audio, 1080p, <25 MiB) and placed. New pages: carpet-museum-touch-app, agency-exhibition-stand, forum-national-stand, fan-zone-karaoke. Added to: university-interactive (geology museum), real-or-ai-quiz (media forum + kiosk), transparent-touch-display (energy expo + controller table), event-ball-game (holiday game), body-controlled-runner (snack-brand motion game). Replaced low-res reel clips: touch-wall, projection-wall-game, branded-game, tv-motion-game.
+- Owner to confirm guessed mappings: energy expo → transparent-touch-display; snack-brand game → body-controlled-runner.
+- Unity folders: Stack & Balance and Jelly Jar Blast (= VoodooBlockPuzzle) gameplay recordings added to /media/games/.

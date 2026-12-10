@@ -1,0 +1,25 @@
+# Source: owner's own event footage (2026-12-10). Client intentionally not named.
+published: true
+order: 95
+status: commercial
+year: "2023–2026"
+title: { en: "Interactive stand for a public agency", az: "Dövlət qurumu üçün interaktiv stend" }
+summary: { en: "An exhibition stand with a round touch table and a touch screen that slides along a large video wall.", az: "Dairəvi toxunma masası və böyük video divar boyunca sürüşən toxunma ekranı olan sərgi stendi." }
+role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+disclaimer:
+  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description and our own footage are published here."
+  az: "Təsisçimiz Customar Interactive-də Unity proqramçısı kimi hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu gizli qalır; burada yalnız təsvir və öz çəkilişlərimiz dərc olunur."
+disciplines: [interactive, unity]
+technologies: [Unity, C#, Touch table, Sliding touch screen, Video wall]
+tint: "#1F3A5C"
+cover: ../../assets/projects/stills/exhibition-stand-agency.jpg
+coverAlt: { en: "Guests at a round touch table on an exhibition stand.", az: "Qonaqlar sərgi stendində dairəvi toxunma masasının ətrafında." }
+sections:
+  overview:
+    en: "Two interactive pieces for one stand at an international exhibition: a round touch table for the agency's content, and a touch screen mounted on rails in front of a video wall, so the content changes as the screen moves along the wall."
+    az: "Beynəlxalq sərgidə bir stend üçün iki interaktiv həll: qurumun məzmunu üçün dairəvi toxunma masası və video divarın qarşısında relslər üzərində hərəkət edən toxunma ekranı. Ekran divar boyunca sürüşdükcə məzmun dəyişir."
+videos:
+  - src: /media/installations/exhibition-stand-agency.mp4
+    poster: /media/installations/exhibition-stand-agency.jpg
+    ratio: 1920 / 1080
+    title: { en: "The stand at the exhibition", az: "Stend sərgidə" }
