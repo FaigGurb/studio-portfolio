@@ -103,9 +103,10 @@ const T = {
       if (!exact && fv.fastSeek) fv.fastSeek(s); else v.currentTime = s;
     };
     // While dragging: pause, show the target time at once, seek at most every 120 ms.
-    let last = 0, timer = 0;
+    let last = 0, timer = 0, idle = 0;
     seek.addEventListener('input', () => {
       if (!dragging) { dragging = true; resumeAfterDrag = !v.paused; v.pause(); }
+      clearTimeout(idle); idle = window.setTimeout(endDrag, 1500);
       paint(target());
       const now = performance.now();
       clearTimeout(timer);
@@ -114,13 +115,14 @@ const T = {
     });
     const endDrag = () => {
       if (!dragging) return;
-      clearTimeout(timer); dragging = false;
+      clearTimeout(timer); clearTimeout(idle); dragging = false;
       seekTo(target());
       if (resumeAfterDrag) { resumeAfterDrag = false; play(v); }
     };
     seek.addEventListener('change', endDrag);
-    seek.addEventListener('pointerup', endDrag);
     seek.addEventListener('keyup', endDrag);
+    // Release can happen outside the slider; some input methods never send 'change'.
+    ['pointerup', 'pointercancel', 'mouseup', 'touchend', 'touchcancel'].forEach((e) => window.addEventListener(e, () => { if (dragging) setTimeout(endDrag, 0); }, { passive: true }));
     el.querySelector('[data-full]')!.addEventListener('click', () => {
       const anyV = v as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
       if (document.fullscreenElement) document.exitFullscreen();
