@@ -7,6 +7,7 @@ import Base from '../layouts/Base.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import LabDemo from '../components/lab/LabDemo.astro';
 import CTA from '../components/CTA.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
 import { getProjects, type Project } from '../lib/projects';
 import { href, pick, t, type Locale } from '../i18n';
 import type { UIKey } from '../i18n/ui';
@@ -95,9 +96,9 @@ const ld = [{
           ) : null;
           if (k === 'video') return d.videos.length ? (
             <section id="video" class="block wide"><h2 class="h3">{tocLabel('video')}</h2>
-              <div class="films">{[...d.videos.filter((v) => !isPortrait(v.ratio)), ...d.videos.filter((v) => isPortrait(v.ratio))].map((v) => (
+              <div class="films" data-vgroup>{[...d.videos.filter((v) => !isPortrait(v.ratio)), ...d.videos.filter((v) => isPortrait(v.ratio))].map((v) => (
                 <figure class:list={['film', isPortrait(v.ratio) && 'film--portrait']} data-reveal="mask">
-                  <video src={v.src} poster={v.poster} style={`aspect-ratio:${v.ratio}`} muted playsinline preload="none" controls aria-label={L(v.title)}></video>
+                  <VideoPlayer src={v.src} poster={v.poster} ratio={v.ratio} label={L(v.title)!} locale={locale} nav={d.videos.length > 1} />
                   <figcaption><span class="label">{L(v.title)}</span>{v.caption && <span class="muted"> {L(v.caption)}</span>}</figcaption>
                 </figure>
               ))}</div>

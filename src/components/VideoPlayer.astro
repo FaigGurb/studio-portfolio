@@ -1,0 +1,116 @@
+---
+/**
+ * Video with our own controls: play/pause, seek bar, time, sound, fullscreen,
+ * and (when `nav`) previous/next clip within the same [data-vgroup].
+ * Never autoplays unless `ambient` (muted loop, plays while visible until the user pauses).
+ */
+import type { Locale } from '../i18n';
+interface Props { src: string; poster?: string; ratio?: string; label: string; locale: Locale; ambient?: boolean; nav?: boolean; width?: number; height?: number }
+const { src, poster, ratio = '16 / 9', label, locale, ambient = false, nav = false, width, height } = Astro.props;
+const az = locale === 'az';
+const T = {
+  play: az ? 'Oynat' : 'Play', pause: az ? 'Dayandır' : 'Pause', seek: az ? 'Videonun vaxtı' : 'Seek',
+  mute: az ? 'Səs' : 'Sound', full: az ? 'Tam ekran' : 'Fullscreen', prev: az ? 'Əvvəlki video' : 'Previous video', next: az ? 'Növbəti video' : 'Next video',
+};
+---
+<div class:list={['vplayer', { 'vplayer--ambient': ambient }]} data-vplayer style={`aspect-ratio:${ratio}`}>
+  <video src={src} poster={poster} width={width} height={height} muted playsinline preload={ambient ? 'none' : 'metadata'} loop={ambient} data-ambient={ambient ? '' : undefined} aria-label={label}></video>
+  {!ambient && <button class="vbig" type="button" data-play aria-label={T.play}><span aria-hidden="true"></span></button>}
+  <div class="vbar" role="group" aria-label={label}>
+    {nav && <button class="vbtn" type="button" data-prev aria-label={T.prev}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>}
+    <button class="vbtn" type="button" data-toggle aria-label={T.play} data-l-play={T.play} data-l-pause={T.pause}><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    {nav && <button class="vbtn" type="button" data-next aria-label={T.next}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>}
+    <span class="vtime" data-time>0:00</span>
+    <input class="vseek" type="range" min="0" max="1000" step="1" value="0" data-seek aria-label={T.seek} />
+    <span class="vtime" data-dur>0:00</span>
+    <button class="vbtn" type="button" data-mute aria-label={T.mute} aria-pressed="false"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+    <button class="vbtn" type="button" data-full aria-label={T.full}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+  </div>
+</div>
+
+<script>
+  const fmt = (s: number) => { if (!isFinite(s)) return '0:00'; const m = Math.floor(s / 60); return `${m}:${String(Math.floor(s % 60)).padStart(2, '0')}`; };
+  const players = [...document.querySelectorAll<HTMLElement>('[data-vplayer]')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = (v: HTMLVideoElement) => { v.preload = 'auto'; return v.play().catch(() => {}); };
+  players.forEach((el) => {
+    const v = el.querySelector('video')!;
+    const tg = el.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const seek = el.querySelector<HTMLInputElement>('[data-seek]')!;
+    const time = el.querySelector('[data-time]')!, dur = el.querySelector('[data-dur]')!;
+    const mute = el.querySelector<HTMLButtonElement>('[data-mute]')!;
+    const ambient = v.hasAttribute('data-ambient');
+    let userPaused = false, dragging = false;
+    const sync = () => {
+      el.classList.toggle('is-playing', !v.paused);
+      el.classList.toggle('is-started', !v.paused || v.currentTime > 0);
+      tg.setAttribute('aria-label', v.paused ? tg.dataset.lPlay! : tg.dataset.lPause!);
+    };
+    const tick = () => {
+      if (!dragging && v.duration) seek.value = String(Math.round((v.currentTime / v.duration) * 1000));
+      time.textContent = fmt(v.currentTime); dur.textContent = fmt(v.duration);
+      seek.style.setProperty('--p', `${(Number(seek.value) / 10).toFixed(1)}%`);
+    };
+    const toggle = () => { if (v.paused) { userPaused = false; players.forEach((o) => { const ov = o.querySelector('video')!; if (o !== el && !ov.hasAttribute('data-ambient')) ov.pause(); }); play(v); } else { userPaused = true; v.pause(); } };
+    ['play', 'pause', 'ended'].forEach((e) => v.addEventListener(e, sync));
+    ['timeupdate', 'loadedmetadata', 'durationchange'].forEach((e) => v.addEventListener(e, tick));
+    tg.addEventListener('click', toggle);
+    el.querySelector('[data-play]')?.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    seek.addEventListener('input', () => { dragging = true; if (v.duration) { v.currentTime = (Number(seek.value) / 1000) * v.duration; } tick(); });
+    seek.addEventListener('change', () => { dragging = false; });
+    mute.addEventListener('click', () => { v.muted = !v.muted; mute.setAttribute('aria-pressed', String(!v.muted)); el.classList.toggle('is-sound', !v.muted); });
+    el.querySelector('[data-full]')!.addEventListener('click', () => {
+      const anyV = v as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (el.requestFullscreen) el.requestFullscreen().catch(() => anyV.webkitEnterFullscreen?.());
+      else anyV.webkitEnterFullscreen?.();
+    });
+    const go = (d: number) => {
+      const group = [...(el.closest('[data-vgroup]')?.querySelectorAll<HTMLElement>('[data-vplayer]') ?? [])];
+      const n = group[(group.indexOf(el) + d + group.length) % group.length];
+      if (!n || n === el) return;
+      v.pause(); n.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      n.querySelector<HTMLButtonElement>('[data-toggle]')!.click();
+    };
+    el.querySelector('[data-prev]')?.addEventListener('click', () => go(-1));
+    el.querySelector('[data-next]')?.addEventListener('click', () => go(1));
+    el.addEventListener('keydown', (e) => {
+      if ((e.target as HTMLElement).matches('input')) return;
+      if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
+      else if (e.key === 'ArrowRight') v.currentTime = Math.min(v.duration || 0, v.currentTime + 5);
+      else if (e.key === 'ArrowLeft') v.currentTime = Math.max(0, v.currentTime - 5);
+    });
+    // Ambient loop: plays only while visible, never after the user paused it, never with reduced motion.
+    if (ambient && !reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!userPaused) play(v); } else v.pause(); }, { threshold: 0.35 }).observe(v);
+    }
+    sync(); tick();
+  });
+</script>
+
+<style>
+  .vplayer { position: relative; width: 100%; border-radius: var(--radius-lg); overflow: hidden; background: #0b0d14; color: #fff; isolation: isolate; }
+  .vplayer video { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+  .vbig { position: absolute; inset: 0; margin: auto; width: 4.5rem; height: 4.5rem; border-radius: 50%; border: 0; background: rgb(17 21 34 / 0.72); backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer; transition: transform .2s, opacity .2s; }
+  .vbig span { width: 0; height: 0; border-left: 1.2rem solid var(--c-lime); border-block: 0.75rem solid transparent; margin-left: 0.3rem; }
+  .vbig:hover { transform: scale(1.06); }
+  .vplayer.is-playing .vbig, .vplayer.is-started .vbig { opacity: 0; pointer-events: none; }
+  .vplayer.is-started:not(.is-playing) .vbig { opacity: 1; pointer-events: auto; }
+  .vbar { position: absolute; inset-inline: 0; bottom: 0; display: flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.6rem; background: linear-gradient(transparent, rgb(8 10 18 / 0.85)); font: 500 0.75rem/1 var(--font-mono, monospace); transition: opacity .2s; }
+  .vplayer.is-playing:not(:hover):not(:focus-within) .vbar { opacity: 0; }
+  @media (hover: none) { .vplayer.is-playing .vbar { opacity: 1; } }
+  .vbtn { flex: none; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .vbtn:hover, .vbtn:focus-visible { background: rgb(255 255 255 / 0.14); }
+  .vbtn svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+  .vplayer .i-pause, .vplayer.is-playing .i-play, .vplayer .i-on, .vplayer.is-sound .i-off { display: none; }
+  .vplayer.is-playing .i-pause, .vplayer.is-sound .i-on { display: block; }
+  .vtime { flex: none; min-width: 2.6em; text-align: center; opacity: 0.85; font-variant-numeric: tabular-nums; }
+  .vseek { flex: 1; min-width: 3rem; height: 1.5rem; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; --p: 0%; }
+  .vseek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--c-lime) var(--p), rgb(255 255 255 / 0.3) var(--p)); }
+  .vseek::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--c-lime) var(--p), rgb(255 255 255 / 0.3) var(--p)); }
+  .vseek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; border: 0; }
+  .vseek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; }
+  .vplayer:fullscreen { border-radius: 0; aspect-ratio: auto !important; }
+  @media (max-width: 420px) { .vtime[data-dur] { display: none; } .vbtn { width: 2rem; height: 2rem; } }
+</style>

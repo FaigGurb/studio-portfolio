@@ -23,8 +23,6 @@ media:
     alt: { en: "Orchard scene in VR with a countdown timer.", az: "Geri say\u0131m taymeri il\u0259 VR ba\u011f s\u0259hn\u0259si." }
   - src: ../../assets/projects/stills/vr-orchard-shot-2.jpg
     alt: { en: "Fruit trees and the collection basket in VR.", az: "VR-da meyv\u0259 a\u011faclar\u0131 v\u0259 y\u0131\u011f\u0131m s\u0259b\u0259ti." }
-  - src: ../../assets/projects/stills/vr-orchard-1.jpg
-    alt: { en: "Player in a VR headset at the event stand.", az: "T\u0259dbir stendind\u0259 VR eyn\u0259kli oyun\u00e7u." }
 videos:
   - src: /media/installations/vr-orchard.mp4
     poster: /media/installations/vr-orchard.jpg

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CTA from '../components/CTA.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
 import { getProjects } from '../lib/projects';
 import { href, t, type Locale } from '../i18n';
 import { site } from '../config/site';
@@ -107,8 +108,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.n
         <h1 class="mega">{copy.h1.map((l, i) => <span class:list={['line-in', { hl: i === copy.h1.length - 1 }]} style={`--i:${i}`}><span>{l}</span> </span>)}</h1>
       </div>
       <figure class="hero-media rise" style="--i:3">
-        <video src="/media/installations/showreel.mp4" poster="/media/installations/showreel.jpg" width="1024" height="576" muted loop playsinline preload="none" data-autoplay aria-label={locale === 'az' ? 'Seçilmiş instalyasiya və XR işlərindən montaj' : 'Montage of selected installation and XR work'}></video>
-        <button class="vp" type="button" data-toggle aria-pressed="false" aria-label={locale === 'az' ? 'Videonu dayandır / oynat' : 'Pause / play video'}><span aria-hidden="true"></span></button>
+        <VideoPlayer src="/media/installations/showreel.mp4" poster="/media/installations/showreel.jpg" width={1024} height={576} ratio="1024 / 576" ambient locale={locale} label={locale === 'az' ? 'Seçilmiş instalyasiya və XR işlərindən montaj' : 'Montage of selected installation and XR work'} />
         <figcaption class="label">{locale === 'az' ? 'Real layihələrdən görüntülər · 2023–2026' : 'Footage from real projects · 2023–2026'}</figcaption>
       </figure>
       <div class="hero-side rise" style="--i:4">
@@ -195,15 +195,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.n
   <CTA locale={locale} />
 </Base>
 
-<script>
-  // Hero loop: decorative, muted, user can pause; static poster with reduced motion.
-  document.querySelectorAll<HTMLButtonElement>('.hero-media [data-toggle]').forEach((b) => {
-    const v = b.parentElement!.querySelector('video')!;
-    const sync = () => { b.setAttribute('aria-pressed', String(v.paused)); b.classList.toggle('paused', v.paused); };
-    v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
-    b.addEventListener('click', () => { if (v.paused) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
-  });
-</script>
 
 <style>
   .hero { padding-block: clamp(3rem, 1.5rem + 6vw, 7.5rem) clamp(2.5rem, 1.5rem + 4vw, 5rem); overflow: hidden; }
@@ -219,9 +210,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.n
   .hero-media { position: relative; margin: 0; }
   .hero-media video { width: 100%; height: auto; aspect-ratio: 1024 / 576; object-fit: cover; border-radius: var(--radius-lg); background: var(--c-ink-2); }
   .hero-media figcaption { margin-top: var(--s-3); }
-  .vp { position: absolute; right: var(--s-3); top: var(--s-3); width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: rgb(17 21 34 / 0.72); backdrop-filter: blur(6px); cursor: pointer; display: grid; place-items: center; }
-  .vp span { width: 0.7rem; height: 0.8rem; border-inline: 3px solid var(--c-lime); }
-  .vp.paused span { width: 0; height: 0; border: 0; border-left: 0.75rem solid var(--c-lime); border-block: 0.45rem solid transparent; margin-left: 3px; }
   .index { margin-top: clamp(3rem, 2rem + 4vw, 5.5rem); display: grid; border-top: 1px solid var(--line-strong); }
   @media (min-width: 760px) { .index { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1100px) { .index { grid-template-columns: repeat(4, 1fr); } }

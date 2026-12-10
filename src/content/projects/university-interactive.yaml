@@ -14,9 +14,6 @@ technologies: [Unity, C#, Touch screens]
 tint: "#4A4A3A"
 cover: ../../assets/projects/stills/geology-museum-tour.jpg
 coverAlt: { en: "A touch table with geology content in a university museum.", az: "Universitet muzeyində geologiya məzmunlu toxunma masası." }
-media:
-  - src: ../../assets/projects/stills/wall-display-1.jpg
-    alt: { en: "Visitor at an interactive wall display.", az: "\u0130nteraktiv divar ekran\u0131 qar\u015f\u0131s\u0131nda ziyar\u0259t\u00e7i." }
 videos:
   - src: /media/installations/geology-museum-tour.mp4
     poster: /media/installations/geology-museum-tour.jpg

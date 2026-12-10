@@ -12,8 +12,8 @@ disclaimer:
 disciplines: [interactive, unity]
 technologies: [Unity, C#, Transparent touch display]
 tint: "#3A4E5A"
-cover: ../../assets/projects/stills/transparent-table-expo.jpg
-coverAlt: { en: "Visitors using the touch display at an exhibition stand.", az: "Ziyarətçilər sərgi stendində toxunma ekranından istifadə edir." }
+cover: ../../assets/projects/stills/energy-expo-stand.jpg
+coverAlt: { en: "Visitors at an exhibition stand with interactive displays.", az: "Ziyarətçilər interaktiv ekranlı sərgi stendində." }
 sections:
   overview:
     en: "The layout keeps large areas of the screen clear so the object behind it remains part of the story, while touch reveals information on top."
