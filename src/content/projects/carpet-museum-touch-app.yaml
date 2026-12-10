@@ -5,10 +5,10 @@ status: commercial
 year: "2023–2026"
 title: { en: "Touch-screen guide for a carpet museum", az: "Xalça muzeyi üçün toxunma ekranlı bələdçi" }
 summary: { en: "Touch tables that let museum visitors browse carpets, read their story and bring a miniature painting to life with AI.", az: "Muzey ziyarətçilərinin xalçalara baxıb tarixçəsini oxuduğu və miniatürü süni intellektlə canlandırdığı toxunma masaları." }
-role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+role: { en: "Unity development", az: "Unity proqramlaşdırması" }
 disclaimer:
-  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description and our own footage are published here."
-  az: "Təsisçimiz Customar Interactive-də Unity proqramçısı kimi hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu gizli qalır; burada yalnız təsvir və öz çəkilişlərimiz dərc olunur."
+  en: "Our founder built this while working as a Unity developer at an interactive agency. The client isn't named and the source code stays private; only a description and our own footage are shown here."
+  az: "Layihəni təsisçimiz interaktiv agentlikdə Unity proqramçısı kimi işləyərkən hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu isə məxfi qalır. Burada yalnız işin təsviri və öz çəkilişlərimiz göstərilir."
 disciplines: [interactive, unity, ai]
 technologies: [Unity, C#, Touch screens, AI image animation]
 tint: "#6A2430"

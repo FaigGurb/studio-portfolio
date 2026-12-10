@@ -1,0 +1,30 @@
+# Source: founder's private repository BakuRUN (description only) + owner's own gameplay recording. Client intentionally not named.
+published: true
+order: 83
+status: commercial
+year: "2023–2026"
+title: { en: "Baku Run", az: "Baku Run" }
+summary: { en: "An endless runner you play with your whole body: a webcam tracks your movements, and jumping, ducking and leaning steer the runner.", az: "Bütün bədənlə oynanan sonsuz qaçış oyunu: veb-kamera oyunçunun hərəkətlərini izləyir, tullanmaq, əyilmək və yana meyil etmək qaçışçını idarə edir." }
+role: { en: "Unity development", az: "Unity proqramlaşdırması" }
+disclaimer:
+  en: "Our founder built this while working as a Unity developer at an interactive agency. The client isn't named and the source code stays private; only a description and our own footage are shown here."
+  az: "Layihəni təsisçimiz interaktiv agentlikdə Unity proqramçısı kimi işləyərkən hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu isə məxfi qalır. Burada yalnız işin təsviri və öz çəkilişlərimiz göstərilir."
+disciplines: [games, unity, interactive]
+technologies: [Unity 6, C#, Webcam motion tracking]
+tint: "#2F4A5C"
+cover: ../../assets/projects/stills/baku-run-bridge.jpg
+coverAlt: { en: "The runner crossing a steel bridge over the sea, collecting coins.", az: "Qaçışçı dəniz üzərindəki polad körpüdən keçir və qızıl pullar toplayır." }
+sections:
+  overview:
+    en: "Made for public spaces where nobody wants to hold a controller. A standard webcam follows the player, so the setup stays cheap and quick to install. The game has the usual runner tools: coins, a score multiplier, and power-ups such as a magnet, a hoverboard, super jump and flight. The whole interface is in Azerbaijani."
+    az: "Heç kimin əlində kontroller tutmaq istəmədiyi ictimai məkanlar üçün hazırlanıb. Oyunçunu adi veb-kamera izləyir, ona görə qurğu ucuz başa gəlir və tez quraşdırılır. Oyunda qaçış oyunlarına xas hər şey var: qızıl pullar, xal çarpanı, maqnit, lövhə, super tullanış və uçuş kimi bonuslar. İnterfeys tamamilə Azərbaycan dilindədir."
+media:
+  - src: ../../assets/projects/stills/baku-run-start.jpg
+    alt: { en: "Start of a run with the on-screen prompt \"Qaç!\" (Run!).", az: "Qaçışın başlanğıcı, ekranda \"Qaç!\" yazısı." }
+  - src: ../../assets/projects/stills/baku-run-flight.jpg
+    alt: { en: "The runner flying above the tracks with the flight power-up.", az: "Uçuş bonusu ilə relslərin üzərindən uçan qaçışçı." }
+videos:
+  - src: /media/games/baku-run.mp4
+    poster: /media/games/baku-run.jpg
+    ratio: 1920 / 1080
+    title: { en: "Gameplay recording", az: "Oyundan görüntülər" }

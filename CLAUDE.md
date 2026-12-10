@@ -29,5 +29,5 @@ Rules for every session on this repo. Short on purpose.
 
 ## Media rules
 - Encode from originals only (`/mnt/project-files/` zip + lv_0_*.mp4), never from a web export.
-- H.264 CRF ~20, native resolution and fps, faststart, no audio (music rights unknown). Each file < 25 MiB (Pages limit).
+- H.264 CRF ~20, native resolution and fps, keyframe every 1 s (`-g <fps> -keyint_min <fps> -sc_threshold 0`, for smooth seeking), faststart, no audio track at all (owner: videos are silent, no sound control). Each file < 25 MiB (Pages limit). `npm test` checks size, audio and keyframes.
 - Posters/stills: JPEG q≈95 from original frames at native size. No upscaling.

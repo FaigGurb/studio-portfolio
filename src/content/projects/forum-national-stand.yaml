@@ -5,10 +5,10 @@ status: commercial
 year: "2023–2026"
 title: { en: "Digital presentations for a forum stand", az: "Forum stendi üçün rəqəmsal təqdimatlar" }
 summary: { en: "Interactive content for a national stand at an international forum: a curved wall with a touch-driven map and touch tables.", az: "Beynəlxalq forumda milli stend üçün interaktiv məzmun: toxunuşla idarə olunan xəritəli əyri divar və toxunma masaları." }
-role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+role: { en: "Unity development", az: "Unity proqramlaşdırması" }
 disclaimer:
-  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description and our own footage are published here."
-  az: "Təsisçimiz Customar Interactive-də Unity proqramçısı kimi hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu gizli qalır; burada yalnız təsvir və öz çəkilişlərimiz dərc olunur."
+  en: "Our founder built this while working as a Unity developer at an interactive agency. The client isn't named and the source code stays private; only a description and our own footage are shown here."
+  az: "Layihəni təsisçimiz interaktiv agentlikdə Unity proqramçısı kimi işləyərkən hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu isə məxfi qalır. Burada yalnız işin təsviri və öz çəkilişlərimiz göstərilir."
 disciplines: [interactive, unity]
 technologies: [Unity, C#, Touch screens, Projection]
 tint: "#1E4E6A"
@@ -22,4 +22,4 @@ videos:
   - src: /media/installations/forum-national-stand.mp4
     poster: /media/installations/forum-national-stand.jpg
     ratio: 1920 / 1080
-    title: { en: "The stand at the forum", az: "Stend forumda" }
+    title: { en: "The stand at the forum", az: "Forumdakı stend" }

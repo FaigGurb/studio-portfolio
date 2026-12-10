@@ -3,12 +3,12 @@ published: true
 order: 91
 status: commercial
 year: "2023–2026"
-title: { en: "Interactive application for a university", az: "Universitet \u00fc\u00e7\u00fcn interaktiv t\u0259tbiq" }
-summary: { en: "An interactive touch application presenting a university's content to visitors.", az: "Universitetin m\u0259zmununu ziyar\u0259t\u00e7il\u0259r\u0259 t\u0259qdim ed\u0259n interaktiv toxunma t\u0259tbiqi." }
-role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+title: { en: "Interactive application for a university", az: "Universitet üçün interaktiv tətbiq" }
+summary: { en: "An interactive touch application presenting a university's content to visitors.", az: "Universitetin məzmununu ziyarətçilərə təqdim edən interaktiv toxunma tətbiqi." }
+role: { en: "Unity development", az: "Unity proqramlaşdırması" }
 disclaimer:
-  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
-  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+  en: "Our founder built this while working as a Unity developer at an interactive agency. The client isn't named and the source code stays private, so this page only describes the work."
+  az: "Layihəni təsisçimiz interaktiv agentlikdə Unity proqramçısı kimi işləyərkən hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu isə məxfi qalır. Bu səhifədə yalnız görülən iş təsvir olunur."
 disciplines: [interactive, unity]
 technologies: [Unity, C#, Touch screens]
 tint: "#4A4A3A"

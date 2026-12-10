@@ -3,6 +3,7 @@
 Read `CLAUDE.md` (rules), then `STATUS.md`, `TASKS.md`, `docs/TODO.md`. Do not re-read the whole repo.
 
 **2026-12-10 media rounds 3–4:** Google Play screenshots, 14 owner event videos, 4 new project pages, Unity gameplay videos live. Details and open owner confirmations in docs/TODO.md.
+**2026-12-10 owner feedback rounds 1–2:** custom silent video player (no sound control), 1 s keyframes, Baku Run page, VR first-aid media, text proofreading. See docs/TODO.md.
 
 ## Where we are
 Owner brief "Visual refinement, media quality restoration & premium upgrade" is complete (Phases 1–6). Waiting on owner feedback / inputs in docs/TODO.md.

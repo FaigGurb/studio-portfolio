@@ -19,3 +19,10 @@
 ## Owner feedback (2026-12-10 evening)
 - Videos now use our own player (src/components/VideoPlayer.astro): play/pause, seek bar, time, sound, fullscreen, prev/next; case-study videos never autoplay. Hero showreel stays a muted ambient loop but stays paused once the user pauses it.
 - Removed low-quality video-frame stills (≤1350px, WhatsApp exports) from galleries and covers. Interactive map project has no cover now (needs a better still).
+
+## Owner feedback round 2 (2026-12-10 evening)
+- "Body-controlled endless runner" was showing the snack-brand game video by mistake. Page is now **Baku Run** (/work/baku-run/, old URL redirects) with the owner's own gameplay recording (BakuRUN/_cc/video/out/Subway.mp4, first 60 s) and stills. Snack-brand video stays only on the installations reel.
+- VR first-aid training: 4 module videos (bleeding, CPR, open wound, 2nd-degree burn) + stills from VRQanaxmaSN/_cc/videos_C196 screen recordings.
+- Employer name removed from all page text ("an interactive agency").
+- Videos: sound button removed, every file silent. Seek freeze fixed: all web videos re-encoded with a 1 s keyframe interval (from the existing web exports at CRF 18, a deliberate exception to "encode from originals" because the trims were not scripted), player pauses while dragging and throttles seeks, checks byte-range support and otherwise loads the clip into memory early; CSP now allows `media-src blob:`.
+- All EN/AZ texts proofread; Azerbaijani rewritten where it sounded translated.

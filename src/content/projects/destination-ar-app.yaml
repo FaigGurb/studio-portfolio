@@ -3,16 +3,16 @@ published: true
 order: 88
 status: commercial
 year: "2023–2026"
-title: { en: "Tourism AR app", az: "Turizm \u00fc\u00e7\u00fcn AR t\u0259tbiqi" }
-summary: { en: "A mobile augmented-reality app for a tourist destination, built first with ARCore and later moved to AR Foundation.", az: "Turistik m\u0259kan \u00fc\u00e7\u00fcn mobil art\u0131r\u0131lm\u0131\u015f reall\u0131q t\u0259tbiqi: \u0259vv\u0259l ARCore il\u0259, sonra AR Foundation-a ke\u00e7irilm\u0259kl\u0259 haz\u0131rlan\u0131b." }
-role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+title: { en: "Tourism AR app", az: "Turizm üçün AR tətbiqi" }
+summary: { en: "A mobile augmented-reality app for a tourist destination, built first with ARCore and later moved to AR Foundation.", az: "Turistik məkan üçün mobil artırılmış reallıq tətbiqi: əvvəl ARCore ilə, sonra AR Foundation-a keçirilməklə hazırlanıb." }
+role: { en: "Unity development", az: "Unity proqramlaşdırması" }
 disclaimer:
-  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
-  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+  en: "Our founder built this while working as a Unity developer at an interactive agency. The client isn't named and the source code stays private, so this page only describes the work."
+  az: "Layihəni təsisçimiz interaktiv agentlikdə Unity proqramçısı kimi işləyərkən hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu isə məxfi qalır. Bu səhifədə yalnız görülən iş təsvir olunur."
 disciplines: [xr, unity, mobile]
 technologies: [Unity, C#, ARCore, AR Foundation, Android]
 tint: "#2F5C4A"
 sections:
   overview:
-    en: "Moving to AR Foundation kept one codebase ready for more devices while preserving the original experience."
-    az: "AR Foundation-a ke\u00e7id ilkin t\u0259cr\u00fcb\u0259ni saxlamaqla bir kod bazas\u0131n\u0131 daha \u00e7ox cihaz \u00fc\u00e7\u00fcn haz\u0131r etdi."
+    en: "Moving to AR Foundation kept the original experience intact and let one codebase run on more devices."
+    az: "AR Foundation-a keçiddən sonra ilkin təcrübə qorundu, eyni kod bazası isə daha çox cihazda işləyə bildi."

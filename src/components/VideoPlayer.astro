@@ -1,6 +1,6 @@
 ---
 /**
- * Video with our own controls: play/pause, seek bar, time, sound, fullscreen,
+ * Silent video with our own controls: play/pause, seek bar, time, fullscreen,
  * and (when `nav`) previous/next clip within the same [data-vgroup].
  * Never autoplays unless `ambient` (muted loop, plays while visible until the user pauses).
  */
@@ -10,7 +10,7 @@ const { src, poster, ratio = '16 / 9', label, locale, ambient = false, nav = fal
 const az = locale === 'az';
 const T = {
   play: az ? 'Oynat' : 'Play', pause: az ? 'Dayandır' : 'Pause', seek: az ? 'Videonun vaxtı' : 'Seek',
-  mute: az ? 'Səs' : 'Sound', full: az ? 'Tam ekran' : 'Fullscreen', prev: az ? 'Əvvəlki video' : 'Previous video', next: az ? 'Növbəti video' : 'Next video',
+  full: az ? 'Tam ekran' : 'Fullscreen', prev: az ? 'Əvvəlki video' : 'Previous video', next: az ? 'Növbəti video' : 'Next video',
 };
 ---
 <div class:list={['vplayer', { 'vplayer--ambient': ambient }]} data-vplayer style={`aspect-ratio:${ratio}`}>
@@ -23,7 +23,6 @@ const T = {
     <span class="vtime" data-time>0:00</span>
     <input class="vseek" type="range" min="0" max="1000" step="1" value="0" data-seek aria-label={T.seek} />
     <span class="vtime" data-dur>0:00</span>
-    <button class="vbtn" type="button" data-mute aria-label={T.mute} aria-pressed="false"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
     <button class="vbtn" type="button" data-full aria-label={T.full}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
   </div>
 </div>
@@ -32,52 +31,96 @@ const T = {
   const fmt = (s: number) => { if (!isFinite(s)) return '0:00'; const m = Math.floor(s / 60); return `${m}:${String(Math.floor(s % 60)).padStart(2, '0')}`; };
   const players = [...document.querySelectorAll<HTMLElement>('[data-vplayer]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const play = (v: HTMLVideoElement) => { v.preload = 'auto'; return v.play().catch(() => {}); };
+  const play = (v: HTMLVideoElement) => { v.muted = true; v.preload = 'auto'; return v.play().catch(() => {}); };
+  // Does the host answer byte-range requests? If yes the browser streams and seeks on its own.
+  // If not, the browser can only seek inside what it has already downloaded, so we load the
+  // whole clip (each file < 25 MB) into memory once and play it from there.
+  let rangeCheck: Promise<boolean> | null = null;
+  const hasRanges = (url: string) => (rangeCheck ??= fetch(url, { headers: { Range: 'bytes=0-1' } })
+    .then((r) => { r.body?.cancel(); return r.status === 206; }).catch(() => true));
   players.forEach((el) => {
     const v = el.querySelector('video')!;
+    v.muted = true;
     const tg = el.querySelector<HTMLButtonElement>('[data-toggle]')!;
     const seek = el.querySelector<HTMLInputElement>('[data-seek]')!;
     const time = el.querySelector('[data-time]')!, dur = el.querySelector('[data-dur]')!;
-    const mute = el.querySelector<HTMLButtonElement>('[data-mute]')!;
     const ambient = v.hasAttribute('data-ambient');
-    let userPaused = false, dragging = false;
+    let userPaused = false, dragging = false, resumeAfterDrag = false;
     const sync = () => {
       el.classList.toggle('is-playing', !v.paused);
       el.classList.toggle('is-started', !v.paused || v.currentTime > 0);
       tg.setAttribute('aria-label', v.paused ? tg.dataset.lPlay! : tg.dataset.lPause!);
     };
-    const tick = () => {
-      if (!dragging && v.duration) seek.value = String(Math.round((v.currentTime / v.duration) * 1000));
-      time.textContent = fmt(v.currentTime); dur.textContent = fmt(v.duration);
+    const paint = (t: number) => {
+      time.textContent = fmt(t); dur.textContent = fmt(v.duration);
       seek.style.setProperty('--p', `${(Number(seek.value) / 10).toFixed(1)}%`);
     };
-    const toggle = () => { if (v.paused) { userPaused = false; players.forEach((o) => { const ov = o.querySelector('video')!; if (o !== el && !ov.hasAttribute('data-ambient')) ov.pause(); }); play(v); } else { userPaused = true; v.pause(); } };
+    const tick = () => {
+      if (dragging) return;
+      if (v.duration) seek.value = String(Math.round((v.currentTime / v.duration) * 1000));
+      paint(v.currentTime);
+    };
+    const toggle = () => {
+      if (v.paused) {
+        userPaused = false;
+        players.forEach((o) => { const ov = o.querySelector('video')!; if (o !== el && !ov.hasAttribute('data-ambient')) ov.pause(); });
+        prepare(); play(v);
+      } else { userPaused = true; v.pause(); }
+    };
     ['play', 'pause', 'ended'].forEach((e) => v.addEventListener(e, sync));
-    ['timeupdate', 'loadedmetadata', 'durationchange'].forEach((e) => v.addEventListener(e, tick));
+    ['timeupdate', 'loadedmetadata', 'durationchange', 'seeked'].forEach((e) => v.addEventListener(e, tick));
+    ['waiting', 'seeking'].forEach((e) => v.addEventListener(e, () => el.classList.add('is-busy')));
+    ['playing', 'seeked', 'canplay', 'pause'].forEach((e) => v.addEventListener(e, () => { if (!v.seeking) el.classList.remove('is-busy'); }));
     tg.addEventListener('click', toggle);
     el.querySelector('[data-play]')?.addEventListener('click', toggle);
     v.addEventListener('click', toggle);
-    // Some static hosts answer without byte ranges, so the browser can only seek inside what it has
-    // downloaded. Then we fetch the whole clip once (each file < 25 MB) and play it from memory.
-    let blobState: 'none' | 'loading' | 'ready' = 'none', pending: number | null = null;
-    const fullySeekable = () => v.seekable.length > 0 && v.seekable.end(v.seekable.length - 1) >= (v.duration || 0) - 0.5;
+
+    const target = () => (Number(seek.value) / 1000) * (v.duration || 0);
+    let blob: 'none' | 'loading' | 'ready' = 'none', pending: number | null = null;
     const loadBlob = () => {
-      if (blobState !== 'none' || ambient) return;
-      blobState = 'loading'; el.classList.add('is-loading');
-      fetch(v.currentSrc || v.src).then((r) => r.blob()).then((b) => {
-        const at = pending ?? v.currentTime, wasPlaying = !v.paused;
-        v.src = URL.createObjectURL(b); blobState = 'ready'; pending = null;
-        v.addEventListener('loadedmetadata', () => { v.currentTime = at; if (wasPlaying) play(v); el.classList.remove('is-loading'); }, { once: true });
-      }).catch(() => { blobState = 'none'; el.classList.remove('is-loading'); });
+      if (blob !== 'none') return;
+      blob = 'loading'; el.classList.add('is-loading');
+      const url = v.currentSrc || v.src;
+      fetch(url).then((r) => r.blob()).then((b) => {
+        const at = pending ?? v.currentTime, wasPlaying = !v.paused || resumeAfterDrag;
+        v.src = URL.createObjectURL(b); blob = 'ready'; pending = null;
+        v.addEventListener('loadedmetadata', () => {
+          v.currentTime = dragging ? target() : (pending ?? at);
+          if (wasPlaying && !dragging) play(v);
+          el.classList.remove('is-loading', 'is-busy');
+        }, { once: true });
+      }).catch(() => { blob = 'none'; el.classList.remove('is-loading'); });
     };
-    v.addEventListener('playing', () => { if (!fullySeekable()) loadBlob(); });
-    const seekTo = (s: number) => {
-      if (fullySeekable() || blobState === 'ready') v.currentTime = s;
-      else { pending = s; const inBuf = [...Array(v.seekable.length).keys()].some((i) => s >= v.seekable.start(i) && s <= v.seekable.end(i)); if (inBuf) v.currentTime = s; loadBlob(); }
+    // Start as soon as the visitor shows interest, so the clip is ready before the first seek.
+    const prepare = () => { if (ambient || blob !== 'none') return; hasRanges(v.currentSrc || v.src).then((ok) => { if (!ok) loadBlob(); }); };
+    ['pointerenter', 'touchstart', 'focusin'].forEach((e) => el.addEventListener(e, prepare, { once: true, passive: true }));
+
+    const canSeek = (s: number) => blob === 'ready' || [...Array(v.seekable.length).keys()].some((i) => s >= v.seekable.start(i) - 0.1 && s <= v.seekable.end(i) + 0.1);
+    const seekTo = (s: number, exact = true) => {
+      s = Math.max(0, Math.min(s, (v.duration || 0) - 0.05));
+      if (!canSeek(s)) { pending = s; el.classList.add('is-busy'); prepare(); return; }
+      const fv = v as HTMLVideoElement & { fastSeek?: (t: number) => void };
+      if (!exact && fv.fastSeek) fv.fastSeek(s); else v.currentTime = s;
     };
-    seek.addEventListener('input', () => { dragging = true; if (v.duration) seekTo((Number(seek.value) / 1000) * v.duration); tick(); });
-    seek.addEventListener('change', () => { dragging = false; });
-    mute.addEventListener('click', () => { v.muted = !v.muted; mute.setAttribute('aria-pressed', String(!v.muted)); el.classList.toggle('is-sound', !v.muted); });
+    // While dragging: pause, show the target time at once, seek at most every 120 ms.
+    let last = 0, timer = 0;
+    seek.addEventListener('input', () => {
+      if (!dragging) { dragging = true; resumeAfterDrag = !v.paused; v.pause(); }
+      paint(target());
+      const now = performance.now();
+      clearTimeout(timer);
+      if (now - last > 120) { last = now; seekTo(target(), false); }
+      else timer = window.setTimeout(() => { last = performance.now(); seekTo(target(), false); }, 120);
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      clearTimeout(timer); dragging = false;
+      seekTo(target());
+      if (resumeAfterDrag) { resumeAfterDrag = false; play(v); }
+    };
+    seek.addEventListener('change', endDrag);
+    seek.addEventListener('pointerup', endDrag);
+    seek.addEventListener('keyup', endDrag);
     el.querySelector('[data-full]')!.addEventListener('click', () => {
       const anyV = v as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
       if (document.fullscreenElement) document.exitFullscreen();
@@ -96,8 +139,8 @@ const T = {
     el.addEventListener('keydown', (e) => {
       if ((e.target as HTMLElement).matches('input')) return;
       if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
-      else if (e.key === 'ArrowRight') seekTo(Math.min(v.duration || 0, v.currentTime + 5));
-      else if (e.key === 'ArrowLeft') seekTo(Math.max(0, v.currentTime - 5));
+      else if (e.key === 'ArrowRight') seekTo(v.currentTime + 5);
+      else if (e.key === 'ArrowLeft') seekTo(v.currentTime - 5);
     });
     // Ambient loop: plays only while visible, never after the user paused it, never with reduced motion.
     if (ambient && !reduce && 'IntersectionObserver' in window) {
@@ -121,15 +164,17 @@ const T = {
   .vbtn { flex: none; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; }
   .vbtn:hover, .vbtn:focus-visible { background: rgb(255 255 255 / 0.14); }
   .vbtn svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
-  .vplayer .i-pause, .vplayer.is-playing .i-play, .vplayer .i-on, .vplayer.is-sound .i-off { display: none; }
-  .vplayer.is-playing .i-pause, .vplayer.is-sound .i-on { display: block; }
+  .vplayer .i-pause, .vplayer.is-playing .i-play { display: none; }
+  .vplayer.is-playing .i-pause { display: block; }
   .vtime { flex: none; min-width: 2.6em; text-align: center; opacity: 0.85; font-variant-numeric: tabular-nums; }
   .vseek { flex: 1; min-width: 3rem; height: 1.5rem; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; --p: 0%; }
   .vseek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--c-lime) var(--p), rgb(255 255 255 / 0.3) var(--p)); }
   .vseek::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--c-lime) var(--p), rgb(255 255 255 / 0.3) var(--p)); }
   .vseek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; border: 0; }
   .vseek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; }
-  .vplayer.is-loading .vseek { opacity: 0.6; }
+  .vplayer.is-busy::after { content: ''; position: absolute; inset: 0; margin: auto; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 3px solid rgb(255 255 255 / 0.25); border-top-color: var(--c-lime); animation: vspin .8s linear infinite; pointer-events: none; }
+  @keyframes vspin { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .vplayer.is-busy::after { animation-duration: 2s; } }
   .vplayer:fullscreen { border-radius: 0; aspect-ratio: auto !important; }
   @media (max-width: 420px) { .vtime[data-dur] { display: none; } .vbtn { width: 2rem; height: 2rem; } }
 </style>

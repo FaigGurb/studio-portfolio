@@ -11,7 +11,7 @@ const { locale } = Astro.props;
 const items = (await getProjects()).filter((p) => p.data.labDemo);
 const c = {
   en: { title: 'Interactive Lab', desc: 'Live experiments and technical demos you can use in the browser: generative graphics, pathfinding and an on-device text classifier.', eyebrow: 'Interactive Lab', h1: 'Things we build to learn. Try them here.', lead: 'Small, honest experiments that run in your browser with no tracking and no paid services. They show how we think about interaction, algorithms and AI, at a scale you can inspect.', more: 'Notes and details' },
-  az: { title: 'İnteraktiv Laboratoriya', desc: 'Brauzerdə istifadə edə biləcəyiniz canlı eksperimentlər və texniki demolar: generativ qrafika, yol tapma və cihazda işləyən mətn təsnifatçısı.', eyebrow: 'İnteraktiv Laboratoriya', h1: 'Öyrənmək üçün qurduqlarımız. Burada sınayın.', lead: 'Brauzerinizdə izləmə və ödənişli xidmət olmadan işləyən kiçik, dürüst eksperimentlər. Qarşılıqlı əlaqə, alqoritmlər və süni intellekt barədə necə düşündüyümüzü yoxlaya biləcəyiniz miqyasda göstərir.', more: 'Qeydlər və detallar' },
+  az: { title: 'İnteraktiv Laboratoriya', desc: 'Brauzerdə istifadə edə biləcəyiniz canlı eksperimentlər və texniki demolar: generativ qrafika, yol tapma və cihazda işləyən mətn təsnifatçısı.', eyebrow: 'İnteraktiv Laboratoriya', h1: 'Öyrənmək üçün hazırladıqlarımız. Elə burada sınayın.', lead: 'Brauzerinizdə izləmə və ödənişli xidmət olmadan işləyən kiçik, dürüst eksperimentlər. Qarşılıqlı əlaqə, alqoritmlər və süni intellekt barədə necə düşündüyümüzü yoxlaya biləcəyiniz miqyasda göstərir.', more: 'Qeydlər və detallar' },
 }[locale];
 ---
 <Base locale={locale} title={c.title} description={c.desc}>

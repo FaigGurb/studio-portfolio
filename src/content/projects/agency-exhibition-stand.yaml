@@ -5,10 +5,10 @@ status: commercial
 year: "2023–2026"
 title: { en: "Interactive stand for a public agency", az: "Dövlət qurumu üçün interaktiv stend" }
 summary: { en: "An exhibition stand with a round touch table and a touch screen that slides along a large video wall.", az: "Dairəvi toxunma masası və böyük video divar boyunca sürüşən toxunma ekranı olan sərgi stendi." }
-role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+role: { en: "Unity development", az: "Unity proqramlaşdırması" }
 disclaimer:
-  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description and our own footage are published here."
-  az: "Təsisçimiz Customar Interactive-də Unity proqramçısı kimi hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu gizli qalır; burada yalnız təsvir və öz çəkilişlərimiz dərc olunur."
+  en: "Our founder built this while working as a Unity developer at an interactive agency. The client isn't named and the source code stays private; only a description and our own footage are shown here."
+  az: "Layihəni təsisçimiz interaktiv agentlikdə Unity proqramçısı kimi işləyərkən hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu isə məxfi qalır. Burada yalnız işin təsviri və öz çəkilişlərimiz göstərilir."
 disciplines: [interactive, unity]
 technologies: [Unity, C#, Touch table, Sliding touch screen, Video wall]
 tint: "#1F3A5C"
@@ -22,4 +22,4 @@ videos:
   - src: /media/installations/exhibition-stand-agency.mp4
     poster: /media/installations/exhibition-stand-agency.jpg
     ratio: 1920 / 1080
-    title: { en: "The stand at the exhibition", az: "Stend sərgidə" }
+    title: { en: "The stand at the exhibition", az: "Sərgidəki stend" }

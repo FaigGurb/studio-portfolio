@@ -4,9 +4,9 @@ order: 54
 status: commercial
 year: 2026
 title: { en: "Who Is Mafia? Mafia Cards", az: "Who Is Mafia? Mafia Cards" }
-summary: { en: "A party card game: find the mafia among your friends.", az: "Dostlar arasında mafiyanı tapmaq üçün kart oyunu." }
+summary: { en: "A party card game: find the mafia among your friends.", az: "Dostlarınız arasında mafiyanı tapacağınız əyləncəli kart oyunu." }
 client: { en: "GAID (publisher)", az: "GAID (naşir)" }
-role: { en: "Unity game development", az: "Unity ilə oyun hazırlanması" }
+role: { en: "Unity game development", az: "Unity ilə oyun proqramlaşdırması" }
 disclaimer:
   en: "Published by GAID on Google Play. Built by our founder as a Unity developer at GAID; the store listing belongs to GAID."
   az: "Google Play-də GAID tərəfindən dərc olunub. Təsisçimiz GAID-də Unity proqramçısı kimi işləyərkən hazırlayıb; mağaza səhifəsi GAID-ə məxsusdur."

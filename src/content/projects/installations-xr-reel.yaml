@@ -8,10 +8,10 @@ title: { en: "Interactive installations & XR", az: "İnteraktiv instalyasiyalar 
 summary:
   en: "Selected footage of touch walls, map tables, projection games, AR and VR experiences in use at exhibitions, museums and brand events."
   az: "Sərgilərdə, muzeylərdə və brend tədbirlərində istifadə olunan toxunma divarları, xəritə masaları, proyeksiya oyunları, AR və VR təcrübələrindən seçilmiş görüntülər."
-role: { en: "Unity development of the interactive software", az: "İnteraktiv proqram təminatının Unity ilə hazırlanması" }
+role: { en: "Unity development of the interactive software", az: "İnteraktiv proqram təminatının Unity ilə yaradılması" }
 disclaimer:
-  en: "Real footage of installations our founder developed, including work done as a Unity developer at Customar Interactive. Clients are not named here; brand marks visible in the footage belong to their owners."
-  az: "Təsisçimizin hazırladığı instalyasiyaların real görüntüləri, o cümlədən Customar Interactive-də Unity proqramçısı kimi görülən işlər. Müştərilərin adı burada çəkilmir; görüntülərdə görünən brend işarələri sahiblərinə məxsusdur."
+  en: "Real footage of installations our founder built, including work done as a Unity developer at an interactive agency. Clients aren't named, and any brand marks in the footage belong to their owners."
+  az: "Təsisçimizin hazırladığı instalyasiyaların real görüntüləri. Bunlara onun interaktiv agentlikdə Unity proqramçısı kimi gördüyü işlər də daxildir. Müştərilərin adı çəkilmir, görüntülərdəki brend nişanları isə sahiblərinə məxsusdur."
 disciplines: [interactive, xr, unity, games]
 technologies: [Unity, C#, Touch screens, Projection, AR Foundation, XR Interaction Toolkit, Meta Quest]
 cover: ../../assets/projects/installations-cover.jpg
@@ -19,9 +19,9 @@ coverAlt: { en: "A museum hall with an interactive touch table in front of a car
 sections:
   overview:
     en: |
-      Interactive installations are where software meets a physical space and a real crowd. This reel collects footage from deployed work: multi-screen touch walls, interactive map tables, full-body projection games, branded event games, tablet AR over physical models, and VR experiences for training and play.
+      Interactive installations are where software meets a real room and a real crowd. This reel collects footage from installations that went live: multi-screen touch walls, interactive map tables, full-body projection games, branded event games, tablet AR over physical models, and VR experiences for training and play.
     az: |
-      İnteraktiv instalyasiyalar proqram təminatının fiziki məkan və real ziyarətçilərlə görüşdüyü yerdir. Bu toplu quraşdırılmış işlərdən görüntüləri birləşdirir: çoxekranlı toxunma divarları, interaktiv xəritə masaları, bütün bədənlə oynanan proyeksiya oyunları, brend tədbir oyunları, fiziki maketlər üzərində planşet AR və təlim və əyləncə üçün VR təcrübələri.
+      İnteraktiv instalyasiyalarda proqram təminatı real məkan və real insanlarla qarşılaşır. Bu toplu artıq istifadəyə verilmiş işlərdən görüntüləri bir yerə yığır: çoxekranlı toxunma divarları, interaktiv xəritə masaları, bütün bədənlə oynanan proyeksiya oyunları, brend tədbirləri üçün oyunlar, fiziki maketlər üzərində planşetlə AR, həmçinin təlim və əyləncə üçün VR təcrübələri.
 videos:
   - src: /media/installations/geology-museum-tour.mp4
     poster: /media/installations/geology-museum-tour.jpg
@@ -70,7 +70,7 @@ videos:
   - src: /media/installations/vr-event.mp4
     poster: /media/installations/vr-event.jpg
     ratio: 810 / 1440
-    title: { en: "VR zone at a corporate event (with an event partner)", az: "Korporativ tədbirdə VR zona (tədbir partnyoru ilə)" }
+    title: { en: "VR zone at a corporate event (with an event partner)", az: "Korporativ tədbirdə VR zonası (tədbir partnyoru ilə)" }
   - src: /media/installations/draw-brand-novruz-game.mp4
     poster: /media/installations/draw-brand-novruz-game.jpg
     ratio: 1920 / 1080
@@ -78,19 +78,19 @@ videos:
   - src: /media/installations/slot-car-track.mp4
     poster: /media/installations/slot-car-track.jpg
     ratio: 576 / 1024
-    title: { en: "Interactive race track", az: "\u0130nteraktiv yar\u0131\u015f treki" }
+    title: { en: "Interactive race track", az: "İnteraktiv yarış treki" }
   - src: /media/installations/vr-chair.mp4
     poster: /media/installations/vr-chair.jpg
     ratio: 832 / 464
-    title: { en: "Seated VR ride at an outdoor event", az: "A\u00e7\u0131q t\u0259dbird\u0259 oturaq VR t\u0259cr\u00fcb\u0259si" }
+    title: { en: "Seated VR ride at an outdoor event", az: "Açıq tədbirdə oturaq VR təcrübəsi" }
   - src: /media/installations/outdoor-runner.mp4
     poster: /media/installations/outdoor-runner.jpg
     ratio: 1024 / 576
-    title: { en: "Runner game on an outdoor screen", az: "A\u00e7\u0131q ekranda qa\u00e7\u0131\u015f oyunu" }
+    title: { en: "Runner game on an outdoor screen", az: "Açıq ekranda qaçış oyunu" }
   - src: /media/installations/wall-display.mp4
     poster: /media/installations/wall-display.jpg
     ratio: 576 / 1024
-    title: { en: "Interactive wall display", az: "\u0130nteraktiv divar ekran\u0131" }
+    title: { en: "Interactive wall display", az: "İnteraktiv divar ekranı" }
   - src: /media/installations/transparent-table-expo.mp4
     poster: /media/installations/transparent-table-expo.jpg
     ratio: 832 / 464
@@ -121,4 +121,4 @@ videos:
     title: { en: "Seated VR ride at a brand pop-up", az: "Brend stendində oturaq VR təcrübəsi" }
 media:
   - src: ../../assets/projects/stills/vr-event-1.jpg
-    alt: { en: "VR zone at a corporate event.", az: "Korporativ t\u0259dbird\u0259 VR zona." }
+    alt: { en: "VR zone at a corporate event.", az: "Korporativ tədbirdə VR zonası." }

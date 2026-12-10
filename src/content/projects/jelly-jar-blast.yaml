@@ -4,9 +4,9 @@ order: 60
 status: commercial
 year: 2026
 title: { en: "Jelly Jar Blast", az: "Jelly Jar Blast" }
-summary: { en: "Drop jelly blocks, clear lines and fill the jar in a sweet block puzzle.", az: "Jele blokları atın, xətləri təmizləyin və şirin blok tapmacasında bankanı doldurun." }
+summary: { en: "Drop jelly blocks, clear lines and fill the jar in a sweet block puzzle.", az: "Jele bloklarını yerləşdirin, xətləri təmizləyin və bu şirin tapmacada bankanı doldurun." }
 client: { en: "GAID (publisher)", az: "GAID (naşir)" }
-role: { en: "Unity game development", az: "Unity ilə oyun hazırlanması" }
+role: { en: "Unity game development", az: "Unity ilə oyun proqramlaşdırması" }
 disclaimer:
   en: "Published by GAID on Google Play. Built by our founder as a Unity developer at GAID; the store listing belongs to GAID."
   az: "Google Play-də GAID tərəfindən dərc olunub. Təsisçimiz GAID-də Unity proqramçısı kimi işləyərkən hazırlayıb; mağaza səhifəsi GAID-ə məxsusdur."

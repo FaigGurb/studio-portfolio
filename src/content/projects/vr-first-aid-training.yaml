@@ -1,18 +1,45 @@
-# Source: founder's private repository (description only). Client intentionally not named.
+# Source: founder's private repository VRQanaxmaSN (description only) + owner's own screen recordings. Client intentionally not named.
 published: true
 order: 82
 status: commercial
 year: "2023–2026"
-title: { en: "VR first-aid training", az: "VR ilk yard\u0131m t\u0259limi" }
-summary: { en: "A VR training simulation: control bleeding at a road-crash scene, step by step, in a safe virtual environment.", az: "VR t\u0259lim simulyasiyas\u0131: yol q\u0259zas\u0131 s\u0259hn\u0259sind\u0259 qanaxman\u0131 add\u0131m-add\u0131m dayand\u0131rma\u011f\u0131 t\u0259hl\u00fck\u0259siz virtual m\u00fchitd\u0259 \u00f6yr\u0259nin." }
-role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+title: { en: "VR first-aid training", az: "VR ilk tibbi yardım təlimi" }
+summary: { en: "A VR course in first aid at a road-crash scene: bleeding control, CPR, injuries and burns, practised step by step in a safe virtual setting.", az: "Yol qəzası səhnəsində ilk tibbi yardım üzrə VR kursu: qanaxmanın dayandırılması, ürək-ağciyər reanimasiyası, travmalar və yanıqlar təhlükəsiz virtual mühitdə addım-addım məşq olunur." }
+role: { en: "Unity development", az: "Unity proqramlaşdırması" }
 disclaimer:
-  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description is published here."
-  az: "T\u0259sis\u00e7imiz Customar Interactive-d\u0259 Unity proqram\u00e7\u0131s\u0131 kimi haz\u0131rlay\u0131b. M\u00fc\u015ft\u0259rinin ad\u0131 \u00e7\u0259kilmir, m\u0259nb\u0259 kodu gizli qal\u0131r; burada yaln\u0131z t\u0259svir d\u0259rc olunur."
+  en: "Our founder built this while working as a Unity developer at an interactive agency. The client isn't named and the source code stays private; only a description and our own footage are shown here."
+  az: "Layihəni təsisçimiz interaktiv agentlikdə Unity proqramçısı kimi işləyərkən hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu isə məxfi qalır. Burada yalnız işin təsviri və öz çəkilişlərimiz göstərilir."
 disciplines: [xr, unity, software]
 technologies: [Unity, C#, XR Interaction Toolkit]
 tint: "#5A3A3A"
+cover: ../../assets/projects/stills/vr-first-aid-wound.jpg
+coverAlt: { en: "An injured man lying on a tunnel road in VR, with a prompt to look closely at the wound.", az: "VR-da tunel yolunda uzanmış yaralı və yaraya diqqətlə baxmağı xahiş edən ipucu." }
 sections:
   overview:
-    en: "Trainees practise the correct order of first-aid actions at a realistic road-crash scene. The simulation guides each step and lets the scenario be repeated without risk or consumables."
-    az: "T\u0259lim i\u015ftirak\u00e7\u0131lar\u0131 real g\u00f6r\u00fcn\u0259n yol q\u0259zas\u0131 s\u0259hn\u0259sind\u0259 ilk yard\u0131m add\u0131mlar\u0131n\u0131n d\u00fczg\u00fcn ard\u0131c\u0131ll\u0131\u011f\u0131n\u0131 m\u0259\u015fq edir. Simulyasiya h\u0259r add\u0131m\u0131 y\u00f6nl\u0259ndirir v\u0259 ssenarini risk v\u0259 s\u0259rf material\u0131 olmadan t\u0259krarlama\u011fa imkan verir."
+    en: "Trainees stand at a realistic crash in a road tunnel and work through first aid in the right order: secure the scene, call the emergency number, put on gloves, assess the casualty and treat them. Each step is guided by on-screen prompts and voice-over, and a report at the end shows what went well. The scenario can be repeated as often as needed, without risk or consumables."
+    az: "Təlim iştirakçısı tuneldə baş vermiş real görünən qəzanın yanında olur və ilk yardımı düzgün ardıcıllıqla göstərir: ərazini təhlükəsiz edir, təcili yardıma zəng vurur, əlcək taxır, yaralının vəziyyətini qiymətləndirir və yardım göstərir. Hər addımda ekran ipucları və səsli izahlar yol göstərir, sonda isə nəticələri göstərən hesabat çıxır. Ssenarini risk və sərf materialı olmadan istədiyiniz qədər təkrarlamaq olar."
+  solution:
+    en: "The course has four modules: bleeding (arterial, venous and capillary), CPR, injuries (an open wound, a fracture and a spinal injury) and burns of four degrees. Trainees use their hands to pick up a phone, a tourniquet, gauze or a blanket to smother flames, and the simulation checks pressure, timing and order."
+    az: "Kurs dörd moduldan ibarətdir: qanaxma (arterial, venoz və kapilyar), ürək-ağciyər reanimasiyası, travmalar (açıq yara, sınıq və onurğa zədəsi) və dörd dərəcəli yanıqlar. İştirakçı telefonu, turnanı, sarğını və ya alovu söndürmək üçün örtüyü əlləri ilə götürür, simulyasiya isə təzyiqi, vaxtı və addımların ardıcıllığını yoxlayır."
+media:
+  - src: ../../assets/projects/stills/vr-first-aid-tunnel.jpg
+    alt: { en: "The tunnel crash scene at the start of the scenario, with the instruction panel.", az: "Ssenarinin əvvəlində tuneldəki qəza səhnəsi və təlimat paneli." }
+  - src: ../../assets/projects/stills/vr-first-aid-burn.jpg
+    alt: { en: "In the burns module: smothering the flames with a blanket.", az: "Yanıqlar modulu: alov örtüklə söndürülür." }
+videos:
+  - src: /media/vr-first-aid/bleeding.mp4
+    poster: /media/vr-first-aid/bleeding.jpg
+    ratio: 1280 / 720
+    title: { en: "Module 1: arterial bleeding, full run", az: "1-ci modul: arterial qanaxma, tam keçid" }
+  - src: /media/vr-first-aid/cpr.mp4
+    poster: /media/vr-first-aid/cpr.jpg
+    ratio: 1280 / 720
+    title: { en: "Module 2: CPR", az: "2-ci modul: ürək-ağciyər reanimasiyası" }
+  - src: /media/vr-first-aid/open-wound.mp4
+    poster: /media/vr-first-aid/open-wound.jpg
+    ratio: 1280 / 720
+    title: { en: "Module 3: open wound", az: "3-cü modul: açıq yara" }
+  - src: /media/vr-first-aid/burns.mp4
+    poster: /media/vr-first-aid/burns.jpg
+    ratio: 1280 / 720
+    title: { en: "Module 4: second-degree burn", az: "4-cü modul: ikinci dərəcəli yanıq" }

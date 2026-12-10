@@ -3,21 +3,21 @@ published: true
 order: 93
 status: commercial
 year: "2023–2026"
-title: { en: "Music kiosks for a concert fan zone", az: "Konsert fan zonası üçün musiqi kioskları" }
-summary: { en: "Portrait touch kiosks with a timed music quiz and sing-along lyrics for fans before a concert.", az: "Konsertdən əvvəl fanatlar üçün vaxtlı musiqi viktorinası və mahnı sözləri olan şaquli toxunma kioskları." }
-role: { en: "Unity development", az: "Unity ilə hazırlanma" }
+title: { en: "Music kiosks for a concert fan zone", az: "Konsertin fan zonası üçün musiqi kioskları" }
+summary: { en: "Portrait touch kiosks with a timed music quiz and sing-along lyrics for fans before a concert.", az: "Konsertdən əvvəl pərəstişkarlar üçün vaxta qarşı musiqi viktorinası və mahnı sözləri olan şaquli toxunma kioskları." }
+role: { en: "Unity development", az: "Unity proqramlaşdırması" }
 disclaimer:
-  en: "Built by our founder as a Unity developer at Customar Interactive. The client is not named and the source code stays private; only a description and our own footage are published here."
-  az: "Təsisçimiz Customar Interactive-də Unity proqramçısı kimi hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu gizli qalır; burada yalnız təsvir və öz çəkilişlərimiz dərc olunur."
+  en: "Our founder built this while working as a Unity developer at an interactive agency. The client isn't named and the source code stays private; only a description and our own footage are shown here."
+  az: "Layihəni təsisçimiz interaktiv agentlikdə Unity proqramçısı kimi işləyərkən hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu isə məxfi qalır. Burada yalnız işin təsviri və öz çəkilişlərimiz göstərilir."
 disciplines: [interactive, unity]
 technologies: [Unity, C#, Touch kiosks]
 tint: "#3A2A4A"
 cover: ../../assets/projects/stills/fan-zone-karaoke.jpg
-coverAlt: { en: "Fans playing on a portrait touch kiosk in a concert fan zone.", az: "Fanatlar konsert fan zonasında şaquli toxunma kioskunda oynayır." }
+coverAlt: { en: "Fans playing on a portrait touch kiosk in a concert fan zone.", az: "Pərəstişkarlar konsertin fan zonasında şaquli toxunma kioskunda oynayır." }
 sections:
   overview:
     en: "A sponsor activation for a concert: fans answer timed music questions on portrait touch kiosks and follow song lyrics on screen."
-    az: "Konsert üçün sponsor aktivasiyası: fanatlar şaquli toxunma kiosklarında vaxtlı musiqi suallarını cavablandırır və mahnı sözlərini ekranda izləyirlər."
+    az: "Konsert sponsoru üçün hazırlanmış aktivasiya: pərəstişkarlar şaquli toxunma kiosklarında vaxta qarşı musiqi suallarını cavablandırır və ekranda mahnı sözlərini izləyir."
 videos:
   - src: /media/installations/fan-zone-karaoke.mp4
     poster: /media/installations/fan-zone-karaoke.jpg

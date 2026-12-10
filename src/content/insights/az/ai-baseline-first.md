@@ -12,7 +12,7 @@ Bir çox süni intellekt layihəsi texnologiya seçimi ilə başlayır: *bunun �
 
 Baza həlli qəsdən sadə saxlanılan həlldir: açar söz qaydası, cədvəl düsturu və ya bir neçə yüz real nümunə üzərində öyrədilmiş kiçik statistik model. Onu qurmaq ucuz, işlətmək ucuz və başa düşmək asandır.
 
-Laboratoriyadakı [Mesaj Marşrutlayıcısı](/az/work/lab-message-router/) buna nümunədir. Bu, bir neçə onillik yaşı olan ideyaya, Naive Bayes təsnifatçısına əsaslanır və bir neçə onlarla cümlə üzərində öyrədilib. Brauzerinizdə bir neçə kilobayt kodla işləyir. İstehsal keyfiyyətində deyil, amma tipik mesajların çoxunu artıq düzgün yönləndirir və problemin formasını dərhal göstərir.
+Laboratoriyadakı [Mesaj Marşrutlayıcısı](/az/work/lab-message-router/) buna nümunədir. Bu, bir neçə onillik yaşı olan ideyaya, Naive Bayes təsnifatçısına əsaslanır və cəmi bir neçə onluq cümlə üzərində öyrədilib. Brauzerinizdə bir neçə kilobayt kodla işləyir. Hazır məhsul səviyyəsində deyil, amma tipik mesajların çoxunu artıq düzgün yönləndirir və problemin formasını dərhal göstərir.
 
 ## Baza həlli sizə nə deyir
 

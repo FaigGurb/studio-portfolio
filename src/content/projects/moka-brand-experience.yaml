@@ -15,8 +15,8 @@ disclaimer:
   en: Concept / test work. This is not the official website of MOKA Coffee Roastery and was not commissioned by it.
   az: Konsept / test işi. MOKA Coffee Roastery-nin rəsmi saytı deyil və onun sifarişi ilə hazırlanmayıb.
 role:
-  en: Identity, design and full-stack front-end development
-  az: Kimlik, dizayn və tam front-end hazırlanması
+  en: Identity, design and front-end development
+  az: Korporativ kimlik, dizayn və front-end proqramlaşdırması
 disciplines: [brand, web, xr, games, creative-tech]
 technologies:
   - Next.js 15 (static export)
@@ -62,17 +62,17 @@ sections:
     en: |
       A static, trilingual brand site with a 3D hero and a scroll-driven story, plus a brand book with downloadable assets. Around it sit three WebAR experiences (scan the cup-sleeve card, place products at real scale on a table, and a face-tracked "coffee selfie"), three small browser games, and a loyalty-club concept with QR discount codes stored locally on the device.
     az: |
-      3D hero və scroll ilə idarə olunan hekayəsi olan statik, üçdilli brend saytı və yüklənə bilən materiallarla brend kitabı. Bunun ətrafında üç WebAR təcrübəsi (stəkan qolu kartını skan et, məhsulları real ölçüdə masaya qoy və üz izləməli "qəhvə selfisi"), üç kiçik brauzer oyunu və endirim QR kodlarını cihazda saxlayan sadiqlik klubu konsepti var.
+      3D giriş ekranı və səhifə sürüşdükcə açılan hekayəsi olan statik, üçdilli brend saytı, həmçinin yüklənə bilən materialları olan brend kitabı. Bunlara əlavə olaraq üç WebAR təcrübəsi (stəkan qolundakı kartı skan etmək, məhsulları masada real ölçüdə yerləşdirmək və üzü izləyən "qəhvə selfisi"), üç kiçik brauzer oyunu və endirim QR kodlarını cihazda saxlayan sadiqlik klubu konsepti hazırlanıb.
   design:
     en: |
       The signature line encodes meaning: on packaging its height shows roast level, high for light roasts and low for dark ones, so a shelf of bags reads as a scale. Patterns alternate the four brewer shapes in espresso, paper and copper colourways.
     az: |
-      İmza xətti məna daşıyır: paketdə onun hündürlüyü qovurma səviyyəsini göstərir (açıq qovurmada yuxarıda, tünddə aşağıda), beləliklə rəfdəki paketlər özü bir şkala yaradır. Naxışlar dörd alət formasını espresso, kağız və mis rəngləri ilə növbələyir.
+      İmza xətti məna daşıyır: paketdə onun hündürlüyü qovurma səviyyəsini göstərir (açıq qovurmada yuxarıda, tünddə aşağıda), beləliklə rəfdəki paketlər özü bir şkala yaradır. Naxışlarda dörd alət forması espresso, kağız və mis rənglərində növbə ilə təkrarlanır.
   architecture:
     en: |
       Next.js 15 with static export, React 19 and TypeScript; Tailwind CSS 4 design tokens; Three.js through React Three Fiber for the 3D scenes; GSAP ScrollTrigger for the story. The AR hub runs separately on A-Frame with MindAR (image and face tracking) and model-viewer, which hands off to Quick Look on iPhone and Scene Viewer on Android. Everything deploys as static files.
     az: |
-      Statik export ilə Next.js 15, React 19 və TypeScript; Tailwind CSS 4 dizayn tokenləri; 3D səhnələr üçün React Three Fiber vasitəsilə Three.js; hekayə üçün GSAP ScrollTrigger. AR mərkəzi ayrıca A-Frame, MindAR (şəkil və üz izləmə) və model-viewer üzərində işləyir; iPhone-da Quick Look, Android-də Scene Viewer açılır. Hamısı statik fayllar kimi yerləşdirilir.
+      Statik eksportla Next.js 15, React 19 və TypeScript; Tailwind CSS 4 dizayn tokenləri; 3D səhnələr üçün React Three Fiber vasitəsilə Three.js; hekayə üçün GSAP ScrollTrigger. AR mərkəzi ayrıca A-Frame, MindAR (şəkil və üz izləmə) və model-viewer üzərində işləyir; iPhone-da Quick Look, Android-də Scene Viewer açılır. Hamısı statik fayllar kimi yerləşdirilir.
 media:
   - src: ../../assets/projects/moka-main.webp
     alt:

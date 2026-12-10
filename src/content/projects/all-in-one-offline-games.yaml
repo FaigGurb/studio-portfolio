@@ -6,7 +6,7 @@ year: 2026
 title: { en: "All In One: Offline Games", az: "All In One: Offline Games" }
 summary: { en: "A collection of puzzle, arcade and memory mini-games that work offline.", az: "Oflayn işləyən tapmaca, arkada və yaddaş mini oyunları toplusu." }
 client: { en: "GAID (publisher)", az: "GAID (naşir)" }
-role: { en: "Unity game development", az: "Unity ilə oyun hazırlanması" }
+role: { en: "Unity game development", az: "Unity ilə oyun proqramlaşdırması" }
 disclaimer:
   en: "Published by GAID on Google Play. Built by our founder as a Unity developer at GAID; the store listing belongs to GAID."
   az: "Google Play-də GAID tərəfindən dərc olunub. Təsisçimiz GAID-də Unity proqramçısı kimi işləyərkən hazırlayıb; mağaza səhifəsi GAID-ə məxsusdur."

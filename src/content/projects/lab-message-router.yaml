@@ -17,9 +17,9 @@ sections:
     en: |
       Type a message in English or Azerbaijani and the model routes it to Sales, Support or Billing. It is trained on a few dozen example sentences we wrote by hand, so treat it as a demonstration of the idea, not a production model.
     az: |
-      İngilis və ya Azərbaycan dilində mesaj yazın, model onu Satış, Dəstək və ya Ödəniş komandasına yönləndirsin. O, əl ilə yazdığımız bir neçə onlarla nümunə cümlə üzərində öyrədilib, ona görə bunu istehsal modeli yox, ideyanın nümayişi kimi qəbul edin.
+      İngilis və ya Azərbaycan dilində mesaj yazın, model onu Satış, Dəstək və ya Ödəniş komandasına yönləndirəcək. Model əl ilə yazdığımız cəmi bir neçə onluq nümunə cümlə üzərində öyrədilib. Ona görə onu hazır məhsul kimi yox, ideyanın nümayişi kimi qəbul edin.
   implementation:
     en: |
       Multinomial Naive Bayes with Laplace smoothing over lower-cased word tokens. No network calls and no paid API: the whole model is a few kilobytes of JavaScript. Real automation work starts the same way, with a cheap baseline that proves whether the data supports the idea before anything larger is built.
     az: |
-      Kiçik hərflərə salınmış söz tokenləri üzərində Laplas hamarlaşdırması ilə multinomial Naive Bayes. Şəbəkə sorğusu və ödənişli API yoxdur: bütün model bir neçə kilobayt JavaScript-dir. Real avtomatlaşdırma işi də belə başlayır: daha böyük bir şey qurmazdan əvvəl məlumatın ideyanı dəstəkləyib-dəstəkləmədiyini sübut edən ucuz baza modeli ilə.
+      Kiçik hərflərə salınmış söz tokenləri üzərində Laplas hamarlaşdırması ilə multinomial Naive Bayes. Şəbəkə sorğusu və ödənişli API yoxdur: bütün model bir neçə kilobayt JavaScript-dir. Real avtomatlaşdırma işi də belə başlayır: böyük sistem qurmazdan əvvəl sadə və ucuz bir model məlumatların ideyanı doğruldub-doğrultmadığını göstərir.

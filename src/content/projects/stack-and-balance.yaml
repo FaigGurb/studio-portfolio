@@ -4,9 +4,9 @@ order: 59
 status: commercial
 year: 2026
 title: { en: "Stack & Balance", az: "Stack & Balance" }
-summary: { en: "Drop blocks from a swinging crane, keep your balance and stack to the sky.", az: "Yellənən kranından blokları atın, tarazlığı qoruyun və göyə qədər qüllə qurun." }
+summary: { en: "Drop blocks from a swinging crane, keep your balance and stack to the sky.", az: "Yellənən krandan blokları atın, tarazlığı qoruyun və qülləni göyə qədər ucaldın." }
 client: { en: "GAID (publisher)", az: "GAID (naşir)" }
-role: { en: "Unity game development", az: "Unity ilə oyun hazırlanması" }
+role: { en: "Unity game development", az: "Unity ilə oyun proqramlaşdırması" }
 disclaimer:
   en: "Published by GAID on Google Play. Built by our founder as a Unity developer at GAID; the store listing belongs to GAID."
   az: "Google Play-də GAID tərəfindən dərc olunub. Təsisçimiz GAID-də Unity proqramçısı kimi işləyərkən hazırlayıb; mağaza səhifəsi GAID-ə məxsusdur."
