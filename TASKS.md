@@ -8,7 +8,7 @@
 - Phase 6: docs, push, live check.
 
 ## Next
-- See docs/TODO.md (owner inputs: MBA/B.Sc. confirmation, game recordings, client naming, domain email, higher-res showreel).
+- See docs/TODO.md (owner inputs: game recordings, client naming, domain email, higher-res showreel).
 
 ## Blocked / waiting on owner
 - Gameplay videos, CV file, client-name approval.
