@@ -57,7 +57,25 @@ const T = {
     tg.addEventListener('click', toggle);
     el.querySelector('[data-play]')?.addEventListener('click', toggle);
     v.addEventListener('click', toggle);
-    seek.addEventListener('input', () => { dragging = true; if (v.duration) { v.currentTime = (Number(seek.value) / 1000) * v.duration; } tick(); });
+    // Some static hosts answer without byte ranges, so the browser can only seek inside what it has
+    // downloaded. Then we fetch the whole clip once (each file < 25 MB) and play it from memory.
+    let blobState: 'none' | 'loading' | 'ready' = 'none', pending: number | null = null;
+    const fullySeekable = () => v.seekable.length > 0 && v.seekable.end(v.seekable.length - 1) >= (v.duration || 0) - 0.5;
+    const loadBlob = () => {
+      if (blobState !== 'none' || ambient) return;
+      blobState = 'loading'; el.classList.add('is-loading');
+      fetch(v.currentSrc || v.src).then((r) => r.blob()).then((b) => {
+        const at = pending ?? v.currentTime, wasPlaying = !v.paused;
+        v.src = URL.createObjectURL(b); blobState = 'ready'; pending = null;
+        v.addEventListener('loadedmetadata', () => { v.currentTime = at; if (wasPlaying) play(v); el.classList.remove('is-loading'); }, { once: true });
+      }).catch(() => { blobState = 'none'; el.classList.remove('is-loading'); });
+    };
+    v.addEventListener('playing', () => { if (!fullySeekable()) loadBlob(); });
+    const seekTo = (s: number) => {
+      if (fullySeekable() || blobState === 'ready') v.currentTime = s;
+      else { pending = s; const inBuf = [...Array(v.seekable.length).keys()].some((i) => s >= v.seekable.start(i) && s <= v.seekable.end(i)); if (inBuf) v.currentTime = s; loadBlob(); }
+    };
+    seek.addEventListener('input', () => { dragging = true; if (v.duration) seekTo((Number(seek.value) / 1000) * v.duration); tick(); });
     seek.addEventListener('change', () => { dragging = false; });
     mute.addEventListener('click', () => { v.muted = !v.muted; mute.setAttribute('aria-pressed', String(!v.muted)); el.classList.toggle('is-sound', !v.muted); });
     el.querySelector('[data-full]')!.addEventListener('click', () => {
@@ -78,8 +96,8 @@ const T = {
     el.addEventListener('keydown', (e) => {
       if ((e.target as HTMLElement).matches('input')) return;
       if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
-      else if (e.key === 'ArrowRight') v.currentTime = Math.min(v.duration || 0, v.currentTime + 5);
-      else if (e.key === 'ArrowLeft') v.currentTime = Math.max(0, v.currentTime - 5);
+      else if (e.key === 'ArrowRight') seekTo(Math.min(v.duration || 0, v.currentTime + 5));
+      else if (e.key === 'ArrowLeft') seekTo(Math.max(0, v.currentTime - 5));
     });
     // Ambient loop: plays only while visible, never after the user paused it, never with reduced motion.
     if (ambient && !reduce && 'IntersectionObserver' in window) {
@@ -111,6 +129,7 @@ const T = {
   .vseek::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--c-lime) var(--p), rgb(255 255 255 / 0.3) var(--p)); }
   .vseek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; border: 0; }
   .vseek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; }
+  .vplayer.is-loading .vseek { opacity: 0.6; }
   .vplayer:fullscreen { border-radius: 0; aspect-ratio: auto !important; }
   @media (max-width: 420px) { .vtime[data-dur] { display: none; } .vbtn { width: 2rem; height: 2rem; } }
 </style>
