@@ -88,7 +88,7 @@ const T = {
       // Built-in HLS only where Media Source is missing (older iPhones).
       getHls().then((Hls) => {
         if (!Hls) { if (nativeHls(v)) { v.src = url; v.load(); } return; }
-        const h = new Hls({ maxBufferLength: 20, maxMaxBufferLength: 40, backBufferLength: 30, enableWorker: false });
+        const h = new Hls({ maxBufferLength: ambient ? 8 : 20, maxMaxBufferLength: 40, backBufferLength: 30, enableWorker: false });
         h.on(Hls.Events.ERROR, (_e: unknown, d: { fatal: boolean; type: string }) => { if (d.fatal) { if (d.type === Hls.ErrorTypes.NETWORK_ERROR) h.startLoad(); else h.recoverMediaError(); } });
         h.loadSource(url); h.attachMedia(v);
       });

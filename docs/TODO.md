@@ -26,3 +26,10 @@
 - Employer name removed from all page text ("an interactive agency").
 - Videos: sound button removed, every file silent. Seek freeze fixed: all web videos re-encoded with a 1 s keyframe interval (from the existing web exports at CRF 18, a deliberate exception to "encode from originals" because the trims were not scripted), player pauses while dragging and throttles seeks, checks byte-range support and otherwise loads the clip into memory early; CSP now allows `media-src blob:`.
 - All EN/AZ texts proofread; Azerbaijani rewritten where it sounded translated.
+
+## Owner feedback round 3 + final QA (2026-12-10 night)
+- Page hang + seek stalls: Cloudflare Pages served whole mp4s (no byte ranges) and every clip downloaded at page load. Now HLS (media-src/ masters → scripts/make-hls.sh), `preload="none"`, only the pressed video loads; hover previews are 4 s loops.
+- Agency logo cards trimmed from the start of 3 event videos; their posters now come from real frames. No logo cards left at start/end of any video.
+- "On this page": only the list is sticky (no overlap with the header), links land under the header.
+- Final QA: 77 pages at 375/768/1440/1920 (no overflow, no console errors, meta/OG/canonical/hreflang present), 102 videos play + seek in Chrome (`npm run test:pages`), Lighthouse mobile a11y/best-practices/SEO 100, performance 79–99 on a local server without compression (Cloudflare compresses). Fixed: small "Back to top" tap target, unlabeled "→" link on Services, card image sizes, media cache header.
+- Not testable here: real Safari/iPhone and Firefox (only Chrome is installed). Owner: please open one case page on an iPhone.

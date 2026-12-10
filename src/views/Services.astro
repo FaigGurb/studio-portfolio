@@ -95,7 +95,7 @@ const c = {
     <div class="container">
       <div class="section-head"><p class="label">{c.modelsLabel}</p><h2 id="models-h" class="h2">{c.modelsTitle}</h2></div>
       <ol class="mgrid" role="list">{c.models.map(([h, p]) => <li><h3 class="h4">{h}</h3><p class="muted">{p}</p></li>)}</ol>
-      <p class="notice">{c.pricing} <a href={href(locale, '/contact/')}>→</a></p>
+      <p class="notice">{c.pricing} <a class="link-arrow" href={href(locale, '/contact/')}>{locale === 'az' ? 'Əlaqə saxlayın' : 'Get in touch'} →</a></p>
     </div>
   </section>
   <CTA locale={locale} />
