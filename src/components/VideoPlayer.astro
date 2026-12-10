@@ -92,10 +92,14 @@ const T = {
       }).catch(() => { blob = 'none'; el.classList.remove('is-loading'); });
     };
     // Start as soon as the visitor shows interest, so the clip is ready before the first seek.
-    const prepare = () => { if (ambient || blob !== 'none') return; hasRanges(v.currentSrc || v.src).then((ok) => { if (!ok) loadBlob(); }); };
+    let ranges: boolean | null = null;
+    const prepare = () => { if (ambient || blob !== 'none') return; hasRanges(v.currentSrc || v.src).then((ok) => { ranges = ok; if (!ok) loadBlob(); }); };
     ['pointerenter', 'touchstart', 'focusin'].forEach((e) => el.addEventListener(e, prepare, { once: true, passive: true }));
 
-    const canSeek = (s: number) => blob === 'ready' || [...Array(v.seekable.length).keys()].some((i) => s >= v.seekable.start(i) - 0.1 && s <= v.seekable.end(i) + 0.1);
+    // Without byte ranges the browser may still report the whole clip as seekable, but it can only
+    // really jump inside what it has downloaded, so trust `buffered` until the clip is in memory.
+    const inRanges = (r: TimeRanges, s: number) => [...Array(r.length).keys()].some((i) => s >= r.start(i) - 0.1 && s <= r.end(i) + 0.1);
+    const canSeek = (s: number) => blob === 'ready' || (ranges === true ? inRanges(v.seekable, s) : inRanges(v.buffered, s));
     const seekTo = (s: number, exact = true) => {
       s = Math.max(0, Math.min(s, (v.duration || 0) - 0.05));
       if (!canSeek(s)) { pending = s; el.classList.add('is-busy'); prepare(); return; }
