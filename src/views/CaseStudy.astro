@@ -130,6 +130,25 @@ const ld = [{
   </article>
   <CTA locale={locale} />
 </Base>
+<script>
+  // "On this page": lazy images above a section can still change height while we scroll,
+  // so check where the section ended up and correct once.
+  document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const s = document.querySelector<HTMLElement>(a.getAttribute('href')!);
+    if (!s) return;
+    e.preventDefault();
+    history.replaceState(null, '', a.getAttribute('href'));
+    s.scrollIntoView({ block: 'start' });
+    let n = 0;
+    const fix = () => {
+      const off = s.getBoundingClientRect().top - parseFloat(getComputedStyle(s).scrollMarginTop || '0') - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || '0');
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      if (Math.abs(off) > 6 && !atEnd && n++ < 3) { s.scrollIntoView({ block: 'start', behavior: 'instant' }); setTimeout(fix, 250); }
+    };
+    if ('onscrollend' in window) addEventListener('scrollend', () => setTimeout(fix, 50), { once: true }); else setTimeout(fix, 900);
+  }));
+</script>
+
 <style>
   .cs-head { padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) var(--s-8); }
   .cs-head.has-cover { padding-bottom: clamp(6rem, 4rem + 8vw, 12rem); }
@@ -146,7 +165,7 @@ const ld = [{
   .cover :global(img) { display: block; width: 100%; height: auto; margin-inline: auto; border-radius: var(--radius-lg); box-shadow: 0 30px 80px -40px rgb(17 21 34 / 0.6); }
   .cs-body { display: grid; gap: var(--s-8); padding-block: var(--s-9); }
   .cs-body > * { min-width: 0; }
-  @media (min-width: 1000px) { .cs-body { grid-template-columns: 4fr 8fr; } .facts { position: sticky; top: 92px; align-self: start; } }
+  @media (min-width: 1000px) { .cs-body { grid-template-columns: 4fr 8fr; } .toc { position: sticky; top: 92px; z-index: 1; } }
   dl { margin: 0; display: grid; gap: var(--s-4); }
   dd { margin: var(--s-1) 0 0; }
   .links { display: grid; gap: var(--s-2); }
@@ -154,7 +173,7 @@ const ld = [{
   .toc ol { display: grid; gap: var(--s-1); margin-top: var(--s-2); }
   .toc a { text-decoration: none; color: var(--ink-2); font-size: var(--step--1); }
   .toc a:hover { color: var(--accent); }
-  .block { margin-bottom: var(--s-8); scroll-margin-top: 90px; }
+  .block { margin-bottom: var(--s-8); scroll-margin-top: 1.5rem; }
   .block h2 { margin-bottom: var(--s-4); }
   .block > h2::before { content: ''; display: block; width: 2.5rem; height: 3px; background: var(--c-blue); margin-bottom: var(--s-4); }
   .facts dd { font-weight: 500; }

@@ -30,4 +30,8 @@ Rules for every session on this repo. Short on purpose.
 ## Media rules
 - Encode from originals only (`/mnt/project-files/` zip + lv_0_*.mp4), never from a web export.
 - H.264 CRF ~20, native resolution and fps, keyframe every 1 s (`-g <fps> -keyint_min <fps> -sc_threshold 0`, for smooth seeking), faststart, no audio track at all (owner: videos are silent, no sound control). Each file < 25 MiB (Pages limit). `npm test` checks size, audio and keyframes.
+- Web mp4 masters live in `media-src/` (NOT deployed). The site plays HLS: after adding/changing a master run `scripts/make-hls.sh [path]` → `public/media/hls/<path>/index.m3u8` (+ `public/media/preview/<path>.mp4`, 4 s hover loop). Cloudflare Pages gives no byte ranges, so never serve a full mp4 to the player.
+- Player (`VideoPlayer.astro`): `preload="none"`, nothing loads before play; hls.js light (lazy) first, built-in HLS only without Media Source (Chrome's built-in HLS breaks on backward seeks).
+- Every video must start/end on real content: no agency logo/URL cards (owner). Posters from real content.
+- `npm run test:pages` (after build): real Chrome over all case pages, EN+AZ: console errors, load, TOC links, play + seek of every video.
 - Posters/stills: JPEG q≈95 from original frames at native size. No upscaling.

@@ -8,13 +8,15 @@ import type { Locale } from '../i18n';
 interface Props { src: string; poster?: string; ratio?: string; label: string; locale: Locale; ambient?: boolean; nav?: boolean; width?: number; height?: number }
 const { src, poster, ratio = '16 / 9', label, locale, ambient = false, nav = false, width, height } = Astro.props;
 const az = locale === 'az';
+// Videos are served as HLS (small 4 s segments) so seeking never depends on byte-range support.
+const hls = src.replace(/^\/media\//, '/media/hls/').replace(/\.mp4$/, '/index.m3u8');
 const T = {
   play: az ? 'Oynat' : 'Play', pause: az ? 'Dayandır' : 'Pause', seek: az ? 'Videonun vaxtı' : 'Seek',
   full: az ? 'Tam ekran' : 'Fullscreen', prev: az ? 'Əvvəlki video' : 'Previous video', next: az ? 'Növbəti video' : 'Next video',
 };
 ---
 <div class:list={['vplayer', { 'vplayer--ambient': ambient }]} data-vplayer style={`aspect-ratio:${ratio}`}>
-  <video src={src} poster={poster} width={width} height={height} muted playsinline preload={ambient ? 'none' : 'metadata'} loop={ambient} data-ambient={ambient ? '' : undefined} aria-label={label}></video>
+  <video data-hls={hls} poster={poster} width={width} height={height} muted playsinline preload="none" loop={ambient} data-ambient={ambient ? '' : undefined} aria-label={label}></video>
   {!ambient && <button class="vbig" type="button" data-play aria-label={T.play}><span aria-hidden="true"></span></button>}
   <div class="vbar" role="group" aria-label={label}>
     {nav && <button class="vbtn" type="button" data-prev aria-label={T.prev}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>}
@@ -31,13 +33,10 @@ const T = {
   const fmt = (s: number) => { if (!isFinite(s)) return '0:00'; const m = Math.floor(s / 60); return `${m}:${String(Math.floor(s % 60)).padStart(2, '0')}`; };
   const players = [...document.querySelectorAll<HTMLElement>('[data-vplayer]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const play = (v: HTMLVideoElement) => { v.muted = true; v.preload = 'auto'; return v.play().catch(() => {}); };
-  // Does the host answer byte-range requests? If yes the browser streams and seeks on its own.
-  // If not, the browser can only seek inside what it has already downloaded, so we load the
-  // whole clip (each file < 25 MB) into memory once and play it from there.
-  let rangeCheck: Promise<boolean> | null = null;
-  const hasRanges = (url: string) => (rangeCheck ??= fetch(url, { headers: { Range: 'bytes=0-1' } })
-    .then((r) => { r.body?.cancel(); return r.status === 206; }).catch(() => true));
+  type HlsCtor = typeof import('hls.js/light').default;
+  let hlsLib: Promise<HlsCtor | null> | null = null;
+  const nativeHls = (v: HTMLVideoElement) => v.canPlayType('application/vnd.apple.mpegurl') !== '';
+  const getHls = () => (hlsLib ??= import('hls.js/light').then((m) => (m.default.isSupported() ? m.default : null)).catch(() => null));
   players.forEach((el) => {
     const v = el.querySelector('video')!;
     v.muted = true;
@@ -64,7 +63,7 @@ const T = {
       if (v.paused) {
         userPaused = false;
         players.forEach((o) => { const ov = o.querySelector('video')!; if (o !== el && !ov.hasAttribute('data-ambient')) ov.pause(); });
-        prepare(); play(v);
+        play(v);
       } else { userPaused = true; v.pause(); }
     };
     ['play', 'pause', 'ended'].forEach((e) => v.addEventListener(e, sync));
@@ -76,40 +75,35 @@ const T = {
     v.addEventListener('click', toggle);
 
     const target = () => (Number(seek.value) / 1000) * (v.duration || 0);
-    let blob: 'none' | 'loading' | 'ready' = 'none', pending: number | null = null;
-    const loadBlob = () => {
-      if (blob !== 'none') return;
-      blob = 'loading'; el.classList.add('is-loading');
-      const url = v.currentSrc || v.src;
-      fetch(url).then((r) => r.blob()).then((b) => {
-        const at = pending ?? v.currentTime, wasPlaying = !v.paused || resumeAfterDrag;
-        v.src = URL.createObjectURL(b); blob = 'ready'; pending = null;
-        v.addEventListener('loadedmetadata', () => {
-          v.currentTime = dragging ? target() : (pending ?? at);
-          if (wasPlaying && !dragging) play(v);
-          el.classList.remove('is-loading', 'is-busy');
-        }, { once: true });
-      }).catch(() => { blob = 'none'; el.classList.remove('is-loading'); });
-    };
-    // Start as soon as the visitor shows interest, so the clip is ready before the first seek.
-    let ranges: boolean | null = null;
-    const prepare = () => { if (ambient || blob !== 'none') return; hasRanges(v.currentSrc || v.src).then((ok) => { ranges = ok; if (!ok) loadBlob(); }); };
-    ['pointerenter', 'touchstart', 'focusin'].forEach((e) => el.addEventListener(e, prepare, { once: true, passive: true }));
-
-    // Without byte ranges the browser may still report the whole clip as seekable, but it can only
-    // really jump inside what it has downloaded, so trust `buffered` until the clip is in memory.
-    const inRanges = (r: TimeRanges, s: number) => [...Array(r.length).keys()].some((i) => s >= r.start(i) - 0.1 && s <= r.end(i) + 0.1);
-    const canSeek = (s: number) => blob === 'ready' || (ranges === true ? inRanges(v.seekable, s) : inRanges(v.buffered, s));
+    // Nothing is downloaded until the visitor presses play (or drags the bar); then only this clip loads.
+    let loaded: Promise<void> | null = null, pendingFrac: number | null = null;
+    const load = () => (loaded ??= new Promise<void>((done) => {
+      el.classList.add('is-busy');
+      v.addEventListener('loadedmetadata', () => {
+        if (pendingFrac !== null) { v.currentTime = pendingFrac * v.duration; pendingFrac = null; }
+        done();
+      }, { once: true });
+      const url = v.dataset.hls!;
+      // hls.js (Media Source) first: some browsers' built-in HLS fails on backward seeks.
+      // Built-in HLS only where Media Source is missing (older iPhones).
+      getHls().then((Hls) => {
+        if (!Hls) { if (nativeHls(v)) { v.src = url; v.load(); } return; }
+        const h = new Hls({ maxBufferLength: 20, maxMaxBufferLength: 40, backBufferLength: 30, enableWorker: false });
+        h.on(Hls.Events.ERROR, (_e: unknown, d: { fatal: boolean; type: string }) => { if (d.fatal) { if (d.type === Hls.ErrorTypes.NETWORK_ERROR) h.startLoad(); else h.recoverMediaError(); } });
+        h.loadSource(url); h.attachMedia(v);
+      });
+    }));
+    const play = (vv: HTMLVideoElement) => { vv.muted = true; return load().then(() => vv.play()).catch(() => {}); };
     const seekTo = (s: number, exact = true) => {
-      s = Math.max(0, Math.min(s, (v.duration || 0) - 0.05));
-      if (!canSeek(s)) { pending = s; el.classList.add('is-busy'); prepare(); return; }
+      if (!v.duration) { pendingFrac = Number(seek.value) / 1000; load(); return; }
+      s = Math.max(0, Math.min(s, v.duration - 0.05));
       const fv = v as HTMLVideoElement & { fastSeek?: (t: number) => void };
       if (!exact && fv.fastSeek) fv.fastSeek(s); else v.currentTime = s;
     };
     // While dragging: pause, show the target time at once, seek at most every 120 ms.
     let last = 0, timer = 0, idle = 0;
     seek.addEventListener('input', () => {
-      if (!dragging) { dragging = true; resumeAfterDrag = !v.paused; v.pause(); }
+      if (!dragging) { dragging = true; resumeAfterDrag = !v.paused; v.pause(); load(); }
       clearTimeout(idle); idle = window.setTimeout(endDrag, 1500);
       paint(target());
       const now = performance.now();

@@ -29,7 +29,7 @@ for (const f of html) {
     if (!existsSync(target)) err(f, `broken internal link ${p}`);
   }
   // Media referenced by the page must exist (videos, posters, sources).
-  for (const m of s.matchAll(/\s(?:src|poster)="(\/media\/[^"]+)"/g)) if (!existsSync(join(DIST, m[1]))) err(f, `missing media ${m[1]}`);
+  for (const m of s.matchAll(/\s(?:src|poster|data-hls|data-preview)="(\/media\/[^"]+)"/g)) if (!existsSync(join(DIST, m[1]))) err(f, `missing media ${m[1]}`);
   // Visible text: no long dashes, no employer or client names that are not approved.
   const text = s.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
   if (/[\u2014]/.test(text)) err(f, 'em dash in visible text');
@@ -37,6 +37,8 @@ for (const f of html) {
   // Videos are silent: no sound button.
   if (/data-mute/.test(s)) err(f, 'video sound control present');
   if (/<video\b(?![^>]*\bmuted\b)[^>]*>/.test(s)) err(f, 'video without muted attribute');
+  // Nothing downloads before the visitor presses play: no src, preload none.
+  if (/<video\b(?=[^>]*\ssrc=)[^>]*>/.test(s) || /<video\b(?![^>]*preload="none")[^>]*>/.test(s)) err(f, 'video loads before play (needs data-hls, preload="none")');
   if (/href="(mailto:hello@your-domain|https:\/\/wa\.me\/994000000000|https:\/\/www\.linkedin\.com\/company\/your-studio)/.test(s)) err(f, 'placeholder contact rendered as a link');
 }
 // EN/AZ parity: every English page has an Azerbaijani twin and vice versa.
@@ -46,9 +48,18 @@ for (const p of pages) {
   const twin = p.startsWith('az/') ? p.slice(3) : `az/${p}`;
   if (!pages.has(twin)) errors.push(`${p}: no ${p.startsWith('az/') ? 'English' : 'Azerbaijani'} version (${twin})`);
 }
-// Videos: < 25 MiB (Cloudflare Pages limit), no audio track, keyframe at least every 2 s for smooth seeking.
+for (const f of files) if (statSync(f).size >= 25 * 1024 * 1024) err(f, 'file over 25 MiB (Cloudflare Pages limit)');
+// Video masters (media-src/, not deployed): < 25 MiB, no audio track, keyframe at least every 2 s,
+// and an HLS copy in public/media/hls (run scripts/make-hls.sh).
+const SRC = 'media-src';
+const walkAll = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkAll(join(d, e.name)) : [join(d, e.name)]));
+const masters = existsSync(SRC) ? walkAll(SRC).filter((f) => f.endsWith('.mp4')) : [];
+for (const f of masters) {
+  const rel = relative(SRC, f).replace(/\\/g, '/').replace(/\.mp4$/, '');
+  if (!existsSync(join(DIST, 'media/hls', rel, 'index.m3u8'))) err(f, 'no HLS copy (run scripts/make-hls.sh)');
+}
 const probe = (args) => { try { return execFileSync('ffprobe', ['-v', 'error', ...args], { encoding: 'utf8' }); } catch { return null; } };
-for (const f of files.filter((f) => f.endsWith('.mp4'))) {
+for (const f of masters) {
   if (statSync(f).size >= 25 * 1024 * 1024) err(f, 'video over 25 MiB');
   const audio = probe(['-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', f]);
   if (audio === null) { console.warn('ffprobe not available, skipping video stream checks'); break; }

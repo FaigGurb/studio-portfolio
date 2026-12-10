@@ -10,7 +10,7 @@ const d = project.data;
 const H = headingLevel;
 const url = href(locale, `/work/${project.id}/`);
 // Hover preview: only for projects that have both a real cover and a real video.
-const preview = d.cover && d.videos?.[0]?.src;
+const preview = d.cover && d.videos?.[0]?.src?.replace(/^\/media\//, "/media/preview/");
 // Poster variant gives rhythm across a grid: ink, electric blue, warm white.
 const variant = ['ink', 'blue', 'ink', 'light'][(index ?? [...project.id].reduce((a, c) => a + c.charCodeAt(0), 0)) % 4];
 const discs = d.disciplines.map((x) => t(locale, `disc.${x}` as UIKey));
