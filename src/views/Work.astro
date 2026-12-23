@@ -23,6 +23,7 @@ const statuses = ['commercial', 'personal', 'internal', 'concept', 'prototype', 
     <div class="container">
       <div class="filters" role="group" aria-label={t(locale, 'work.filter')} hidden>
         <button type="button" class="chip f" aria-pressed="true" data-filter="all">{t(locale, 'work.filter.all')}</button>
+        <button type="button" class="chip f" aria-pressed="false" data-filter="training">{t(locale, 'work.filter.training')}</button>
         {usedStatuses.map((s) => <button type="button" class="chip f" aria-pressed="false" data-filter={s}>{t(locale, `status.${s}` as UIKey)}</button>)}
       </div>
       <div class="grid-work">
@@ -71,14 +72,22 @@ const statuses = ['commercial', 'personal', 'internal', 'concept', 'prototype', 
     group.hidden = false;
     const cards = document.querySelectorAll<HTMLElement>('.grid-work > [data-status]');
     const empty = document.querySelector<HTMLElement>('.empty')!;
-    group.addEventListener('click', (e) => {
-      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
-      if (!b) return;
+    const apply = (b: HTMLButtonElement) => {
       group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       const f = b.dataset.filter;
       let shown = 0;
-      cards.forEach((c) => { const ok = f === 'all' || c.dataset.status === f; c.hidden = !ok; if (ok) { shown++; c.classList.add('is-in'); } });
+      cards.forEach((c) => { const ok = f === 'all' || c.dataset.status === f || (f === 'training' && c.dataset.disciplines!.split(' ').includes('training')); c.hidden = !ok; if (ok) { shown++; c.classList.add('is-in'); } });
       empty.hidden = shown > 0;
+    };
+    group.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+      if (!b) return;
+      apply(b);
+      // Keep the training section linkable: /work/#training
+      history.replaceState(null, '', b.dataset.filter === 'training' ? '#training' : location.pathname);
     });
+    const fromHash = () => { if (location.hash === '#training') apply(group.querySelector<HTMLButtonElement>('[data-filter="training"]')!); };
+    addEventListener('hashchange', fromHash);
+    fromHash();
   }
 </script>

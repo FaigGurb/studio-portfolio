@@ -28,6 +28,7 @@ export const disciplines = [
   'interactive',
   'brand',
   'creative-tech',
+  'training',
 ] as const;
 
 /**

@@ -33,3 +33,9 @@
 - "On this page": only the list is sticky (no overlap with the header), links land under the header.
 - Final QA: 77 pages at 375/768/1440/1920 (no overflow, no console errors, meta/OG/canonical/hreflang present), 102 videos play + seek in Chrome (`npm run test:pages`), Lighthouse mobile a11y/best-practices/SEO 100, performance 79–99 on a local server without compression (Cloudflare compresses). Fixed: small "Back to top" tap target, unlabeled "→" link on Services, card image sizes, media cache header.
 - Not testable here: real Safari/iPhone and Firefox (only Chrome is installed). Owner: please open one case page on an iPhone.
+
+## Media round 5 (2026-12-23)
+- New page eyvan-property-sales: 10 owner films, muted, "Message us for a demo" end cards cut (rule: no logo/CTA cards). Renders come from the private eyvan repo; the demo is not linked. Keep the CC BY 4.0 furniture credit under the "Furnish" film.
+- New page offshore-crane-simulator: 6.5 min editor recording (1056x576) cut to 3 clips; Unity editor panels removed, the cab screens rearranged side by side, crane work sped up 3 to 6 times. No cover image (source below the still-quality rule).
+- Owner to confirm for the simulator: status (now "Technical demo"), year, role. A sharper recording would allow a cover.
+- Player: narrow portrait players put the seek bar on its own row (fullscreen button was cut off).

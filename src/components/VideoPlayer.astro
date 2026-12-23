@@ -151,7 +151,7 @@ const T = {
 </script>
 
 <style>
-  .vplayer { position: relative; width: 100%; border-radius: var(--radius-lg); overflow: hidden; background: #0b0d14; color: #fff; isolation: isolate; }
+  .vplayer { container-type: inline-size; position: relative; width: 100%; border-radius: var(--radius-lg); overflow: hidden; background: #0b0d14; color: #fff; isolation: isolate; }
   .vplayer video { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
   .vbig { position: absolute; inset: 0; margin: auto; width: 4.5rem; height: 4.5rem; border-radius: 50%; border: 0; background: rgb(17 21 34 / 0.72); backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer; transition: transform .2s, opacity .2s; }
   .vbig span { width: 0; height: 0; border-left: 1.2rem solid var(--c-lime); border-block: 0.75rem solid transparent; margin-left: 0.3rem; }
@@ -177,4 +177,6 @@ const T = {
   @media (prefers-reduced-motion: reduce) { .vplayer.is-busy::after { animation-duration: 2s; } }
   .vplayer:fullscreen { border-radius: 0; aspect-ratio: auto !important; }
   @media (max-width: 420px) { .vtime[data-dur] { display: none; } .vbtn { width: 2rem; height: 2rem; } }
+  /* Narrow (portrait) players: the seek bar gets its own row so no control is cut off. */
+  @container (max-width: 340px) { .vbar { flex-wrap: wrap; } .vseek { order: -1; flex: 1 0 100%; } .vtime[data-dur] { display: none; } .vtime[data-time] { margin-right: auto; } .vbtn { width: 2rem; height: 2rem; } }
 </style>

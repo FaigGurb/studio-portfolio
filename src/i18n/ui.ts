@@ -46,9 +46,11 @@ const en = {
   'disc.interactive': 'Interactive',
   'disc.brand': 'Brand & Design',
   'disc.creative-tech': 'Creative technology',
+  'disc.training': 'Training & simulation',
 
   'work.filter': 'Filter projects',
   'work.filter.all': 'All',
+  'work.filter.training': 'Training',
   'work.empty': 'No projects match this filter yet.',
   'work.view': 'View case study',
   'work.year': 'Year',
@@ -154,9 +156,11 @@ const az: Record<UIKey, string> = {
   'disc.interactive': 'İnteraktiv',
   'disc.brand': 'Brend və dizayn',
   'disc.creative-tech': 'Kreativ texnologiya',
+  'disc.training': 'Təlim və simulyasiya',
 
   'work.filter': 'Layihələri süz',
   'work.filter.all': 'Hamısı',
+  'work.filter.training': 'Təlimlər',
   'work.empty': 'Bu filtrə uyğun layihə hələ yoxdur.',
   'work.view': 'Layihəyə bax',
   'work.year': 'İl',

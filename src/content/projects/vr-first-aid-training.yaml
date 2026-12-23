@@ -9,7 +9,7 @@ role: { en: "Unity development", az: "Unity proqramlaşdırması" }
 disclaimer:
   en: "Our founder built this while working as a Unity developer at an interactive agency. The client isn't named and the source code stays private; only a description and our own footage are shown here."
   az: "Layihəni təsisçimiz interaktiv agentlikdə Unity proqramçısı kimi işləyərkən hazırlayıb. Müştərinin adı çəkilmir, mənbə kodu isə məxfi qalır. Burada yalnız işin təsviri və öz çəkilişlərimiz göstərilir."
-disciplines: [xr, unity, software]
+disciplines: [training, xr, unity, software]
 technologies: [Unity, C#, XR Interaction Toolkit]
 tint: "#5A3A3A"
 cover: ../../assets/projects/stills/vr-first-aid-wound.jpg

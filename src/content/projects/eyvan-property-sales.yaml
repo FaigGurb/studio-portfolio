@@ -1,0 +1,59 @@
+# Source: founder's private repository eyvan (README + own renders) + owner's own product films. All project data in it is sample data.
+published: true
+order: 98
+status: internal
+year: 2026
+title: { en: "Eyvan", az: "Eyvan" }
+summary: { en: "A 3D sales platform for property developers: buyers choose a floor, walk through the flat, design it and reserve it online, while the sales team sees everything live.", az: "Tikinti şirkətləri üçün 3D satış platforması: alıcı mərtəbəni seçir, mənzili gəzir, dizaynını qurur və onlayn rezerv edir, satış komandası isə hər şeyi canlı görür." }
+role: { en: "Product, design, 3D and full-stack development", az: "Məhsul, dizayn, 3D və tam proqramlaşdırma" }
+disclaimer:
+  en: "This is our own product, shown with a sample project. The building, prices, buyers and sales figures in the films are made up."
+  az: "Bu, öz məhsulumuzdur və nümunə layihə üzərində göstərilir. Videolardakı bina, qiymətlər, alıcılar və satış rəqəmləri şərtidir."
+disciplines: [web, software, interactive, xr]
+technologies: [TypeScript, React, three.js, WebXR, Blender, Cloudflare Workers]
+tint: "#123B4D"
+cover: ../../assets/projects/stills/eyvan-cover.jpg
+coverAlt: { en: "Three views from Eyvan: a tower with one floor highlighted, a furnished living room, and the same tower at night.", az: "Eyvandan üç görüntü: bir mərtəbəsi işıqlandırılmış bina, mebelli qonaq otağı və həmin bina gecə vaxtı." }
+sections:
+  overview:
+    en: "Eyvan helps developers sell homes that are not built yet. A buyer opens a link on a phone, picks a floor on the 3D building, steps inside the flat and sees the view from its balcony by day, in the evening and at night. The site works in Azerbaijani, Russian and English."
+    az: "Eyvan tikinti şirkətlərinə hələ tikilməmiş mənzilləri satmağa kömək edir. Alıcı telefonda linki açır, 3D binada mərtəbəni seçir, mənzilə daxil olur və eyvandan açılan mənzərəyə gündüz, axşam və gecə baxır. Sayt Azərbaycan, rus və ingilis dillərində işləyir."
+  challenge:
+    en: "Floor plans and price lists make it hard to imagine a home. Sales teams, in turn, often learn too late which buyer is interested and in which flat."
+    az: "Plan və qiymət cədvəlinə baxıb evi təsəvvür etmək çətindir. Satış komandası isə hansı alıcının hansı mənzillə maraqlandığını çox vaxt gec öyrənir."
+  solution:
+    en: |
+      For the buyer: three ready interior styles and a choice of materials with the price updated at every step, an empty flat to furnish and walk through, a joint tour with a sales manager who may be in another country, and online reservation.
+
+      For the developer: a sales panel where a new reservation appears at once, a 3D map of sold, reserved and available flats, and a private page where each buyer follows the construction of their own floor.
+    az: |
+      Alıcı üçün: üç hazır interyer üslubu və hər addımda qiyməti yenilənən material seçimi, özünün mebel yerləşdirib gəzə bildiyi boş mənzil, başqa ölkədə olsa belə satış meneceri ilə birgə baxış və onlayn rezerv.
+
+      Tikinti şirkəti üçün: yeni rezervin dərhal göründüyü satış paneli, satılmış, rezerv edilmiş və boş mənzillərin 3D xəritəsi, hər alıcının öz mərtəbəsinin tikintisini izlədiyi şəxsi səhifə.
+media:
+  - src: ../../assets/projects/stills/eyvan-living-shore.jpg
+    alt: { en: "Rendered living room in the light style with a red sofa and an arched balcony opening.", az: "Açıq rəngli üslubda qonaq otağının renderi: qırmızı divan və tağlı eyvan." }
+    caption: { en: "Living room, Shore style", az: "Qonaq otağı, «Sahil» üslubu" }
+  - src: ../../assets/projects/stills/eyvan-living-night.jpg
+    alt: { en: "The same living room in the dark style with a charcoal sofa.", az: "Həmin qonaq otağı tünd üslubda, tünd boz divanla." }
+    caption: { en: "The same room, Night style", az: "Həmin otaq, «Gecə» üslubu" }
+  - src: ../../assets/projects/stills/eyvan-balcony-day.jpg
+    alt: { en: "Wide rendered view from a balcony over the sea and the shore by day.", az: "Eyvandan gündüz dənizə və sahilə açılan geniş mənzərənin renderi." }
+    caption: { en: "View from the balcony, day", az: "Eyvandan mənzərə, gündüz" }
+  - src: ../../assets/projects/stills/eyvan-balcony-dusk.jpg
+    alt: { en: "The same balcony view in the evening light.", az: "Eyni eyvan mənzərəsi axşam işığında." }
+    caption: { en: "The same view, evening", az: "Həmin mənzərə, axşam" }
+  - src: ../../assets/projects/stills/eyvan-kitchen.jpg
+    alt: { en: "Rendered white kitchen with a wooden dining table.", az: "Taxta yemək masası olan ağ mətbəxin renderi." }
+    caption: { en: "Kitchen", az: "Mətbəx" }
+videos:
+  - { src: /media/eyvan/overview-en.mp4, poster: /media/eyvan/overview-en.jpg, ratio: 1080 / 1920, title: { en: "The whole platform in 29 seconds", az: "Bütün platforma 29 saniyədə (ingiliscə)" } }
+  - { src: /media/eyvan/overview-az.mp4, poster: /media/eyvan/overview-az.jpg, ratio: 1080 / 1920, title: { en: "Short film (in Azerbaijani)", az: "Qısa film (azərbaycanca)" } }
+  - { src: /media/eyvan/choose-floor.mp4, poster: /media/eyvan/choose-floor.jpg, ratio: 1080 / 1920, title: { en: "Choose a floor and step inside", az: "Mərtəbəni seç, mənzilə daxil ol" } }
+  - { src: /media/eyvan/view.mp4, poster: /media/eyvan/view.jpg, ratio: 1080 / 1920, title: { en: "The view by day, evening and night", az: "Gündüz, axşam və gecə mənzərəsi" } }
+  - { src: /media/eyvan/design-price.mp4, poster: /media/eyvan/design-price.jpg, ratio: 1080 / 1920, title: { en: "Interior design with a live price", az: "Dizayn seçimi və canlı qiymət" } }
+  - { src: /media/eyvan/furnish.mp4, poster: /media/eyvan/furnish.jpg, ratio: 1080 / 1920, title: { en: "Furnish an empty flat", az: "Boş mənzilə mebel yerləşdirmək" }, caption: { en: "Furniture models: Amazon Berkeley Objects (Amazon.com), CC BY 4.0, simplified.", az: "Mebel modelləri: Amazon Berkeley Objects (Amazon.com), CC BY 4.0, sadələşdirilib." } }
+  - { src: /media/eyvan/tour-together.mp4, poster: /media/eyvan/tour-together.jpg, ratio: 1080 / 1920, title: { en: "Buyer and manager tour together", az: "Alıcı və menecerin birgə baxışı" } }
+  - { src: /media/eyvan/fast-response.mp4, poster: /media/eyvan/fast-response.jpg, ratio: 1080 / 1920, title: { en: "A reservation reaches the team at once", az: "Rezerv dərhal komandaya çatır" } }
+  - { src: /media/eyvan/sales-map.mp4, poster: /media/eyvan/sales-map.jpg, ratio: 1080 / 1920, title: { en: "Live sales map of the building", az: "Binanın canlı satış xəritəsi" } }
+  - { src: /media/eyvan/buyer-page.mp4, poster: /media/eyvan/buyer-page.jpg, ratio: 1080 / 1920, title: { en: "The buyer follows construction", az: "Alıcı tikintinin gedişini izləyir" } }

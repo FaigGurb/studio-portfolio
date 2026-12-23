@@ -1,0 +1,30 @@
+# Source: owner's own screen recording (2026-12-23). Only what is visible in it is described. Client, year of delivery and role to be confirmed by the owner.
+published: true
+order: 97
+status: demo
+year: 2026
+title: { en: "Offshore crane training simulator", az: "Dəniz kranı təlim simulyatoru" }
+summary: { en: "A training simulator for offshore crane operators: the instructor sets the task and sends fault signals, the trainee moves cargo from a ship's deck to the platform.", az: "Dəniz platformasında işləyən kran operatorları üçün təlim simulyatoru: təlimatçı tapşırığı qurur və nasazlıq siqnalları göndərir, iştirakçı yükü gəminin göyərtəsindən platformaya daşıyır." }
+disclaimer:
+  en: "The films are edited from a development recording, so picture quality is limited. The operator's screens are placed side by side for viewing, and the crane work is sped up."
+  az: "Videolar iş prosesində çəkilmiş ekran yazısından montaj olunub, ona görə görüntü keyfiyyəti məhduddur. Operatorun ekranları baxış üçün yan-yana düzülüb, kranın işi isə sürətləndirilib."
+disciplines: [training, unity]
+technologies: [Unity]
+tint: "#0F6B70"
+sections:
+  overview:
+    en: "The simulator recreates an offshore platform with a crane, a supply ship and a helideck. The trainee sees the work from the operator's cab across several screens and lifts a container from the ship to a marked spot, while the instructor runs the session from a separate station."
+    az: "Simulyatorda kranı, təchizat gəmisi və helikopter meydançası olan dəniz platforması canlandırılıb. İştirakçı işi operator kabinəsindən bir neçə ekranda görür və konteyneri gəmidən götürüb işarələnmiş yerə qoyur. Təlimatçı isə məşqi ayrıca ekrandan idarə edir."
+  solution:
+    en: |
+      The instructor picks the cargo type, size and mass, places the cargo and its target, chooses the camera and follows the task list. During the lift they can send signals such as high coolant temperature, low hydraulic oil level or high wind speed, or switch off the monitor in the cab.
+
+      The operator has three front windows, a view down to the deck and a crane status display with boom angle, rotation, radius, load on the hook and safe working load.
+    az: |
+      Təlimatçı yükün növünü, ölçüsünü və kütləsini seçir, yükü və onun qoyulacağı yeri təyin edir, kameranı dəyişir və tapşırıqların icrasını izləyir. İş zamanı soyuducu mayenin yüksək temperaturu, hidravlik yağın aşağı səviyyəsi və ya güclü külək kimi siqnallar göndərə, kabinədəki monitoru söndürə bilir.
+
+      Operatorun qarşısında üç ön pəncərə, göyərtəyə yuxarıdan baxış və kranın vəziyyətini göstərən ekran var: oxun bucağı, dönmə, radius, qarmaqdakı yük və təhlükəsiz iş yükü.
+videos:
+  - { src: /media/crane-simulator/operator-cab.mp4, poster: /media/crane-simulator/operator-cab.jpg, ratio: 1272 / 534, title: { en: "Operator's cab: from the ship to the helideck", az: "Operator kabinəsi: gəmidən helikopter meydançasına" } }
+  - { src: /media/crane-simulator/instructor-station.mp4, poster: /media/crane-simulator/instructor-station.jpg, ratio: 1056 / 550, title: { en: "Instructor's station: setting up the task", az: "Təlimatçı ekranı: tapşırığın qurulması" } }
+  - { src: /media/crane-simulator/fault-signals.mp4, poster: /media/crane-simulator/fault-signals.jpg, ratio: 1272 / 534, title: { en: "Fault signals and the crane status display", az: "Nasazlıq siqnalları və kranın vəziyyət ekranı" } }
