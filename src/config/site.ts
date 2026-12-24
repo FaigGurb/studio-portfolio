@@ -19,9 +19,9 @@ export interface Channel {
 }
 
 export const site = {
-  /** PROVISIONAL brand name (set 2026-12-09). Change only here; used site-wide. */
-  name: 'TriTurn Studio',
-  shortName: 'TriTurn',
+  /** Brand name (set 2026-12-24). Logo: src/components/Logo.astro; icons and OG images: public/. */
+  name: 'VR Zone Interactive',
+  shortName: 'VR Zone',
   /** Founded / based */
   city: { en: 'Baku, Azerbaijan', az: 'Bakı, Azərbaycan' },
   foundedYear: 2026,
