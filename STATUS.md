@@ -1,7 +1,7 @@
-# STATUS — 2026-12-23
+# STATUS — 2026-12-24
 
 - Live: https://studio-portfolio-egz.pages.dev (Cloudflare Pages, auto-deploy from `main`).
-- Brand: TriTurn Studio (provisional), only in `src/config/site.ts`. Contacts temporary, same file.
+- Brand: VR Zone Interactive (owner, 2026-12-24; replaced the earlier provisional name), name in `src/config/site.ts`, logo in `src/components/Logo.astro`. Contacts temporary, same config file.
 - 2026-12-23: added Eyvan (10 films) and the offshore crane training simulator (3 clips from an owner recording); Work page has a Training filter, linkable as `/work/#training` (projects with discipline `training`).
 - Content: 26 projects, EN + AZ from the same YAML (parity verified).
 - Cycle "Visual refinement & media quality" (owner brief 2026-12-10): Phases 1–6 done.

@@ -3,7 +3,7 @@
 Rules for every session on this repo. Short on purpose.
 
 ## Owner rules
-- Public brand: **TriTurn Studio** (provisional). Change it ONLY in `src/config/site.ts` (`name`, `shortName`) + OG images in `public/og/`.
+- Public brand: **VR Zone Interactive**, short form VR Zone. Name: `src/config/site.ts` (`name`, `shortName`) + `public/manifest.webmanifest`; logo: `src/components/Logo.astro`; icons and OG images: `public/`.
 - Reports to the owner: **Azerbaijani**, short.
 - Budget: **$0**. Free tiers only (GitHub, Cloudflare Pages free). No paid APIs, hosting, fonts, stock.
 - Economical Claude usage: no subagents, narrow searches, read line ranges, no long logs. Start new sessions from `HANDOFF.md`.

@@ -9,7 +9,7 @@ Read `CLAUDE.md` (rules), then `STATUS.md`, `TASKS.md`, `docs/TODO.md`. Do not r
 Owner brief "Visual refinement, media quality restoration & premium upgrade" is complete (Phases 1–6). Waiting on owner feedback / inputs in docs/TODO.md.
 
 ## Key facts
-- Brand TriTurn Studio (provisional). Owner speaks Azerbaijani; report in Azerbaijani; $0; economical usage.
+- Brand VR Zone Interactive. Owner speaks Azerbaijani; report in Azerbaijani; $0; economical usage.
 - Design tokens + surfaces: `src/styles/global.css` top; rules in `docs/DESIGN_SYSTEM.md`. Lime is never text on light.
 - Fonts must contain ə/Ə — check with fontTools before switching (Instrument Sans and Bricolage lack it).
 - Media originals: `/mnt/project-files/WhatsApp Unknown 2026-12-10 at 02.04.23.zip`, `/mnt/project-files/lv_0_20261209114324.mp4`. Encoding notes in `docs/VIDEO_QUALITY_REPORT.md`.
